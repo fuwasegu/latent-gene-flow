@@ -77,7 +77,8 @@ class ExperimentConfig:
 
     # Controls
     reproduction: Literal["sexual", "asexual"] = "sexual"
-    interpolation: Literal["lerp", "slerp"] = "lerp"
+    interpolation: Literal["lerp", "slerp", "token_crossover", "extrapolation"] = "lerp"
+    extrapolation_range: list[float] = field(default_factory=lambda: [-0.3660254, 1.3660254])
 
     # Mutation
     mutation_mode: Literal["probabilistic", "fixed_one"] = "probabilistic"
@@ -123,7 +124,7 @@ class ExperimentConfig:
             raise ValueError(f"Invalid selection: {self.selection}")
         if self.reproduction not in ("sexual", "asexual"):
             raise ValueError(f"Invalid reproduction: {self.reproduction}")
-        if self.interpolation not in ("lerp", "slerp"):
+        if self.interpolation not in ("lerp", "slerp", "token_crossover", "extrapolation"):
             raise ValueError(f"Invalid interpolation: {self.interpolation}")
         if self.mutation_mode not in ("probabilistic", "fixed_one"):
             raise ValueError(f"Invalid mutation_mode: {self.mutation_mode}")

@@ -159,3 +159,19 @@ def test_review_fixes_factorial_extinction_and_pop_trajectory(tmp_path: Path):
     assert lin["founder_extinction_gen"]["F1"] is None
     assert lin["founder_extinction_gen"]["F2"] == 3  # absent in gen 1, returned in gen 2, extinct in gen 3
 
+
+def test_k05_k06_and_euclidean_variance(tmp_path: Path):
+    backend = MockBackend()
+    for cond in ["K05_token_crossover", "K06_extrapolation"]:
+        cfg = build_config(cond, seed=101, n_gen=6, pop_cap=16)
+        rdir = tmp_path / cond
+        BreedingEngine(cfg, backend, rdir).run(verbose=False)
+        msum = evaluate_run(rdir, use_clip=False)
+        fin = msum["final"]
+        assert "geno_euclid_var" in fin and fin["geno_euclid_var"] > 0.0
+        assert "geno_centroid_norm" in fin and fin["geno_centroid_norm"] > 0.0
+        assert "geno_unit_euclid_var" in fin
+        # Particulate / extrapolative crossover should resist rapid collapse vs C01
+        assert fin["geno_cosine_dist"] > 0.05
+
+

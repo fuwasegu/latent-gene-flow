@@ -63,6 +63,29 @@ def blend_slerp(
     return out, (ma | mb)
 
 
+def blend_token_crossover(
+    fa: torch.Tensor,
+    ma: torch.Tensor,
+    fb: torch.Tensor,
+    mb: torch.Tensor,
+    seed: int,
+    p: float = 0.5,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Particulate token-wise uniform crossover (K05, §10.4).
+
+    Each token slot t independently inherits (fa[t], ma[t]) with probability 1 - p
+    or (fb[t], mb[t]) with probability p. Uses a CPU generator for cross-device
+    reproducibility. If no tokens remain active, falls back to parent A.
+    """
+    gen = torch.Generator(device="cpu").manual_seed(int(seed))
+    choose_b = (torch.rand(fa.shape[0], generator=gen) < p).to(fa.device)
+    out = torch.where(choose_b.unsqueeze(-1), fb, fa)
+    mask = torch.where(choose_b, mb, ma)
+    if not mask.any():
+        return fa.clone(), ma.clone()
+    return out, mask
+
+
 def blend(
     fa: torch.Tensor,
     ma: torch.Tensor,
@@ -70,20 +93,29 @@ def blend(
     mb: torch.Tensor,
     alpha: float,
     method: str = "lerp",
+    seed: int | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    if method == "lerp":
+    if method in ("lerp", "extrapolation"):
         return blend_lerp(fa, ma, fb, mb, alpha)
     if method == "slerp":
         return blend_slerp(fa, ma, fb, mb, alpha)
+    if method == "token_crossover":
+        if seed is None:
+            raise ValueError("token_crossover requires a crossover seed")
+        return blend_token_crossover(fa, ma, fb, mb, seed=seed, p=0.5)
     raise ValueError(f"Unknown interpolation method: {method!r}")
+
+
+def pooled_raw(f: torch.Tensor, m: torch.Tensor) -> torch.Tensor:
+    """Unnormalized masked mean pooling over token dimension (for Euclidean V_t & R)."""
+    w = m.float().unsqueeze(-1)
+    denom = w.sum().clamp_min(1.0)
+    return (f * w).sum(dim=0) / denom
 
 
 def pooled(f: torch.Tensor, m: torch.Tensor) -> torch.Tensor:
     """L2-normalized masked mean pooling over token dimension."""
-    w = m.float().unsqueeze(-1)
-    denom = w.sum().clamp_min(1.0)
-    v = (f * w).sum(dim=0) / denom
-    return F.normalize(v, dim=0)
+    return F.normalize(pooled_raw(f, m), dim=0)
 
 
 def mutate(

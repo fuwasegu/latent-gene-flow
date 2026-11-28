@@ -128,6 +128,19 @@ CONDITIONS: dict[str, dict] = {
         "selection": "random",
         "interpolation": "slerp",
     },
+    # --- Particulate & variance-preserving crossover controls (§10.4, Claim C4) ---
+    "K05_token_crossover": {
+        "introgression_weight": 0.0,
+        "pairing": "random",
+        "selection": "random",
+        "interpolation": "token_crossover",
+    },
+    "K06_extrapolation": {
+        "introgression_weight": 0.0,
+        "pairing": "random",
+        "selection": "random",
+        "interpolation": "extrapolation",
+    },
     # --- Alternative founder set (founder dependence check) ---
     "F01_alt_baseline": {
         "founder_set": "alt",
@@ -175,9 +188,12 @@ SUITES: dict[str, list[str]] = {
         "K02_high_mut",
         "K03_slerp_baseline",
         "K04_slerp_flow25",
+        "K05_token_crossover",
+        "K06_extrapolation",
         "F01_alt_baseline",
         "F02_alt_flow25_novelty_arch",
     ],
+    "c4_controls": ["K05_token_crossover", "K06_extrapolation"],
     "all": list(CONDITIONS.keys()),
 }
 
