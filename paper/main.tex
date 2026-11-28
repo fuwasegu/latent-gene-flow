@@ -74,9 +74,16 @@ In quantitative genetics, \citet{barton2017infinitesimal} rigorously derive the 
 \section{Formal Framework and Experimental Design}
 \label{sec:method}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig0_concept_mechanism.pdf}
+  \caption{\textbf{Overview of the frozen conditioning-space breeding system.} Parental text-conditioning tensors ($G_1, G_2 \in \mathbb{R}^{64 \times 2048}$ from frozen \texttt{voyage-4-nano}) are recombined via binary Lerp ($w=0$, C1), ternary introgression with a 12-species external wild pool ($w>0$, C2), or non-blending controls (K05 token crossover / K06 extrapolation, C4), then rendered through the frozen flow-matching generator (\texttt{LiliPixel-V1-190M}) without any weight updates and iterated over $t=1\dots 20$ generations.}
+  \label{fig:concept}
+\end{figure}
+
 \subsection{Frozen Conditioning-Space Breeding System}
 
-We use the frozen flow-matching sprite generator \texttt{Pinkstack/LiliPixel-V1-190M} (191M parameters, $32\times 32$ RGBA output, 30 inference steps, guidance $3.0$; pinned commit \texttt{cd635bfd}) paired with the frozen text encoder \texttt{MongoDB/voyage-4-nano} (pinned commit \texttt{587d8d6d}), which maps each prompt to a conditioning tensor $G \in \mathbb{R}^{L \times D}$ ($L=64$ tokens, $D=2048$) and binary attention mask $M \in \{0,1\}^L$.
+Figure~\ref{fig:concept} summarizes the end-to-end breeding pipeline. We use the frozen flow-matching sprite generator \texttt{Pinkstack/LiliPixel-V1-190M} (191M parameters, $32\times 32$ RGBA output, 30 inference steps, guidance $3.0$; pinned commit \texttt{cd635bfd}) paired with the frozen text encoder \texttt{MongoDB/voyage-4-nano} (pinned commit \texttt{587d8d6d}), which maps each prompt to a conditioning tensor $G \in \mathbb{R}^{L \times D}$ ($L=64$ tokens, $D=2048$) and binary attention mask $M \in \{0,1\}^L$.
 
 Each run begins at generation $t=0$ with 6 founder species (Founder Set A: \emph{cute green dragon}, \emph{blue slime monster}, \emph{red fox}, \emph{white owl}, \emph{purple mushroom creature}, \emph{yellow chick bird}; Founder Set B replaces these with 6 disjoint species including \emph{brown bear} and \emph{pink turtle} for robustness). At each generation $t=1,\dots,20$, parents are paired into $\lfloor N_t / 2 \rfloor$ couples (uniformly dropping one random individual if $N_t$ is odd), each couple produces 3 offspring with mixing ratios $\alpha \in \{0.35, 0.50, 0.65\}$, and the candidate pool is trimmed to population cap $N=16$ via the selection rule.
 
@@ -172,6 +179,15 @@ Figure~\ref{fig:c1}B and Table~\ref{tab:nscaling} confirm $N$-invariance across 
   \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_generation_strip_c01_vs_c05.pdf}
+  \caption{\textbf{Population snapshots across generations (\texttt{seed=101}).} Real rendered sprites at generations 0 (all 6 founders), 5, 10, and 20 (first 8 of 16 individuals) contrasting closed binary blending (\texttt{C01\_baseline}, top) against ternary gene flow (\texttt{C05\_flow25}, bottom), annotated with per-generation $V_t$ and CLIP Vendi Score.}
+  \label{fig:genstrip}
+\end{figure}
+
+Figure~\ref{fig:genstrip} illustrates this divergence directly in phenotype space over generations $0, 5, 10$, and $20$ (\texttt{seed=101}): whereas \texttt{C01\_baseline} visibly homogenizes into fox-like morphs by generation 10 ($V_{10}=0.39$, $V_{20}=0.13$), \texttt{C05\_flow25} maintains diverse wild-introgressed morphologies throughout ($V_{20}=16.56$).
+
 \subsection{C2: Model Discrimination Under Continuous Gene Flow}
 
 \begin{figure}[t]
@@ -236,7 +252,14 @@ Both non-blending operators also exhibit markedly higher CLIP parental dominance
 
 \subsection{Full Factorial Effects, Null Archive Result (H5), and Robustness}
 
-Across the 60 factorial runs ($n=5$), \textbf{Factor A (gene flow)} dominates every metric: $A=0.25$ vs.\ $A=0$ yields MWU $p = 3.02 \times 10^{-11}$ on $V_{20}$ ($15.75$ vs.\ $0.14$), cosine Vendi ($1.10$ vs.\ $1.00$), and CLIP Vendi ($1.66$ vs.\ $1.22$), and $p = 1.24 \times 10^{-10}$ on dominant morph share ($0.25$ vs.\ $0.66$). Within $A=0.25$, \textbf{Factor B (outcross)} modestly \emph{reduces} genotype variance $V_{20}$ relative to random pairing (MWU $p=0.008$) with no effect on CLIP Vendi ($p=0.901$). \textbf{Factor C (selection)} is null across all metrics (KW $p=0.21\text{--}0.72$).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_pedigree_tree_c01_vs_c05.pdf}
+  \caption{\textbf{Pedigree DAGs and ancestry composition reconstructed from \texttt{pedigree.json} (\texttt{seed=101}).} \textbf{A, C:} Under closed binary blending (\texttt{C01\_baseline}, $w=0$), every individual retains a homogenized blend of all six founders while dominant founder identity converges uniformly to \texttt{F3} (red fox) by generation 15. \textbf{B, D:} Under ternary gene flow (\texttt{C05\_flow25}, $w=0.25$), continuous introgression from the 12-species wild pool (distinct node colors in B; dark slate aggregate in D) rapidly replaces founder ancestry and sustains multi-lineage diversity.}
+  \label{fig:pedigree}
+\end{figure}
+
+Figure~\ref{fig:pedigree} contrasts the underlying pedigree structure and ancestry flow of \texttt{C01\_baseline} and \texttt{C05\_flow25} (\texttt{seed=101}), illustrating how closed blending homogenizes parental lineages whereas ternary introgression continuously refreshes the gene pool. Across the 60 factorial runs ($n=5$), \textbf{Factor A (gene flow)} dominates every metric: $A=0.25$ vs.\ $A=0$ yields MWU $p = 3.02 \times 10^{-11}$ on $V_{20}$ ($15.75$ vs.\ $0.14$), cosine Vendi ($1.10$ vs.\ $1.00$), and CLIP Vendi ($1.66$ vs.\ $1.22$), and $p = 1.24 \times 10^{-10}$ on dominant morph share ($0.25$ vs.\ $0.66$). Within $A=0.25$, \textbf{Factor B (outcross)} modestly \emph{reduces} genotype variance $V_{20}$ relative to random pairing (MWU $p=0.008$) with no effect on CLIP Vendi ($p=0.901$). \textbf{Factor C (selection)} is null across all metrics (KW $p=0.21\text{--}0.72$).
 
 Specifically, testing \textbf{H5 (archive minus no-archive novelty)} across all 20 paired seed comparisons (4 pairs $\times$ 5 seeds) yields null results on every metric (Wilcoxon $p=0.35\text{--}0.92$, median difference $0.0000$). Inspection of raw features reveals a clean geometric explanation: under blending contraction, offspring lie inside the nested convex hull of the current population, so historical archive vectors sit on outer shells. Under $1$-NN novelty scoring (\texttt{novelty\_k=1}), the archive is closer than the current population for only $13/300$ ($4.3\%$) of individuals in \texttt{C09\_outcross\_novelty} (\texttt{seed=103}), making archival novelty an exact no-op in that seed and nearly inert across all seeds.
 
