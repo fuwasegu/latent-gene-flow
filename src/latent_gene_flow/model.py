@@ -39,12 +39,14 @@ def detect_device(requested: str = "auto") -> str:
 class LiliPixelBackend:
     """Production backend wrapping Pinkstack/LiliPixel-V1-190M + MongoDB/voyage-4-nano."""
 
-    PIPELINE_URL = "https://huggingface.co/{model_id}/raw/main/pipeline.py"
+    PIPELINE_URL = "https://huggingface.co/{model_id}/raw/{revision}/pipeline.py"
 
     def __init__(
         self,
         model_id: str = "Pinkstack/LiliPixel-V1-190M",
+        model_revision: str = "cd635bfd18bd838d0137aa6450e1fbba269a9d9a",
         text_encoder_id: str = "MongoDB/voyage-4-nano",
+        text_encoder_revision: str = "587d8d6dcaec029a9779c2098d6af020e4a07c01",
         device: str = "auto",
         image_size: int = 32,
         steps: int = 30,
@@ -57,12 +59,14 @@ class LiliPixelBackend:
         self.steps = steps
         self.guidance = guidance
         self.batch_size = batch_size
+        self.model_revision = model_revision
+        self.text_encoder_revision = text_encoder_revision
 
         cache_root = Path(cache_dir) if cache_dir else Path.home() / ".cache" / "latent_gene_flow"
         cache_root.mkdir(parents=True, exist_ok=True)
-        pipeline_path = cache_root / "lilipixel_pipeline.py"
+        pipeline_path = cache_root / f"lilipixel_pipeline_{model_revision[:12]}.py"
         if not pipeline_path.exists():
-            url = self.PIPELINE_URL.format(model_id=model_id)
+            url = self.PIPELINE_URL.format(model_id=model_id, revision=model_revision)
             urllib.request.urlretrieve(url, pipeline_path)
 
         spec = importlib.util.spec_from_file_location("lilipixel_pipeline", pipeline_path)

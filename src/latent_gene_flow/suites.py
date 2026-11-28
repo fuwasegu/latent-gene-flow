@@ -62,6 +62,27 @@ CONDITIONS: dict[str, dict] = {
         "pairing": "outcross",
         "selection": "novelty_archive",
     },
+    # --- Remaining 4 cells to complete the full 2x2x3 (A x B x C) factorial ---
+    "C09_outcross_novelty": {
+        "introgression_weight": 0.0,
+        "pairing": "outcross",
+        "selection": "novelty",
+    },
+    "C10_outcross_novelty_arch": {
+        "introgression_weight": 0.0,
+        "pairing": "outcross",
+        "selection": "novelty_archive",
+    },
+    "C11_flow25_novelty_randpair": {
+        "introgression_weight": 0.25,
+        "pairing": "random",
+        "selection": "novelty",
+    },
+    "C12_flow25_novelty_arch_randpair": {
+        "introgression_weight": 0.25,
+        "pairing": "random",
+        "selection": "novelty_archive",
+    },
     # --- Gene flow rate sweep (H2) ---
     "S01_flow10": {
         "introgression_weight": 0.10,
@@ -128,6 +149,20 @@ SUITES: dict[str, list[str]] = {
         "C07_flow25_novelty",
         "C08_flow25_novelty_arch",
     ],
+    "factorial_full": [
+        "C01_baseline",
+        "C02_outcross",
+        "C03_novelty",
+        "C04_novelty_arch",
+        "C05_flow25",
+        "C06_flow25_outcross",
+        "C07_flow25_novelty",
+        "C08_flow25_novelty_arch",
+        "C09_outcross_novelty",
+        "C10_outcross_novelty_arch",
+        "C11_flow25_novelty_randpair",
+        "C12_flow25_novelty_arch_randpair",
+    ],
     "sweep": ["S01_flow10", "S02_flow40"],
     "controls": [
         "K01_asexual_mut",
@@ -153,18 +188,30 @@ def build_config(condition: str, seed: int = 101, **overrides) -> ExperimentConf
 def build_suite(
     suite_name: str,
     seeds: list[int] | None = None,
+    block_by_seed: bool = True,
     **overrides,
 ) -> list[ExperimentConfig]:
+    """Build a list of ExperimentConfigs for a suite.
+
+    When block_by_seed=True (default, following experimental-design blocking),
+    schedules all conditions for seed 1, then all conditions for seed 2, etc.,
+    so even a partially completed multi-session run yields balanced replicate blocks.
+    """
     if suite_name not in SUITES:
         raise ValueError(f"Unknown suite {suite_name!r}. Available: {sorted(SUITES)}")
     if seeds is None:
         seeds = [101] if suite_name == "smoke" else [101, 102, 103, 104, 105]
     configs = []
-    for cond in SUITES[suite_name]:
-        for s in seeds:
-            extra = dict(overrides)
-            if suite_name == "smoke":
-                extra.setdefault("n_gen", 5)
-                extra.setdefault("pop_cap", 8)
-            configs.append(build_config(cond, seed=s, **extra))
+    conds = SUITES[suite_name]
+    pairs = (
+        [(cond, s) for s in seeds for cond in conds]
+        if block_by_seed
+        else [(cond, s) for cond in conds for s in seeds]
+    )
+    for cond, s in pairs:
+        extra = dict(overrides)
+        if suite_name == "smoke":
+            extra.setdefault("n_gen", 5)
+            extra.setdefault("pop_cap", 8)
+        configs.append(build_config(cond, seed=s, **extra))
     return configs

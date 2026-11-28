@@ -13,5 +13,6 @@ this workspace.
 | `scientific-visualization` | Publication-quality figures: diversity time series, pedigree charts. |
 | `peer-review` | Structured pre-submission review of the manuscript draft. |
 | `citation-management` | BibTeX management and citation verification for the reference list. |
+| `colab-operator` | Official `googlecolab/google-colab-cli` skill for provisioning and running GPU experiments on Google Colab. |
 
 Fetched and file-verified on 2026-11-28.

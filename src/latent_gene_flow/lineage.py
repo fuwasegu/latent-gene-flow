@@ -122,16 +122,18 @@ def analyze_lineage(pedigree: list[dict[str, Any]]) -> dict[str, Any]:
             }
         )
 
-    # Founder extinction generation (first generation where share == 0 and never returns)
+    # Founder extinction generation: first generation after which the founder
+    # never reappears (i.e. permanent extinction; review L-5).
     founder_extinction: dict[str, int | None] = {}
     for f in founders:
-        present = set(founder_presence[f])
-        ext_gen = None
-        for g in sorted_gens:
-            if g not in present:
-                ext_gen = g
-                break
-        founder_extinction[f] = ext_gen
+        present = founder_presence[f]
+        if not present:
+            founder_extinction[f] = sorted_gens[0] if sorted_gens else 0
+        elif present[-1] == sorted_gens[-1]:
+            founder_extinction[f] = None
+        else:
+            last_idx = sorted_gens.index(present[-1])
+            founder_extinction[f] = sorted_gens[last_idx + 1]
 
     final_g = sorted_gens[-1] if sorted_gens else 0
     final_ids = gens.get(final_g, [])

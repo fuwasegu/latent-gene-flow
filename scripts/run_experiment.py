@@ -76,7 +76,9 @@ def main() -> None:
     else:
         backend = LiliPixelBackend(
             model_id=sample_cfg.model_id,
+            model_revision=sample_cfg.model_revision,
             text_encoder_id=sample_cfg.text_encoder_id,
+            text_encoder_revision=sample_cfg.text_encoder_revision,
             device=args.device,
             image_size=sample_cfg.image_size,
             steps=sample_cfg.steps,

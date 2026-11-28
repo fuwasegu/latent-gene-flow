@@ -18,7 +18,7 @@ from latent_gene_flow.genetics import blend, blend_lerp, blend_slerp, mutate, po
 from latent_gene_flow.lineage import analyze_lineage, compute_ancestry
 from latent_gene_flow.metrics import evaluate_run, mean_pairwise_cosine_distance, vendi_score
 from latent_gene_flow.model import MockBackend
-from latent_gene_flow.suites import build_config
+from latent_gene_flow.suites import build_config, build_suite
 
 
 def test_blend_lerp_and_slerp():
@@ -127,3 +127,35 @@ def test_all_condition_types_and_metrics(tmp_path: Path):
         assert (rdir / "metrics.csv").exists()
         assert msum["final"]["geno_vendi"] >= 1.0
         assert msum["final"]["pheno_color_vendi"] >= 1.0
+
+
+def test_review_fixes_factorial_extinction_and_pop_trajectory(tmp_path: Path):
+    # H-1: full 2x2x3 factorial has all 12 distinct (A, B, C) combinations and is seed-blocked
+    cfgs = build_suite("factorial_full", seeds=[101, 102])
+    assert len(cfgs) == 24
+    combos = {
+        (c.introgression_weight, c.pairing, c.selection)
+        for c in cfgs[:12]
+    }
+    assert len(combos) == 12
+    assert all(c.seed == 101 for c in cfgs[:12])
+    assert all(c.seed == 102 for c in cfgs[12:])
+
+    # L-2: A=0 and A=0.25 share exact same population-size trajectory (no odd double-introgression)
+    backend = MockBackend()
+    s0 = BreedingEngine(build_config("C01_baseline", seed=101, n_gen=4, pop_cap=16), backend, tmp_path / "a0").run(verbose=False)
+    s25 = BreedingEngine(build_config("C05_flow25", seed=101, n_gen=4, pop_cap=16), backend, tmp_path / "a25").run(verbose=False)
+    assert s0["n_individuals"] == s25["n_individuals"]
+
+    # L-5: permanent extinction checks last present gen (not first gap)
+    ped = [
+        {"id": "F1", "gen": 0, "parents": None, "alpha": None, "wild": None, "wild_weight": None},
+        {"id": "F2", "gen": 0, "parents": None, "alpha": None, "wild": None, "wild_weight": None},
+        {"id": "G1-01", "gen": 1, "parents": ["F1", "F1"], "alpha": 0.5, "wild": None, "wild_weight": None},
+        {"id": "G2-01", "gen": 2, "parents": ["F1", "F2"], "alpha": 0.5, "wild": None, "wild_weight": None},
+        {"id": "G3-01", "gen": 3, "parents": ["G1-01", "G1-01"], "alpha": 0.5, "wild": None, "wild_weight": None},
+    ]
+    lin = analyze_lineage(ped)
+    assert lin["founder_extinction_gen"]["F1"] is None
+    assert lin["founder_extinction_gen"]["F2"] == 3  # absent in gen 1, returned in gen 2, extinct in gen 3
+

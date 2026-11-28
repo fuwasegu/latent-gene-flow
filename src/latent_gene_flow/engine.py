@@ -121,27 +121,25 @@ class BreedingEngine:
         current: list[str],
         vecs: dict[str, torch.Tensor],
     ) -> list[tuple[str, str]]:
+        """Pair individuals without replacement.
+
+        If population size is odd (e.g. gen 1 with 9 individuals), the leftover
+        individual is left unpaired consistently across all conditions so that
+        A=0 and A>0 share the exact same population-size trajectory and no
+        double-introgression occurs (review L-2).
+        """
         pool = list(current)
         if self.cfg.pairing == "random":
             self.rng.shuffle(pool)
-            pairs = [(pool[i], pool[i + 1]) for i in range(0, len(pool) - 1, 2)]
-            if len(pool) % 2 == 1 and self.cfg.introgression_weight > 0.0:
-                wname = self.rng.choice(self.cfg.wild_pool)
-                pairs.append((pool[-1], "WILD:" + wname))
-            return pairs
+            return [(pool[i], pool[i + 1]) for i in range(0, len(pool) - 1, 2)]
 
         if self.cfg.pairing == "outcross":
-            # Deterministic tie-breaking after shuffling initial order slightly? No,
-            # preserve current order as in pilot2 so max-distance greedy pairing is clean.
             pairs = []
             while len(pool) >= 2:
                 a = pool.pop(0)
                 b = max(pool, key=lambda c: 1.0 - float((vecs[a] @ vecs[c]).item()))
                 pool.remove(b)
                 pairs.append((a, b))
-            if pool and self.cfg.introgression_weight > 0.0:
-                wname = self.rng.choice(self.cfg.wild_pool)
-                pairs.append((pool[0], "WILD:" + wname))
             return pairs
 
         raise ValueError(f"Unknown pairing: {self.cfg.pairing}")
