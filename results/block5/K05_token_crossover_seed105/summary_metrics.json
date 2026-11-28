@@ -1,0 +1,269 @@
+{
+  "run_dir": "/content/runs/block5/K05_token_crossover_seed105",
+  "n_generations": 20,
+  "gen0": {
+    "gen": 0,
+    "n": 6,
+    "founder_alive": 6,
+    "founder_effective_n": 6.0,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.791759469228055,
+    "lineage_effective_n": 6.0,
+    "lineage_hhi": 0.16666666666666666,
+    "dominant_lineage": "F1",
+    "dominant_lineage_share": 0.16666666666666666,
+    "dominant_count_lineage": "F1",
+    "dominant_count_frac": 0.16666666666666666,
+    "geno_cosine_dist": 0.2625899816933861,
+    "geno_vendi": 2.3663122237113514,
+    "geno_unit_euclid_var": 0.21882499056174368,
+    "geno_unit_centroid_norm": 0.8838410692063962,
+    "geno_euclid_var": 353.40446334162976,
+    "geno_centroid_norm": 35.29915567338002,
+    "pheno_color_dist": 0.0845639738105195,
+    "pheno_color_vendi": 1.390549833024644,
+    "pheno_clip_dist": 0.16909543330223853,
+    "pheno_clip_vendi": 1.8676571336327434,
+    "pheno_clip_dom_morph": "cute green dragon",
+    "pheno_clip_dom_share": 0.16666666666666666,
+    "pheno_clip_morph_hhi": 0.16666666666666666,
+    "pheno_clip_morph_entropy": 1.791759469228055
+  },
+  "final": {
+    "gen": 20,
+    "n": 16,
+    "founder_alive": 6,
+    "founder_effective_n": 5.898684387281207,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.7747293408402012,
+    "lineage_effective_n": 5.898684387281207,
+    "lineage_hhi": 0.1720892076245235,
+    "dominant_lineage": "F6",
+    "dominant_lineage_share": 0.19358128309249878,
+    "dominant_count_lineage": "F6",
+    "dominant_count_frac": 1.0,
+    "geno_cosine_dist": 0.07436469084622288,
+    "geno_vendi": 1.4342525566289468,
+    "geno_unit_euclid_var": 0.06971689859175814,
+    "geno_unit_centroid_norm": 0.9645118536529216,
+    "geno_euclid_var": 211.13891741373965,
+    "geno_centroid_norm": 40.681623885015625,
+    "pheno_color_dist": 0.03603326316924915,
+    "pheno_color_vendi": 1.1843659849250032,
+    "pheno_clip_dist": 0.11917735131084684,
+    "pheno_clip_vendi": 1.838722483982473,
+    "pheno_clip_dom_asymmetry": 0.1405388066176226,
+    "pheno_clip_parent_dist_ratio": 1.0694488700053486,
+    "pheno_clip_dom_morph": "one-eyed eyeball monster",
+    "pheno_clip_dom_share": 0.3125,
+    "pheno_clip_morph_hhi": 0.25,
+    "pheno_clip_morph_entropy": 1.4740568252732047
+  },
+  "founder_extinction_gen": {
+    "F1": null,
+    "F2": null,
+    "F3": null,
+    "F4": null,
+    "F5": null,
+    "F6": null
+  },
+  "final_shares": {
+    "F4": 0.18171089887619019,
+    "F1": 0.18171089887619019,
+    "F6": 0.19358128309249878,
+    "F2": 0.19358128309249878,
+    "F3": 0.12470781803131104,
+    "F5": 0.12470781803131104
+  },
+  "established_wild_species": [],
+  "final_clip_zero_shot": {
+    "one-eyed eyeball monster": 5,
+    "blue slime monster": 5,
+    "yellow chick bird": 3,
+    "skeleton fish": 2,
+    "robot cat": 1
+  },
+  "clip_zero_shot_by_gen": {
+    "0": {
+      "cute green dragon": 1,
+      "blue slime monster": 1,
+      "red fox": 1,
+      "white owl": 1,
+      "purple mushroom monster": 1,
+      "yellow chick bird": 1
+    },
+    "1": {
+      "yellow chick bird": 2,
+      "red fox": 2,
+      "blue slime monster": 1,
+      "cute green dragon": 1,
+      "bat creature": 1,
+      "frog monster": 1,
+      "purple mushroom monster": 1
+    },
+    "2": {
+      "yellow chick bird": 5,
+      "frog monster": 2,
+      "red fox": 2,
+      "spooky ghost": 1,
+      "cute green dragon": 1,
+      "purple mushroom monster": 1
+    },
+    "3": {
+      "yellow chick bird": 6,
+      "red fox": 2,
+      "bat creature": 2,
+      "spooky ghost": 1,
+      "snail dragon": 1,
+      "blue slime monster": 1,
+      "frog monster": 1,
+      "purple mushroom monster": 1,
+      "robot cat": 1
+    },
+    "4": {
+      "yellow chick bird": 9,
+      "frog monster": 2,
+      "blue slime monster": 1,
+      "robot cat": 1,
+      "purple mushroom monster": 1,
+      "red fox": 1,
+      "one-eyed eyeball monster": 1
+    },
+    "5": {
+      "yellow chick bird": 10,
+      "cute green dragon": 1,
+      "red fox": 1,
+      "purple mushroom monster": 1,
+      "skeleton fish": 1,
+      "one-eyed eyeball monster": 1,
+      "octopus monster": 1
+    },
+    "6": {
+      "yellow chick bird": 6,
+      "blue slime monster": 3,
+      "pumpkin monster": 2,
+      "one-eyed eyeball monster": 1,
+      "purple mushroom monster": 1,
+      "jellyfish monster": 1,
+      "cute green dragon": 1,
+      "red fox": 1
+    },
+    "7": {
+      "yellow chick bird": 6,
+      "blue slime monster": 4,
+      "purple mushroom monster": 2,
+      "red fox": 2,
+      "one-eyed eyeball monster": 1,
+      "octopus monster": 1
+    },
+    "8": {
+      "yellow chick bird": 6,
+      "blue slime monster": 4,
+      "red fox": 3,
+      "purple mushroom monster": 2,
+      "jellyfish monster": 1
+    },
+    "9": {
+      "yellow chick bird": 5,
+      "frog monster": 3,
+      "red fox": 2,
+      "skeleton fish": 2,
+      "purple mushroom monster": 2,
+      "blue slime monster": 1,
+      "snail dragon": 1
+    },
+    "10": {
+      "purple mushroom monster": 4,
+      "yellow chick bird": 4,
+      "blue slime monster": 3,
+      "frog monster": 2,
+      "red fox": 2,
+      "snail dragon": 1
+    },
+    "11": {
+      "red fox": 4,
+      "yellow chick bird": 4,
+      "purple mushroom monster": 3,
+      "blue slime monster": 1,
+      "cactus monster": 1,
+      "pumpkin monster": 1,
+      "one-eyed eyeball monster": 1,
+      "frog monster": 1
+    },
+    "12": {
+      "yellow chick bird": 6,
+      "purple mushroom monster": 4,
+      "red fox": 3,
+      "one-eyed eyeball monster": 2,
+      "cactus monster": 1
+    },
+    "13": {
+      "purple mushroom monster": 6,
+      "yellow chick bird": 4,
+      "red fox": 4,
+      "robot cat": 1,
+      "frog monster": 1
+    },
+    "14": {
+      "purple mushroom monster": 4,
+      "yellow chick bird": 3,
+      "blue slime monster": 3,
+      "frog monster": 2,
+      "jellyfish monster": 2,
+      "octopus monster": 1,
+      "snail dragon": 1
+    },
+    "15": {
+      "blue slime monster": 5,
+      "purple mushroom monster": 4,
+      "yellow chick bird": 3,
+      "one-eyed eyeball monster": 2,
+      "octopus monster": 1,
+      "frog monster": 1
+    },
+    "16": {
+      "yellow chick bird": 6,
+      "purple mushroom monster": 4,
+      "blue slime monster": 3,
+      "bat creature": 1,
+      "jellyfish monster": 1,
+      "cactus monster": 1
+    },
+    "17": {
+      "blue slime monster": 6,
+      "purple mushroom monster": 4,
+      "yellow chick bird": 3,
+      "jellyfish monster": 1,
+      "frog monster": 1,
+      "cactus monster": 1
+    },
+    "18": {
+      "blue slime monster": 4,
+      "purple mushroom monster": 3,
+      "frog monster": 2,
+      "one-eyed eyeball monster": 2,
+      "yellow chick bird": 2,
+      "red fox": 1,
+      "pumpkin monster": 1,
+      "skeleton fish": 1
+    },
+    "19": {
+      "blue slime monster": 6,
+      "frog monster": 3,
+      "octopus monster": 2,
+      "one-eyed eyeball monster": 2,
+      "pumpkin monster": 1,
+      "yellow chick bird": 1,
+      "cactus monster": 1
+    },
+    "20": {
+      "one-eyed eyeball monster": 5,
+      "blue slime monster": 5,
+      "yellow chick bird": 3,
+      "skeleton fish": 2,
+      "robot cat": 1
+    }
+  }
+}
