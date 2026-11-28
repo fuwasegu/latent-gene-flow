@@ -480,6 +480,10 @@ def write_markdown_report(summary: dict[str, Any]) -> str:
             f"| {ns['pop_cap']} | {ns['v0']:.1f} → {ns['v5']:.2f} → {ns['v10']:.2f} → {ns['v20']:.2f} | "
             f"{ns['rho_1_10']:.4f} | {ns['rho_blend_theory']:.4f} | {ns['rho_WF_theory']:.4f} |"
         )
+    lines += [
+        "",
+        "> *Note on $N=8$*: The single-seed fit $\\rho_{1..10}=0.4032$ sits slightly below the theoretical blending rate $0.4637$ ($\\Delta=-0.0605$), reflecting small-sample stochasticity and earlier arrival at the mutation floor ($V_{10}=0.04$). In contrast, $N=16$ ($0.4849$ vs. $0.4969$) and $N=64$ ($0.5164$ vs. $0.5217$) match blending theory within $2.5\\%$, while diverging sharply from Wright-Fisher drift ($0.8750\\text{--}0.9844$).",
+    ]
 
     lines += [
         "",
@@ -534,6 +538,10 @@ def write_markdown_report(summary: dict[str, Any]) -> str:
             lines.append(
                 f"| `{cname}` | `{c['metric']}` | {c['a']['median']:.3f} | {c['b']['median']:.3f} | {rat_str} | {c['wilcoxon_p_twosided']:.4f} |"
             )
+    lines += [
+        "",
+        "> *Note on Wilcoxon $p$-values at $n=5$*: For a two-sided exact Wilcoxon signed-rank test with $n=5$ paired seeds, $p = 2 \\times 2^{-5} = 0.0625$ is the **theoretical minimum attainable $p$-value** (achieved when all 5/5 seeds agree in sign). Paired contrasts at $n=5$ should therefore be interpreted via effect sizes (ratios and medians) and 5/5 directional consistency rather than an $\\alpha=0.05$ cutoff.",
+    ]
 
     lines += [
         "",

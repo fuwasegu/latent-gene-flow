@@ -49,6 +49,8 @@ Total runs analyzed: **96** (90 core `18 × 5` + 4 Block 1 supplementary `K03/K0
 | 16 | 353.4 → 12.09 → 0.39 → 0.13 | 0.4849 | 0.4969 | 0.9375 |
 | 64 | 353.4 → 8.07 → 0.47 → 0.09 | 0.5164 | 0.5217 | 0.9844 |
 
+> *Note on $N=8$*: The single-seed fit $\rho_{1..10}=0.4032$ sits slightly below the theoretical blending rate $0.4637$ ($\Delta=-0.0605$), reflecting small-sample stochasticity and earlier arrival at the mutation floor ($V_{10}=0.04$). In contrast, $N=16$ ($0.4849$ vs. $0.4969$) and $N=64$ ($0.5164$ vs. $0.5217$) match blending theory within $2.5\%$, while diverging sharply from Wright-Fisher drift ($0.8750\text{--}0.9844$).
+
 ## 3. Claim C2 — §10.4 #3 Model Discrimination ($w \in \{0.10, 0.25, 0.40\}$, `n=5`)
 
 Observed equilibrium $V_{\text{eq}}$ (gen 10–20 mean across `n=5`): `w=0.10`: **3.24**, `w=0.25`: **16.60**, `w=0.40`: **37.36** (scale-free ratios to `w=0.10`: **1.00 : 5.12 : 11.52**).
@@ -85,6 +87,8 @@ Implied $V_{\text{ext}}$ under M3/M4 independently at each $w$: 193.7 (`w=0.10`)
 | `K05_vs_C01_clip_vendi` | `pheno_clip_vendi` | 1.763 | 1.278 | 1.4× [1.2–1.5] | 0.0625 |
 | `K06_vs_C01_Vt` | `geno_euclid_var` | 35.168 | 0.059 | 537.8× [269.1–12747.4] | 0.0625 |
 | `K06_vs_C01_clip_vendi` | `pheno_clip_vendi` | 1.439 | 1.278 | 1.1× [1.1–1.3] | 0.0625 |
+
+> *Note on Wilcoxon $p$-values at $n=5$*: For a two-sided exact Wilcoxon signed-rank test with $n=5$ paired seeds, $p = 2 \times 2^{-5} = 0.0625$ is the **theoretical minimum attainable $p$-value** (achieved when all 5/5 seeds agree in sign). Paired contrasts at $n=5$ should therefore be interpreted via effect sizes (ratios and medians) and 5/5 directional consistency rather than an $\alpha=0.05$ cutoff.
 
 ## 6. CLIP Dominance Asymmetry (Mean across gens 1..20, `n=5`)
 

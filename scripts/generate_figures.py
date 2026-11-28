@@ -299,8 +299,13 @@ def make_fig3() -> None:
         save_fig(fig, "fig3_factorial_and_c3_c4")
 
 
-def make_fig4() -> None:
-    """Fig 4: Qualitative sprite gallery (Gen 20, seed=101) across key conditions."""
+def make_fig4(strict: bool = False) -> bool:
+    """Fig 4: Qualitative sprite gallery (Gen 20, seed=101) across key conditions.
+
+    Requires local `runs/block1/*/sprites/` (gitignored binary artifacts).
+    On a fresh clone where `runs/` is absent, skips cleanly with an explicit notice
+    unless `strict=True` is requested.
+    """
     rows_spec = [
         ("Founders (Gen 0)", RUNS_DIR / "block1" / "C01_baseline_seed101" / "sprites", 0, 6),
         ("C01 baseline (w=0)", RUNS_DIR / "block1" / "C01_baseline_seed101" / "sprites", 20, 8),
@@ -310,6 +315,19 @@ def make_fig4() -> None:
         ("K05 token crossover", RUNS_DIR / "block1" / "K05_token_crossover_seed101" / "sprites", 20, 8),
         ("K06 extrapolation", RUNS_DIR / "block1" / "K06_extrapolation_seed101" / "sprites", 20, 8),
     ]
+    missing = [str(sdir) for _, sdir, _, _ in rows_spec if not sdir.exists()]
+    if missing:
+        msg = (
+            "[SKIP Fig 4] Local gitignored sprite directories not found "
+            f"({len(missing)}/{len(rows_spec)} missing, e.g. {missing[0]}). "
+            "Pre-rendered docs/figures/fig4_qualitative_sprites_grid.[pdf|png] is committed; "
+            "re-run after generating local runs/block1 sprites to rebuild Fig 4."
+        )
+        if strict:
+            raise FileNotFoundError(msg)
+        print(msg)
+        return False
+
     n_rows = len(rows_spec)
     n_cols = 8
 
@@ -337,13 +355,22 @@ def make_fig4() -> None:
 
         fig.suptitle("Qualitative Gen-20 phenotypes across conditions (seed 101, first 8 individuals)", fontsize=9.5, fontweight="bold")
         save_fig(fig, "fig4_qualitative_sprites_grid")
+    return True
 
 
 def main() -> None:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Generate publication figures (Fig 1-4).")
+    parser.add_argument("--skip-fig4", action="store_true", help="Skip Fig 4 sprite montage.")
+    parser.add_argument("--strict-sprites", action="store_true", help="Fail if local runs/ sprites for Fig 4 are missing.")
+    args = parser.parse_args()
+
     make_fig1()
     make_fig2()
     make_fig3()
-    make_fig4()
+    if not args.skip_fig4:
+        make_fig4(strict=args.strict_sprites)
 
 
 if __name__ == "__main__":
