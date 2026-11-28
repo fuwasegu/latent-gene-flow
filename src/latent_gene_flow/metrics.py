@@ -98,6 +98,8 @@ class CLIPAnalyzer:
             inputs = self.processor(images=imgs, return_tensors="pt").to(self.device)
             with torch.no_grad():
                 feats = self.model.get_image_features(**inputs)
+                if not isinstance(feats, torch.Tensor):
+                    feats = feats.pooler_output
                 feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
             vecs.append(feats.cpu().numpy())
         return np.concatenate(vecs, axis=0)
@@ -108,6 +110,8 @@ class CLIPAnalyzer:
         inputs = self.processor(text=prompts, return_tensors="pt", padding=True).to(self.device)
         with torch.no_grad():
             feats = self.model.get_text_features(**inputs)
+            if not isinstance(feats, torch.Tensor):
+                feats = feats.pooler_output
             feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
         return feats.cpu().numpy()
 
