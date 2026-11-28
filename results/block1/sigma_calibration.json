@@ -1,0 +1,20 @@
+{
+  "0.1": {
+    "w": 0.1,
+    "mean_three_way_sq_displacement": 1144.0305090303775,
+    "mean_unit_mutation_sq_displacement": 1381.283510240697,
+    "sigma_matched": 0.91007543005941
+  },
+  "0.25": {
+    "w": 0.25,
+    "mean_three_way_sq_displacement": 2716.1508934868707,
+    "mean_unit_mutation_sq_displacement": 1381.283510240697,
+    "sigma_matched": 1.4022825604769673
+  },
+  "0.4": {
+    "w": 0.4,
+    "mean_three_way_sq_displacement": 5635.803086344401,
+    "mean_unit_mutation_sq_displacement": 1381.283510240697,
+    "sigma_matched": 2.019930801292461
+  }
+}
