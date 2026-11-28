@@ -13,7 +13,7 @@ import torch
 
 from .chart import render_family_chart
 from .config import ExperimentConfig
-from .genetics import blend, mutate, pooled
+from .genetics import blend, mutate, pooled, pooled_raw
 from .model import GenerativeBackend
 
 
@@ -87,20 +87,23 @@ class BreedingEngine:
         )
         if self.cfg.save_features:
             ids = [rec["id"] for rec in self.pedigree]
-            vecs = np.stack(
+            raw_vecs = np.stack(
                 [
-                    pooled(self.individuals[cid]["feats"], self.individuals[cid]["mask"])
+                    pooled_raw(self.individuals[cid]["feats"], self.individuals[cid]["mask"])
                     .detach()
                     .cpu()
                     .numpy()
                     for cid in ids
                 ]
             )
+            norms = np.linalg.norm(raw_vecs, axis=1, keepdims=True)
+            vecs = raw_vecs / np.where(norms > 0, norms, 1.0)
             np.savez_compressed(
                 self.features_path,
                 ids=np.array(ids),
                 gens=np.array([rec["gen"] for rec in self.pedigree], dtype=np.int32),
                 vectors=vecs.astype(np.float32),
+                raw_vectors=raw_vecs.astype(np.float32),
             )
 
     def _load_state(self) -> list[str]:
@@ -188,8 +191,22 @@ class BreedingEngine:
                 else:
                     B = self.individuals[pb]
                 for ci, alpha in enumerate(self.cfg.blend_alphas):
+                    xseed = None
+                    eff_alpha = float(alpha)
+                    if self.cfg.interpolation == "extrapolation":
+                        lo, hi = self.cfg.extrapolation_range
+                        eff_alpha = float(self.rng.uniform(lo, hi))
+                    elif self.cfg.interpolation == "token_crossover":
+                        xseed = self._next_seed()
+                        eff_alpha = 0.5
                     f, m = blend(
-                        A["feats"], A["mask"], B["feats"], B["mask"], alpha, method=self.cfg.interpolation
+                        A["feats"],
+                        A["mask"],
+                        B["feats"],
+                        B["mask"],
+                        eff_alpha,
+                        method=self.cfg.interpolation,
+                        seed=xseed,
                     )
                     wname = None
                     w_val = 0.0
@@ -197,13 +214,14 @@ class BreedingEngine:
                         wname = self.rng.choice(self.cfg.wild_pool)
                         wf, wm = self._wild_feats(wname)
                         w_val = min(0.95, self.cfg.introgression_weight + self.cfg.introgression_step * ci)
-                        f, m = blend(f, m, wf, wm, w_val, method=self.cfg.interpolation)
+                        f, m = blend(f, m, wf, wm, w_val, method="lerp")
                     cand.append(
                         {
                             "feats": f,
                             "mask": m,
                             "parents": (pa, pb),
-                            "alpha": float(alpha),
+                            "alpha": eff_alpha,
+                            "crossover_seed": xseed,
                             "mutated": False,
                             "mutation_seed": None,
                             "wild": wname,
@@ -398,6 +416,7 @@ class BreedingEngine:
                     "gen": g,
                     "parents": ch["parents"],
                     "alpha": ch["alpha"],
+                    "crossover_seed": ch.get("crossover_seed"),
                     "mutated": ch["mutated"],
                     "mutation_seed": ch["mutation_seed"],
                     "wild": ch["wild"],
@@ -425,6 +444,7 @@ class BreedingEngine:
                         "gen": g,
                         "parents": list(ind["parents"]),
                         "alpha": ind["alpha"],
+                        "crossover_seed": ind.get("crossover_seed"),
                         "mutated": ind["mutated"],
                         "mutation_seed": ind["mutation_seed"],
                         "wild": ind["wild"],

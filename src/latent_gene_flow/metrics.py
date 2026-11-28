@@ -19,6 +19,20 @@ def _l2_normalize_rows(V: np.ndarray) -> np.ndarray:
     return V / norms
 
 
+def euclidean_variance_and_centroid_norm(V: np.ndarray) -> tuple[float, float]:
+    """Compute within-generation Euclidean variance V_t and centroid norm R (§10.4).
+
+    V_t = (1/n) sum_i ||v_i - mean(v)||^2, R = ||mean(v)||.
+    """
+    if len(V) == 0:
+        return float("nan"), float("nan")
+    X = np.asarray(V, dtype=np.float64)
+    mu = X.mean(axis=0)
+    R = float(np.linalg.norm(mu))
+    V_t = float(np.mean(np.sum((X - mu) ** 2, axis=1)))
+    return V_t, R
+
+
 def mean_pairwise_cosine_distance(V: np.ndarray) -> float:
     """Mean pairwise cosine distance 1 - cos(u, v) over all i < j."""
     if len(V) < 2:
@@ -151,10 +165,20 @@ def evaluate_run(
         data = np.load(features_path)
         gens_arr = data["gens"]
         vecs_arr = data["vectors"]
+        has_raw = "raw_vectors" in data.files
+        raw_arr = data["raw_vectors"] if has_raw else None
         for g in sorted(rows_by_gen):
             V = vecs_arr[gens_arr == g]
             rows_by_gen[g]["geno_cosine_dist"] = mean_pairwise_cosine_distance(V)
             rows_by_gen[g]["geno_vendi"] = vendi_score(V)
+            vt_unit, r_unit = euclidean_variance_and_centroid_norm(V)
+            rows_by_gen[g]["geno_unit_euclid_var"] = vt_unit
+            rows_by_gen[g]["geno_unit_centroid_norm"] = r_unit
+            if has_raw and raw_arr is not None:
+                V_raw = raw_arr[gens_arr == g]
+                vt_raw, r_raw = euclidean_variance_and_centroid_norm(V_raw)
+                rows_by_gen[g]["geno_euclid_var"] = vt_raw
+                rows_by_gen[g]["geno_centroid_norm"] = r_raw
 
     # 3. Phenotype color histogram diversity
     gens_paths: dict[int, list[Path]] = {}
@@ -177,13 +201,34 @@ def evaluate_run(
         analyzer = clip_analyzer or CLIPAnalyzer()
         all_paths: list[Path] = []
         path_gens: list[int] = []
-        for g in sorted(gens_paths):
-            for p in gens_paths[g]:
+        path_ids: list[str] = []
+        for rec in pedigree:
+            p = sprites_dir / f"{rec['id']}.png"
+            if p.exists():
                 all_paths.append(p)
-                path_gens.append(g)
+                path_gens.append(int(rec["gen"]))
+                path_ids.append(rec["id"])
         if all_paths:
             clip_vecs = analyzer.encode_images(all_paths)
             path_gens_arr = np.array(path_gens)
+            clip_by_id = {cid: clip_vecs[i] for i, cid in enumerate(path_ids)}
+
+            # Phenotype dominance asymmetry in CLIP space (§10.4):
+            # for sexual offspring with two parents in the run, compare d(child, P1) vs d(child, P2).
+            asym_by_gen: dict[int, list[float]] = {}
+            ratio_by_gen: dict[int, list[float]] = {}
+            for rec in pedigree:
+                parents = rec.get("parents") or []
+                cid = rec["id"]
+                if len(parents) == 2 and cid in clip_by_id and parents[0] in clip_by_id and parents[1] in clip_by_id:
+                    vc = clip_by_id[cid]
+                    d1 = max(0.0, float(1.0 - np.dot(vc, clip_by_id[parents[0]])))
+                    d2 = max(0.0, float(1.0 - np.dot(vc, clip_by_id[parents[1]])))
+                    g = int(rec["gen"])
+                    if d1 + d2 > 1e-8:
+                        asym_by_gen.setdefault(g, []).append(abs(d1 - d2) / (d1 + d2))
+                    if d2 > 1e-8:
+                        ratio_by_gen.setdefault(g, []).append(d1 / d2)
 
             cfg_path = run_dir / "config.json"
             labels: list[str] = []
@@ -205,6 +250,10 @@ def evaluate_run(
                 if len(V) > 0:
                     rows_by_gen[g]["pheno_clip_dist"] = mean_pairwise_cosine_distance(V)
                     rows_by_gen[g]["pheno_clip_vendi"] = vendi_score(V)
+                    if g in asym_by_gen:
+                        rows_by_gen[g]["pheno_clip_dom_asymmetry"] = float(np.mean(asym_by_gen[g]))
+                    if g in ratio_by_gen:
+                        rows_by_gen[g]["pheno_clip_parent_dist_ratio"] = float(np.median(ratio_by_gen[g]))
                     if labels and clip_zero_shot_by_gen is not None:
                         idxs = np.where(mask_g)[0]
                         counts: dict[str, int] = {}
