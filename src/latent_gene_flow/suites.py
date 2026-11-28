@@ -104,11 +104,13 @@ CONDITIONS: dict[str, dict] = {
         "mutation_sigma": 0.20,
     },
     "K02_high_mut": {
+        # Variance-matched to three-way cross (w=0.25) on MongoDB/voyage-4-nano@587d8d6d:
+        # mean_three_way_sq=2716.15, mean_unit_mut_sq=1381.28 -> sigma*=1.4023 (review M-2)
         "introgression_weight": 0.0,
         "pairing": "random",
         "selection": "random",
         "mutation_rate": 1.0,
-        "mutation_sigma": 0.40,
+        "mutation_sigma": 1.4023,
     },
     "K03_slerp_baseline": {
         "introgression_weight": 0.0,
