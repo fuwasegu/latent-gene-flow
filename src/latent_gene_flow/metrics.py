@@ -98,6 +98,8 @@ class CLIPAnalyzer:
             inputs = self.processor(images=imgs, return_tensors="pt").to(self.device)
             with torch.no_grad():
                 feats = self.model.get_image_features(**inputs)
+                if not isinstance(feats, torch.Tensor):
+                    feats = feats.pooler_output
                 feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
             vecs.append(feats.cpu().numpy())
         return np.concatenate(vecs, axis=0)
@@ -108,6 +110,8 @@ class CLIPAnalyzer:
         inputs = self.processor(text=prompts, return_tensors="pt", padding=True).to(self.device)
         with torch.no_grad():
             feats = self.model.get_text_features(**inputs)
+            if not isinstance(feats, torch.Tensor):
+                feats = feats.pooler_output
             feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
         return feats.cpu().numpy()
 
@@ -166,7 +170,8 @@ def evaluate_run(
             rows_by_gen[g]["pheno_color_dist"] = mean_pairwise_cosine_distance(V)
             rows_by_gen[g]["pheno_color_vendi"] = vendi_score(V)
 
-    # 4. Optional CLIP phenotype diversity & zero-shot classification of final generation
+    # 4. Optional CLIP phenotype diversity & per-generation zero-shot classification (review M-3)
+    clip_zero_shot_by_gen: dict[int, dict[str, int]] | None = None
     final_zero_shot: dict[str, int] | None = None
     if use_clip:
         analyzer = clip_analyzer or CLIPAnalyzer()
@@ -179,36 +184,62 @@ def evaluate_run(
         if all_paths:
             clip_vecs = analyzer.encode_images(all_paths)
             path_gens_arr = np.array(path_gens)
-            for g in sorted(rows_by_gen):
-                V = clip_vecs[path_gens_arr == g]
-                if len(V) > 0:
-                    rows_by_gen[g]["pheno_clip_dist"] = mean_pairwise_cosine_distance(V)
-                    rows_by_gen[g]["pheno_clip_vendi"] = vendi_score(V)
 
-            # Zero-shot classification on final generation
             cfg_path = run_dir / "config.json"
             labels: list[str] = []
             if cfg_path.exists():
                 cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
-                founder_prompts = [rec["prompt"] for rec in pedigree if rec["gen"] == 0 and rec.get("prompt")]
+                founder_prompts = [
+                    rec["prompt"] for rec in pedigree if rec["gen"] == 0 and rec.get("prompt")
+                ]
                 labels.extend(founder_prompts)
                 labels.extend(cfg_data.get("wild_pool", []))
-            if labels:
-                final_g = max(rows_by_gen)
-                final_vecs = clip_vecs[path_gens_arr == final_g]
-                preds = analyzer.zero_shot_classify(final_vecs, labels)
-                counts: dict[str, int] = {}
-                for lbl, _ in preds:
-                    counts[lbl] = counts.get(lbl, 0) + 1
-                final_zero_shot = dict(sorted(counts.items(), key=lambda kv: -kv[1]))
 
-    # Write per-generation metrics.csv
+            all_preds = analyzer.zero_shot_classify(clip_vecs, labels) if labels else []
+            if labels:
+                clip_zero_shot_by_gen = {}
+
+            for g in sorted(rows_by_gen):
+                mask_g = path_gens_arr == g
+                V = clip_vecs[mask_g]
+                if len(V) > 0:
+                    rows_by_gen[g]["pheno_clip_dist"] = mean_pairwise_cosine_distance(V)
+                    rows_by_gen[g]["pheno_clip_vendi"] = vendi_score(V)
+                    if labels and clip_zero_shot_by_gen is not None:
+                        idxs = np.where(mask_g)[0]
+                        counts: dict[str, int] = {}
+                        for idx in idxs:
+                            lbl, _ = all_preds[int(idx)]
+                            counts[lbl] = counts.get(lbl, 0) + 1
+                        sorted_counts = dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+                        clip_zero_shot_by_gen[int(g)] = sorted_counts
+                        total_g = len(idxs)
+                        probs = [c / total_g for c in sorted_counts.values()]
+                        dom_morph, dom_count = next(iter(sorted_counts.items()))
+                        rows_by_gen[g]["pheno_clip_dom_morph"] = dom_morph
+                        rows_by_gen[g]["pheno_clip_dom_share"] = dom_count / total_g
+                        rows_by_gen[g]["pheno_clip_morph_hhi"] = sum(p * p for p in probs)
+                        rows_by_gen[g]["pheno_clip_morph_entropy"] = -sum(
+                            p * float(np.log(p)) for p in probs if p > 0
+                        )
+
+            if clip_zero_shot_by_gen:
+                final_g = max(clip_zero_shot_by_gen)
+                final_zero_shot = clip_zero_shot_by_gen[final_g]
+
+    # Write per-generation metrics.csv using the union of keys across all rows (review L-6)
     ordered_rows = [rows_by_gen[g] for g in sorted(rows_by_gen)]
     csv_path = run_dir / "metrics.csv"
     if ordered_rows:
-        fieldnames = list(ordered_rows[0].keys())
+        fieldnames: list[str] = []
+        seen: set[str] = set()
+        for row in ordered_rows:
+            for k in row.keys():
+                if k not in seen:
+                    seen.add(k)
+                    fieldnames.append(k)
         with csv_path.open("w", newline="", encoding="utf-8") as fp:
-            writer = csv.DictWriter(fp, fieldnames=fieldnames)
+            writer = csv.DictWriter(fp, fieldnames=fieldnames, restval="")
             writer.writeheader()
             writer.writerows(ordered_rows)
 
@@ -221,6 +252,7 @@ def evaluate_run(
         "final_shares": lineage_res["final_shares"],
         "established_wild_species": lineage_res["established_wild_species"],
         "final_clip_zero_shot": final_zero_shot,
+        "clip_zero_shot_by_gen": clip_zero_shot_by_gen,
     }
     (run_dir / "summary_metrics.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"

@@ -23,7 +23,7 @@ FOUNDER_SETS: dict[str, list[tuple[str, str]]] = {
     ],
     "alt": [
         ("F1", "orange tiger"),
-        ("F2", "pink fairy"),
+        ("F2", "pink turtle"),
         ("F3", "cyan crystal golem"),
         ("F4", "black cat"),
         ("F5", "brown bear"),
@@ -84,9 +84,11 @@ class ExperimentConfig:
     mutation_rate: float = 0.10
     mutation_sigma: float = 0.15
 
-    # Diffusion model parameters
+    # Diffusion model parameters (pinned HF revisions for reproducibility; review L-1)
     model_id: str = "Pinkstack/LiliPixel-V1-190M"
+    model_revision: str = "cd635bfd18bd838d0137aa6450e1fbba269a9d9a"
     text_encoder_id: str = "MongoDB/voyage-4-nano"
+    text_encoder_revision: str = "587d8d6dcaec029a9779c2098d6af020e4a07c01"
     suffix: str = ", transparent background"
     image_size: int = 32
     steps: int = 30
