@@ -62,12 +62,21 @@ class LiliPixelBackend:
         self.model_revision = model_revision
         self.text_encoder_revision = text_encoder_revision
 
-        cache_root = Path(cache_dir) if cache_dir else Path.home() / ".cache" / "latent_gene_flow"
-        cache_root.mkdir(parents=True, exist_ok=True)
-        pipeline_path = cache_root / f"lilipixel_pipeline_{model_revision[:12]}.py"
+        from huggingface_hub import snapshot_download
+
+        model_local_dir = snapshot_download(repo_id=model_id, revision=model_revision)
+        text_encoder_local_dir = snapshot_download(
+            repo_id=text_encoder_id, revision=text_encoder_revision
+        )
+
+        pipeline_path = Path(model_local_dir) / "pipeline.py"
         if not pipeline_path.exists():
-            url = self.PIPELINE_URL.format(model_id=model_id, revision=model_revision)
-            urllib.request.urlretrieve(url, pipeline_path)
+            cache_root = Path(cache_dir) if cache_dir else Path.home() / ".cache" / "latent_gene_flow"
+            cache_root.mkdir(parents=True, exist_ok=True)
+            pipeline_path = cache_root / f"lilipixel_pipeline_{model_revision[:12]}.py"
+            if not pipeline_path.exists():
+                url = self.PIPELINE_URL.format(model_id=model_id, revision=model_revision)
+                urllib.request.urlretrieve(url, pipeline_path)
 
         spec = importlib.util.spec_from_file_location("lilipixel_pipeline", pipeline_path)
         assert spec is not None and spec.loader is not None
@@ -85,8 +94,10 @@ class LiliPixelBackend:
             self.amp_dtype = torch.float32
             model_dtype = torch.float32
 
-        self.model = lp.load_pixel_art_dit(model_id, device=self.device, dtype=model_dtype)
-        self.tokenizer, self.text_encoder = lp.load_text_encoder(text_encoder_id, device=self.device)
+        self.model = lp.load_pixel_art_dit(model_local_dir, device=self.device, dtype=model_dtype)
+        self.tokenizer, self.text_encoder = lp.load_text_encoder(
+            text_encoder_local_dir, device=self.device
+        )
 
     def encode_one(self, prompt: str) -> tuple[torch.Tensor, torch.Tensor]:
         feats, mask = self.lp.encode_prompts(
