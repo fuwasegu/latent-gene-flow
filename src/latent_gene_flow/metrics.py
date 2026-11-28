@@ -1,0 +1,228 @@
+"""Diversity metrics pipeline: genotype/phenotype cosine distance, Vendi Score, CLIP."""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+from PIL import Image
+
+from .lineage import analyze_lineage
+
+
+def _l2_normalize_rows(V: np.ndarray) -> np.ndarray:
+    norms = np.linalg.norm(V, axis=1, keepdims=True)
+    norms = np.where(norms > 0, norms, 1.0)
+    return V / norms
+
+
+def mean_pairwise_cosine_distance(V: np.ndarray) -> float:
+    """Mean pairwise cosine distance 1 - cos(u, v) over all i < j."""
+    if len(V) < 2:
+        return float("nan")
+    U = _l2_normalize_rows(np.asarray(V, dtype=np.float64))
+    sim = np.clip(U @ U.T, -1.0, 1.0)
+    iu = np.triu_indices(len(U), 1)
+    return float(1.0 - sim[iu].mean())
+
+
+def vendi_score(V: np.ndarray, eps: float = 1e-12) -> float:
+    """Vendi Score (Friedman & Dieng, 2022) with cosine similarity kernel K = U U^T."""
+    n = len(V)
+    if n == 0:
+        return float("nan")
+    if n == 1:
+        return 1.0
+    U = _l2_normalize_rows(np.asarray(V, dtype=np.float64))
+    K = U @ U.T
+    # Symmetrize for numerical stability and normalize by n
+    K = 0.5 * (K + K.T) / n
+    eigvals = np.linalg.eigvalsh(K)
+    eigvals = eigvals[eigvals > eps]
+    entropy = -float(np.sum(eigvals * np.log(eigvals)))
+    return float(np.exp(entropy))
+
+
+def color_histogram_vec(path: str | Path, bins: int = 8) -> np.ndarray:
+    """L2-normalized RGB color histogram (matches experiments/pilot/diversity.py)."""
+    im = Image.open(path).convert("RGBA")
+    bg = Image.new("RGBA", im.size, (70, 70, 70, 255))
+    bg.alpha_composite(im)
+    rgb = np.asarray(bg.convert("RGB"), dtype=np.float32)
+    hist = []
+    for c in range(3):
+        h, _ = np.histogram(rgb[:, :, c], bins=bins, range=(0, 256))
+        hist.append(h)
+    v = np.concatenate(hist).astype(np.float64)
+    n = np.linalg.norm(v)
+    return v / n if n > 0 else v
+
+
+class CLIPAnalyzer:
+    """Optional CLIP image encoder & zero-shot classifier for phenotype diversity."""
+
+    def __init__(
+        self,
+        model_id: str = "openai/clip-vit-base-patch32",
+        device: str = "auto",
+    ) -> None:
+        import torch
+        from transformers import CLIPModel, CLIPProcessor
+
+        if device == "auto":
+            if torch.cuda.is_available():
+                device = "cuda"
+            elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+                device = "mps"
+            else:
+                device = "cpu"
+        self.device = device
+        self.processor = CLIPProcessor.from_pretrained(model_id)
+        self.model = CLIPModel.from_pretrained(model_id).to(device).eval()
+
+    def encode_images(self, paths: list[Path], batch_size: int = 32) -> np.ndarray:
+        import torch
+
+        vecs = []
+        for start in range(0, len(paths), batch_size):
+            batch_paths = paths[start : start + batch_size]
+            imgs = []
+            for p in batch_paths:
+                im = Image.open(p).convert("RGBA")
+                bg = Image.new("RGBA", im.size, (70, 70, 70, 255))
+                bg.alpha_composite(im)
+                imgs.append(bg.convert("RGB"))
+            inputs = self.processor(images=imgs, return_tensors="pt").to(self.device)
+            with torch.no_grad():
+                feats = self.model.get_image_features(**inputs)
+                feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+            vecs.append(feats.cpu().numpy())
+        return np.concatenate(vecs, axis=0)
+
+    def encode_texts(self, prompts: list[str]) -> np.ndarray:
+        import torch
+
+        inputs = self.processor(text=prompts, return_tensors="pt", padding=True).to(self.device)
+        with torch.no_grad():
+            feats = self.model.get_text_features(**inputs)
+            feats = feats / feats.norm(dim=-1, keepdim=True).clamp_min(1e-8)
+        return feats.cpu().numpy()
+
+    def zero_shot_classify(
+        self,
+        image_vecs: np.ndarray,
+        labels: list[str],
+    ) -> list[tuple[str, float]]:
+        text_vecs = self.encode_texts([f"pixel art sprite of {lbl}" for lbl in labels])
+        sims = image_vecs @ text_vecs.T
+        out = []
+        for row in sims:
+            best_idx = int(np.argmax(row))
+            out.append((labels[best_idx], float(row[best_idx])))
+        return out
+
+
+def evaluate_run(
+    run_dir: str | Path,
+    use_clip: bool = False,
+    clip_analyzer: CLIPAnalyzer | None = None,
+) -> dict[str, Any]:
+    """Compute all per-generation and summary metrics for a completed run directory."""
+    run_dir = Path(run_dir)
+    pedigree = json.loads((run_dir / "pedigree.json").read_text(encoding="utf-8"))
+    sprites_dir = run_dir / "sprites"
+    features_path = run_dir / "pooled_features.npz"
+
+    # 1. Lineage dynamics
+    lineage_res = analyze_lineage(pedigree)
+    rows_by_gen: dict[int, dict[str, Any]] = {
+        row["gen"]: dict(row) for row in lineage_res["per_gen"]
+    }
+
+    # 2. Genotype diversity (from pooled_features.npz)
+    if features_path.exists():
+        data = np.load(features_path)
+        gens_arr = data["gens"]
+        vecs_arr = data["vectors"]
+        for g in sorted(rows_by_gen):
+            V = vecs_arr[gens_arr == g]
+            rows_by_gen[g]["geno_cosine_dist"] = mean_pairwise_cosine_distance(V)
+            rows_by_gen[g]["geno_vendi"] = vendi_score(V)
+
+    # 3. Phenotype color histogram diversity
+    gens_paths: dict[int, list[Path]] = {}
+    for rec in pedigree:
+        p = sprites_dir / f"{rec['id']}.png"
+        if p.exists():
+            gens_paths.setdefault(int(rec["gen"]), []).append(p)
+
+    for g in sorted(rows_by_gen):
+        paths = gens_paths.get(g, [])
+        if paths:
+            V = np.stack([color_histogram_vec(p) for p in paths])
+            rows_by_gen[g]["pheno_color_dist"] = mean_pairwise_cosine_distance(V)
+            rows_by_gen[g]["pheno_color_vendi"] = vendi_score(V)
+
+    # 4. Optional CLIP phenotype diversity & zero-shot classification of final generation
+    final_zero_shot: dict[str, int] | None = None
+    if use_clip:
+        analyzer = clip_analyzer or CLIPAnalyzer()
+        all_paths: list[Path] = []
+        path_gens: list[int] = []
+        for g in sorted(gens_paths):
+            for p in gens_paths[g]:
+                all_paths.append(p)
+                path_gens.append(g)
+        if all_paths:
+            clip_vecs = analyzer.encode_images(all_paths)
+            path_gens_arr = np.array(path_gens)
+            for g in sorted(rows_by_gen):
+                V = clip_vecs[path_gens_arr == g]
+                if len(V) > 0:
+                    rows_by_gen[g]["pheno_clip_dist"] = mean_pairwise_cosine_distance(V)
+                    rows_by_gen[g]["pheno_clip_vendi"] = vendi_score(V)
+
+            # Zero-shot classification on final generation
+            cfg_path = run_dir / "config.json"
+            labels: list[str] = []
+            if cfg_path.exists():
+                cfg_data = json.loads(cfg_path.read_text(encoding="utf-8"))
+                founder_prompts = [rec["prompt"] for rec in pedigree if rec["gen"] == 0 and rec.get("prompt")]
+                labels.extend(founder_prompts)
+                labels.extend(cfg_data.get("wild_pool", []))
+            if labels:
+                final_g = max(rows_by_gen)
+                final_vecs = clip_vecs[path_gens_arr == final_g]
+                preds = analyzer.zero_shot_classify(final_vecs, labels)
+                counts: dict[str, int] = {}
+                for lbl, _ in preds:
+                    counts[lbl] = counts.get(lbl, 0) + 1
+                final_zero_shot = dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+
+    # Write per-generation metrics.csv
+    ordered_rows = [rows_by_gen[g] for g in sorted(rows_by_gen)]
+    csv_path = run_dir / "metrics.csv"
+    if ordered_rows:
+        fieldnames = list(ordered_rows[0].keys())
+        with csv_path.open("w", newline="", encoding="utf-8") as fp:
+            writer = csv.DictWriter(fp, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(ordered_rows)
+
+    summary = {
+        "run_dir": str(run_dir),
+        "n_generations": max(rows_by_gen) if rows_by_gen else 0,
+        "gen0": ordered_rows[0] if ordered_rows else None,
+        "final": ordered_rows[-1] if ordered_rows else None,
+        "founder_extinction_gen": lineage_res["founder_extinction_gen"],
+        "final_shares": lineage_res["final_shares"],
+        "established_wild_species": lineage_res["established_wild_species"],
+        "final_clip_zero_shot": final_zero_shot,
+    }
+    (run_dir / "summary_metrics.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return summary

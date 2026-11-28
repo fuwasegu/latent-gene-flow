@@ -3,6 +3,7 @@ __pycache__/
 .ipynb_checkpoints/
 out/
 out2/
+runs/
 *.pt
 *.png
 !docs/**/*.png
