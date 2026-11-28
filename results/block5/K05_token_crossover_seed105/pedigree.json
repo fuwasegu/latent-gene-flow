@@ -1,0 +1,5018 @@
+[
+  {
+    "id": "F1",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "cute green dragon",
+    "gen_seed": 1050001
+  },
+  {
+    "id": "F2",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "blue slime monster",
+    "gen_seed": 1050002
+  },
+  {
+    "id": "F3",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "red fox",
+    "gen_seed": 1050003
+  },
+  {
+    "id": "F4",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "white owl",
+    "gen_seed": 1050004
+  },
+  {
+    "id": "F5",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "purple mushroom monster",
+    "gen_seed": 1050005
+  },
+  {
+    "id": "F6",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "yellow chick bird",
+    "gen_seed": 1050006
+  },
+  {
+    "id": "G1-01",
+    "gen": 1,
+    "parents": [
+      "F6",
+      "F2"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050007,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050017
+  },
+  {
+    "id": "G1-02",
+    "gen": 1,
+    "parents": [
+      "F6",
+      "F2"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050008,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050018
+  },
+  {
+    "id": "G1-03",
+    "gen": 1,
+    "parents": [
+      "F6",
+      "F2"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050009,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050019
+  },
+  {
+    "id": "G1-04",
+    "gen": 1,
+    "parents": [
+      "F4",
+      "F1"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050010,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050020
+  },
+  {
+    "id": "G1-05",
+    "gen": 1,
+    "parents": [
+      "F4",
+      "F1"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050011,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050021
+  },
+  {
+    "id": "G1-06",
+    "gen": 1,
+    "parents": [
+      "F4",
+      "F1"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050012,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050022
+  },
+  {
+    "id": "G1-07",
+    "gen": 1,
+    "parents": [
+      "F3",
+      "F5"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050013,
+    "mutated": true,
+    "mutation_seed": 1050016,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050023
+  },
+  {
+    "id": "G1-08",
+    "gen": 1,
+    "parents": [
+      "F3",
+      "F5"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050014,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050024
+  },
+  {
+    "id": "G1-09",
+    "gen": 1,
+    "parents": [
+      "F3",
+      "F5"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050015,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050025
+  },
+  {
+    "id": "G2-01",
+    "gen": 2,
+    "parents": [
+      "G1-05",
+      "G1-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050026,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050038
+  },
+  {
+    "id": "G2-02",
+    "gen": 2,
+    "parents": [
+      "G1-05",
+      "G1-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050027,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050039
+  },
+  {
+    "id": "G2-03",
+    "gen": 2,
+    "parents": [
+      "G1-05",
+      "G1-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050028,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050040
+  },
+  {
+    "id": "G2-04",
+    "gen": 2,
+    "parents": [
+      "G1-03",
+      "G1-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050029,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050041
+  },
+  {
+    "id": "G2-05",
+    "gen": 2,
+    "parents": [
+      "G1-03",
+      "G1-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050030,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050042
+  },
+  {
+    "id": "G2-06",
+    "gen": 2,
+    "parents": [
+      "G1-03",
+      "G1-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050031,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050043
+  },
+  {
+    "id": "G2-07",
+    "gen": 2,
+    "parents": [
+      "G1-06",
+      "G1-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050032,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050044
+  },
+  {
+    "id": "G2-08",
+    "gen": 2,
+    "parents": [
+      "G1-06",
+      "G1-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050033,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050045
+  },
+  {
+    "id": "G2-09",
+    "gen": 2,
+    "parents": [
+      "G1-06",
+      "G1-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050034,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050046
+  },
+  {
+    "id": "G2-10",
+    "gen": 2,
+    "parents": [
+      "G1-08",
+      "G1-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050035,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050047
+  },
+  {
+    "id": "G2-11",
+    "gen": 2,
+    "parents": [
+      "G1-08",
+      "G1-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050036,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050048
+  },
+  {
+    "id": "G2-12",
+    "gen": 2,
+    "parents": [
+      "G1-08",
+      "G1-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050037,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050049
+  },
+  {
+    "id": "G3-01",
+    "gen": 3,
+    "parents": [
+      "G2-01",
+      "G2-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050050,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050070
+  },
+  {
+    "id": "G3-02",
+    "gen": 3,
+    "parents": [
+      "G2-01",
+      "G2-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050051,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050071
+  },
+  {
+    "id": "G3-03",
+    "gen": 3,
+    "parents": [
+      "G2-01",
+      "G2-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050052,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050072
+  },
+  {
+    "id": "G3-04",
+    "gen": 3,
+    "parents": [
+      "G2-03",
+      "G2-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050053,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050073
+  },
+  {
+    "id": "G3-05",
+    "gen": 3,
+    "parents": [
+      "G2-03",
+      "G2-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050054,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050074
+  },
+  {
+    "id": "G3-06",
+    "gen": 3,
+    "parents": [
+      "G2-03",
+      "G2-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050055,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050075
+  },
+  {
+    "id": "G3-07",
+    "gen": 3,
+    "parents": [
+      "G2-06",
+      "G2-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050057,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050076
+  },
+  {
+    "id": "G3-08",
+    "gen": 3,
+    "parents": [
+      "G2-06",
+      "G2-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050058,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050077
+  },
+  {
+    "id": "G3-09",
+    "gen": 3,
+    "parents": [
+      "G2-11",
+      "G2-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050059,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050078
+  },
+  {
+    "id": "G3-10",
+    "gen": 3,
+    "parents": [
+      "G2-11",
+      "G2-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050060,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050079
+  },
+  {
+    "id": "G3-11",
+    "gen": 3,
+    "parents": [
+      "G2-11",
+      "G2-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050061,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050080
+  },
+  {
+    "id": "G3-12",
+    "gen": 3,
+    "parents": [
+      "G2-10",
+      "G2-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050062,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050081
+  },
+  {
+    "id": "G3-13",
+    "gen": 3,
+    "parents": [
+      "G2-10",
+      "G2-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050063,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050082
+  },
+  {
+    "id": "G3-14",
+    "gen": 3,
+    "parents": [
+      "G2-10",
+      "G2-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050064,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050083
+  },
+  {
+    "id": "G3-15",
+    "gen": 3,
+    "parents": [
+      "G2-07",
+      "G2-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050065,
+    "mutated": true,
+    "mutation_seed": 1050068,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050084
+  },
+  {
+    "id": "G3-16",
+    "gen": 3,
+    "parents": [
+      "G2-07",
+      "G2-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050067,
+    "mutated": true,
+    "mutation_seed": 1050069,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050085
+  },
+  {
+    "id": "G4-01",
+    "gen": 4,
+    "parents": [
+      "G3-08",
+      "G3-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050086,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050111
+  },
+  {
+    "id": "G4-02",
+    "gen": 4,
+    "parents": [
+      "G3-08",
+      "G3-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050087,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050112
+  },
+  {
+    "id": "G4-03",
+    "gen": 4,
+    "parents": [
+      "G3-08",
+      "G3-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050088,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050113
+  },
+  {
+    "id": "G4-04",
+    "gen": 4,
+    "parents": [
+      "G3-09",
+      "G3-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050089,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050114
+  },
+  {
+    "id": "G4-05",
+    "gen": 4,
+    "parents": [
+      "G3-09",
+      "G3-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050090,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050115
+  },
+  {
+    "id": "G4-06",
+    "gen": 4,
+    "parents": [
+      "G3-09",
+      "G3-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050091,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050116
+  },
+  {
+    "id": "G4-07",
+    "gen": 4,
+    "parents": [
+      "G3-03",
+      "G3-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050092,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050117
+  },
+  {
+    "id": "G4-08",
+    "gen": 4,
+    "parents": [
+      "G3-03",
+      "G3-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050093,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050118
+  },
+  {
+    "id": "G4-09",
+    "gen": 4,
+    "parents": [
+      "G3-03",
+      "G3-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050094,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050119
+  },
+  {
+    "id": "G4-10",
+    "gen": 4,
+    "parents": [
+      "G3-12",
+      "G3-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050095,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050120
+  },
+  {
+    "id": "G4-11",
+    "gen": 4,
+    "parents": [
+      "G3-12",
+      "G3-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050097,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050121
+  },
+  {
+    "id": "G4-12",
+    "gen": 4,
+    "parents": [
+      "G3-05",
+      "G3-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050098,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050122
+  },
+  {
+    "id": "G4-13",
+    "gen": 4,
+    "parents": [
+      "G3-05",
+      "G3-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050099,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050123
+  },
+  {
+    "id": "G4-14",
+    "gen": 4,
+    "parents": [
+      "G3-04",
+      "G3-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050102,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050124
+  },
+  {
+    "id": "G4-15",
+    "gen": 4,
+    "parents": [
+      "G3-06",
+      "G3-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050105,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050125
+  },
+  {
+    "id": "G4-16",
+    "gen": 4,
+    "parents": [
+      "G3-16",
+      "G3-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050109,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050126
+  },
+  {
+    "id": "G5-01",
+    "gen": 5,
+    "parents": [
+      "G4-15",
+      "G4-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050127,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050155
+  },
+  {
+    "id": "G5-02",
+    "gen": 5,
+    "parents": [
+      "G4-15",
+      "G4-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050129,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050156
+  },
+  {
+    "id": "G5-03",
+    "gen": 5,
+    "parents": [
+      "G4-08",
+      "G4-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050130,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050157
+  },
+  {
+    "id": "G5-04",
+    "gen": 5,
+    "parents": [
+      "G4-08",
+      "G4-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050131,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050158
+  },
+  {
+    "id": "G5-05",
+    "gen": 5,
+    "parents": [
+      "G4-11",
+      "G4-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050135,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050159
+  },
+  {
+    "id": "G5-06",
+    "gen": 5,
+    "parents": [
+      "G4-05",
+      "G4-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050138,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050160
+  },
+  {
+    "id": "G5-07",
+    "gen": 5,
+    "parents": [
+      "G4-13",
+      "G4-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050139,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050161
+  },
+  {
+    "id": "G5-08",
+    "gen": 5,
+    "parents": [
+      "G4-13",
+      "G4-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050140,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050162
+  },
+  {
+    "id": "G5-09",
+    "gen": 5,
+    "parents": [
+      "G4-01",
+      "G4-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050142,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050163
+  },
+  {
+    "id": "G5-10",
+    "gen": 5,
+    "parents": [
+      "G4-01",
+      "G4-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050143,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050164
+  },
+  {
+    "id": "G5-11",
+    "gen": 5,
+    "parents": [
+      "G4-01",
+      "G4-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050144,
+    "mutated": true,
+    "mutation_seed": 1050152,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050165
+  },
+  {
+    "id": "G5-12",
+    "gen": 5,
+    "parents": [
+      "G4-04",
+      "G4-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050145,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050166
+  },
+  {
+    "id": "G5-13",
+    "gen": 5,
+    "parents": [
+      "G4-04",
+      "G4-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050146,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050167
+  },
+  {
+    "id": "G5-14",
+    "gen": 5,
+    "parents": [
+      "G4-04",
+      "G4-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050147,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050168
+  },
+  {
+    "id": "G5-15",
+    "gen": 5,
+    "parents": [
+      "G4-03",
+      "G4-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050148,
+    "mutated": true,
+    "mutation_seed": 1050153,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050169
+  },
+  {
+    "id": "G5-16",
+    "gen": 5,
+    "parents": [
+      "G4-03",
+      "G4-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050150,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050170
+  },
+  {
+    "id": "G6-01",
+    "gen": 6,
+    "parents": [
+      "G5-16",
+      "G5-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050171,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050198
+  },
+  {
+    "id": "G6-02",
+    "gen": 6,
+    "parents": [
+      "G5-16",
+      "G5-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050172,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050199
+  },
+  {
+    "id": "G6-03",
+    "gen": 6,
+    "parents": [
+      "G5-16",
+      "G5-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050173,
+    "mutated": true,
+    "mutation_seed": 1050195,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050200
+  },
+  {
+    "id": "G6-04",
+    "gen": 6,
+    "parents": [
+      "G5-13",
+      "G5-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050174,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050201
+  },
+  {
+    "id": "G6-05",
+    "gen": 6,
+    "parents": [
+      "G5-13",
+      "G5-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050175,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050202
+  },
+  {
+    "id": "G6-06",
+    "gen": 6,
+    "parents": [
+      "G5-15",
+      "G5-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050179,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050203
+  },
+  {
+    "id": "G6-07",
+    "gen": 6,
+    "parents": [
+      "G5-10",
+      "G5-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050180,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050204
+  },
+  {
+    "id": "G6-08",
+    "gen": 6,
+    "parents": [
+      "G5-10",
+      "G5-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050181,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050205
+  },
+  {
+    "id": "G6-09",
+    "gen": 6,
+    "parents": [
+      "G5-10",
+      "G5-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050182,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050206
+  },
+  {
+    "id": "G6-10",
+    "gen": 6,
+    "parents": [
+      "G5-08",
+      "G5-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050184,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050207
+  },
+  {
+    "id": "G6-11",
+    "gen": 6,
+    "parents": [
+      "G5-07",
+      "G5-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050187,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050208
+  },
+  {
+    "id": "G6-12",
+    "gen": 6,
+    "parents": [
+      "G5-05",
+      "G5-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050189,
+    "mutated": true,
+    "mutation_seed": 1050196,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050209
+  },
+  {
+    "id": "G6-13",
+    "gen": 6,
+    "parents": [
+      "G5-05",
+      "G5-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050190,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050210
+  },
+  {
+    "id": "G6-14",
+    "gen": 6,
+    "parents": [
+      "G5-05",
+      "G5-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050191,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050211
+  },
+  {
+    "id": "G6-15",
+    "gen": 6,
+    "parents": [
+      "G5-04",
+      "G5-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050192,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050212
+  },
+  {
+    "id": "G6-16",
+    "gen": 6,
+    "parents": [
+      "G5-04",
+      "G5-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050193,
+    "mutated": true,
+    "mutation_seed": 1050197,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050213
+  },
+  {
+    "id": "G7-01",
+    "gen": 7,
+    "parents": [
+      "G6-08",
+      "G6-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050214,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050240
+  },
+  {
+    "id": "G7-02",
+    "gen": 7,
+    "parents": [
+      "G6-08",
+      "G6-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050216,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050241
+  },
+  {
+    "id": "G7-03",
+    "gen": 7,
+    "parents": [
+      "G6-16",
+      "G6-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050218,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050242
+  },
+  {
+    "id": "G7-04",
+    "gen": 7,
+    "parents": [
+      "G6-16",
+      "G6-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050219,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050243
+  },
+  {
+    "id": "G7-05",
+    "gen": 7,
+    "parents": [
+      "G6-07",
+      "G6-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050222,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050244
+  },
+  {
+    "id": "G7-06",
+    "gen": 7,
+    "parents": [
+      "G6-11",
+      "G6-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050223,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050245
+  },
+  {
+    "id": "G7-07",
+    "gen": 7,
+    "parents": [
+      "G6-11",
+      "G6-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050224,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050246
+  },
+  {
+    "id": "G7-08",
+    "gen": 7,
+    "parents": [
+      "G6-11",
+      "G6-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050225,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050247
+  },
+  {
+    "id": "G7-09",
+    "gen": 7,
+    "parents": [
+      "G6-05",
+      "G6-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050227,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050248
+  },
+  {
+    "id": "G7-10",
+    "gen": 7,
+    "parents": [
+      "G6-05",
+      "G6-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050228,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050249
+  },
+  {
+    "id": "G7-11",
+    "gen": 7,
+    "parents": [
+      "G6-04",
+      "G6-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050229,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050250
+  },
+  {
+    "id": "G7-12",
+    "gen": 7,
+    "parents": [
+      "G6-04",
+      "G6-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050231,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050251
+  },
+  {
+    "id": "G7-13",
+    "gen": 7,
+    "parents": [
+      "G6-10",
+      "G6-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050233,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050252
+  },
+  {
+    "id": "G7-14",
+    "gen": 7,
+    "parents": [
+      "G6-14",
+      "G6-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050235,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050253
+  },
+  {
+    "id": "G7-15",
+    "gen": 7,
+    "parents": [
+      "G6-14",
+      "G6-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050236,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050254
+  },
+  {
+    "id": "G7-16",
+    "gen": 7,
+    "parents": [
+      "G6-14",
+      "G6-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050237,
+    "mutated": true,
+    "mutation_seed": 1050239,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050255
+  },
+  {
+    "id": "G8-01",
+    "gen": 8,
+    "parents": [
+      "G7-02",
+      "G7-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050256,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050281
+  },
+  {
+    "id": "G8-02",
+    "gen": 8,
+    "parents": [
+      "G7-02",
+      "G7-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050257,
+    "mutated": true,
+    "mutation_seed": 1050280,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050282
+  },
+  {
+    "id": "G8-03",
+    "gen": 8,
+    "parents": [
+      "G7-02",
+      "G7-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050258,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050283
+  },
+  {
+    "id": "G8-04",
+    "gen": 8,
+    "parents": [
+      "G7-03",
+      "G7-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050259,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050284
+  },
+  {
+    "id": "G8-05",
+    "gen": 8,
+    "parents": [
+      "G7-03",
+      "G7-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050261,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050285
+  },
+  {
+    "id": "G8-06",
+    "gen": 8,
+    "parents": [
+      "G7-16",
+      "G7-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050262,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050286
+  },
+  {
+    "id": "G8-07",
+    "gen": 8,
+    "parents": [
+      "G7-16",
+      "G7-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050263,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050287
+  },
+  {
+    "id": "G8-08",
+    "gen": 8,
+    "parents": [
+      "G7-16",
+      "G7-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050264,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050288
+  },
+  {
+    "id": "G8-09",
+    "gen": 8,
+    "parents": [
+      "G7-01",
+      "G7-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050265,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050289
+  },
+  {
+    "id": "G8-10",
+    "gen": 8,
+    "parents": [
+      "G7-01",
+      "G7-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050266,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050290
+  },
+  {
+    "id": "G8-11",
+    "gen": 8,
+    "parents": [
+      "G7-13",
+      "G7-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050269,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050291
+  },
+  {
+    "id": "G8-12",
+    "gen": 8,
+    "parents": [
+      "G7-12",
+      "G7-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050273,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050292
+  },
+  {
+    "id": "G8-13",
+    "gen": 8,
+    "parents": [
+      "G7-07",
+      "G7-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050275,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050293
+  },
+  {
+    "id": "G8-14",
+    "gen": 8,
+    "parents": [
+      "G7-07",
+      "G7-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050276,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050294
+  },
+  {
+    "id": "G8-15",
+    "gen": 8,
+    "parents": [
+      "G7-08",
+      "G7-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050278,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050295
+  },
+  {
+    "id": "G8-16",
+    "gen": 8,
+    "parents": [
+      "G7-08",
+      "G7-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050279,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050296
+  },
+  {
+    "id": "G9-01",
+    "gen": 9,
+    "parents": [
+      "G8-08",
+      "G8-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050297,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050323
+  },
+  {
+    "id": "G9-02",
+    "gen": 9,
+    "parents": [
+      "G8-08",
+      "G8-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050298,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050324
+  },
+  {
+    "id": "G9-03",
+    "gen": 9,
+    "parents": [
+      "G8-03",
+      "G8-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050300,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050325
+  },
+  {
+    "id": "G9-04",
+    "gen": 9,
+    "parents": [
+      "G8-03",
+      "G8-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050301,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050326
+  },
+  {
+    "id": "G9-05",
+    "gen": 9,
+    "parents": [
+      "G8-07",
+      "G8-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050303,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050327
+  },
+  {
+    "id": "G9-06",
+    "gen": 9,
+    "parents": [
+      "G8-07",
+      "G8-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050305,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050328
+  },
+  {
+    "id": "G9-07",
+    "gen": 9,
+    "parents": [
+      "G8-09",
+      "G8-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050308,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050329
+  },
+  {
+    "id": "G9-08",
+    "gen": 9,
+    "parents": [
+      "G8-14",
+      "G8-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050309,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050330
+  },
+  {
+    "id": "G9-09",
+    "gen": 9,
+    "parents": [
+      "G8-14",
+      "G8-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050310,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050331
+  },
+  {
+    "id": "G9-10",
+    "gen": 9,
+    "parents": [
+      "G8-12",
+      "G8-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050312,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050332
+  },
+  {
+    "id": "G9-11",
+    "gen": 9,
+    "parents": [
+      "G8-12",
+      "G8-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050313,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050333
+  },
+  {
+    "id": "G9-12",
+    "gen": 9,
+    "parents": [
+      "G8-12",
+      "G8-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050314,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050334
+  },
+  {
+    "id": "G9-13",
+    "gen": 9,
+    "parents": [
+      "G8-13",
+      "G8-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050315,
+    "mutated": true,
+    "mutation_seed": 1050322,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050335
+  },
+  {
+    "id": "G9-14",
+    "gen": 9,
+    "parents": [
+      "G8-13",
+      "G8-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050317,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050336
+  },
+  {
+    "id": "G9-15",
+    "gen": 9,
+    "parents": [
+      "G8-15",
+      "G8-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050318,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050337
+  },
+  {
+    "id": "G9-16",
+    "gen": 9,
+    "parents": [
+      "G8-15",
+      "G8-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050319,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050338
+  },
+  {
+    "id": "G10-01",
+    "gen": 10,
+    "parents": [
+      "G9-05",
+      "G9-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050340,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050364
+  },
+  {
+    "id": "G10-02",
+    "gen": 10,
+    "parents": [
+      "G9-05",
+      "G9-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050341,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050365
+  },
+  {
+    "id": "G10-03",
+    "gen": 10,
+    "parents": [
+      "G9-07",
+      "G9-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050342,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050366
+  },
+  {
+    "id": "G10-04",
+    "gen": 10,
+    "parents": [
+      "G9-07",
+      "G9-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050344,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050367
+  },
+  {
+    "id": "G10-05",
+    "gen": 10,
+    "parents": [
+      "G9-12",
+      "G9-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050345,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050368
+  },
+  {
+    "id": "G10-06",
+    "gen": 10,
+    "parents": [
+      "G9-03",
+      "G9-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050349,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050369
+  },
+  {
+    "id": "G10-07",
+    "gen": 10,
+    "parents": [
+      "G9-03",
+      "G9-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050350,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050370
+  },
+  {
+    "id": "G10-08",
+    "gen": 10,
+    "parents": [
+      "G9-02",
+      "G9-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050351,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050371
+  },
+  {
+    "id": "G10-09",
+    "gen": 10,
+    "parents": [
+      "G9-02",
+      "G9-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050352,
+    "mutated": true,
+    "mutation_seed": 1050363,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050372
+  },
+  {
+    "id": "G10-10",
+    "gen": 10,
+    "parents": [
+      "G9-02",
+      "G9-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050353,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050373
+  },
+  {
+    "id": "G10-11",
+    "gen": 10,
+    "parents": [
+      "G9-06",
+      "G9-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050354,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050374
+  },
+  {
+    "id": "G10-12",
+    "gen": 10,
+    "parents": [
+      "G9-06",
+      "G9-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050356,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050375
+  },
+  {
+    "id": "G10-13",
+    "gen": 10,
+    "parents": [
+      "G9-09",
+      "G9-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050359,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050376
+  },
+  {
+    "id": "G10-14",
+    "gen": 10,
+    "parents": [
+      "G9-14",
+      "G9-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050360,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050377
+  },
+  {
+    "id": "G10-15",
+    "gen": 10,
+    "parents": [
+      "G9-14",
+      "G9-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050361,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050378
+  },
+  {
+    "id": "G10-16",
+    "gen": 10,
+    "parents": [
+      "G9-14",
+      "G9-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050362,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050379
+  },
+  {
+    "id": "G11-01",
+    "gen": 11,
+    "parents": [
+      "G10-16",
+      "G10-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050381,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050406
+  },
+  {
+    "id": "G11-02",
+    "gen": 11,
+    "parents": [
+      "G10-09",
+      "G10-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050383,
+    "mutated": true,
+    "mutation_seed": 1050404,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050407
+  },
+  {
+    "id": "G11-03",
+    "gen": 11,
+    "parents": [
+      "G10-09",
+      "G10-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050385,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050408
+  },
+  {
+    "id": "G11-04",
+    "gen": 11,
+    "parents": [
+      "G10-04",
+      "G10-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050386,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050409
+  },
+  {
+    "id": "G11-05",
+    "gen": 11,
+    "parents": [
+      "G10-04",
+      "G10-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050388,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050410
+  },
+  {
+    "id": "G11-06",
+    "gen": 11,
+    "parents": [
+      "G10-12",
+      "G10-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050389,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050411
+  },
+  {
+    "id": "G11-07",
+    "gen": 11,
+    "parents": [
+      "G10-12",
+      "G10-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050391,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050412
+  },
+  {
+    "id": "G11-08",
+    "gen": 11,
+    "parents": [
+      "G10-08",
+      "G10-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050392,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050413
+  },
+  {
+    "id": "G11-09",
+    "gen": 11,
+    "parents": [
+      "G10-08",
+      "G10-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050393,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050414
+  },
+  {
+    "id": "G11-10",
+    "gen": 11,
+    "parents": [
+      "G10-08",
+      "G10-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050394,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050415
+  },
+  {
+    "id": "G11-11",
+    "gen": 11,
+    "parents": [
+      "G10-15",
+      "G10-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050397,
+    "mutated": true,
+    "mutation_seed": 1050405,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050416
+  },
+  {
+    "id": "G11-12",
+    "gen": 11,
+    "parents": [
+      "G10-11",
+      "G10-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050399,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050417
+  },
+  {
+    "id": "G11-13",
+    "gen": 11,
+    "parents": [
+      "G10-11",
+      "G10-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050400,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050418
+  },
+  {
+    "id": "G11-14",
+    "gen": 11,
+    "parents": [
+      "G10-05",
+      "G10-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050401,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050419
+  },
+  {
+    "id": "G11-15",
+    "gen": 11,
+    "parents": [
+      "G10-05",
+      "G10-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050402,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050420
+  },
+  {
+    "id": "G11-16",
+    "gen": 11,
+    "parents": [
+      "G10-05",
+      "G10-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050403,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050421
+  },
+  {
+    "id": "G12-01",
+    "gen": 12,
+    "parents": [
+      "G11-03",
+      "G11-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050422,
+    "mutated": true,
+    "mutation_seed": 1050446,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050449
+  },
+  {
+    "id": "G12-02",
+    "gen": 12,
+    "parents": [
+      "G11-03",
+      "G11-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050423,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050450
+  },
+  {
+    "id": "G12-03",
+    "gen": 12,
+    "parents": [
+      "G11-08",
+      "G11-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050426,
+    "mutated": true,
+    "mutation_seed": 1050447,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050451
+  },
+  {
+    "id": "G12-04",
+    "gen": 12,
+    "parents": [
+      "G11-08",
+      "G11-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050427,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050452
+  },
+  {
+    "id": "G12-05",
+    "gen": 12,
+    "parents": [
+      "G11-11",
+      "G11-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050428,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050453
+  },
+  {
+    "id": "G12-06",
+    "gen": 12,
+    "parents": [
+      "G11-11",
+      "G11-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050430,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050454
+  },
+  {
+    "id": "G12-07",
+    "gen": 12,
+    "parents": [
+      "G11-04",
+      "G11-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050433,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050455
+  },
+  {
+    "id": "G12-08",
+    "gen": 12,
+    "parents": [
+      "G11-13",
+      "G11-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050434,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050456
+  },
+  {
+    "id": "G12-09",
+    "gen": 12,
+    "parents": [
+      "G11-13",
+      "G11-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050435,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050457
+  },
+  {
+    "id": "G12-10",
+    "gen": 12,
+    "parents": [
+      "G11-13",
+      "G11-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050436,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050458
+  },
+  {
+    "id": "G12-11",
+    "gen": 12,
+    "parents": [
+      "G11-09",
+      "G11-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050437,
+    "mutated": true,
+    "mutation_seed": 1050448,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050459
+  },
+  {
+    "id": "G12-12",
+    "gen": 12,
+    "parents": [
+      "G11-09",
+      "G11-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050439,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050460
+  },
+  {
+    "id": "G12-13",
+    "gen": 12,
+    "parents": [
+      "G11-14",
+      "G11-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050440,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050461
+  },
+  {
+    "id": "G12-14",
+    "gen": 12,
+    "parents": [
+      "G11-14",
+      "G11-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050441,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050462
+  },
+  {
+    "id": "G12-15",
+    "gen": 12,
+    "parents": [
+      "G11-14",
+      "G11-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050442,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050463
+  },
+  {
+    "id": "G12-16",
+    "gen": 12,
+    "parents": [
+      "G11-06",
+      "G11-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050443,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050464
+  },
+  {
+    "id": "G13-01",
+    "gen": 13,
+    "parents": [
+      "G12-13",
+      "G12-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050465,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050490
+  },
+  {
+    "id": "G13-02",
+    "gen": 13,
+    "parents": [
+      "G12-13",
+      "G12-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050467,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050491
+  },
+  {
+    "id": "G13-03",
+    "gen": 13,
+    "parents": [
+      "G12-08",
+      "G12-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050468,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050492
+  },
+  {
+    "id": "G13-04",
+    "gen": 13,
+    "parents": [
+      "G12-07",
+      "G12-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050471,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050493
+  },
+  {
+    "id": "G13-05",
+    "gen": 13,
+    "parents": [
+      "G12-07",
+      "G12-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050473,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050494
+  },
+  {
+    "id": "G13-06",
+    "gen": 13,
+    "parents": [
+      "G12-03",
+      "G12-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050474,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050495
+  },
+  {
+    "id": "G13-07",
+    "gen": 13,
+    "parents": [
+      "G12-03",
+      "G12-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050475,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050496
+  },
+  {
+    "id": "G13-08",
+    "gen": 13,
+    "parents": [
+      "G12-03",
+      "G12-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050476,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050497
+  },
+  {
+    "id": "G13-09",
+    "gen": 13,
+    "parents": [
+      "G12-05",
+      "G12-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050477,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050498
+  },
+  {
+    "id": "G13-10",
+    "gen": 13,
+    "parents": [
+      "G12-05",
+      "G12-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050479,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050499
+  },
+  {
+    "id": "G13-11",
+    "gen": 13,
+    "parents": [
+      "G12-04",
+      "G12-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050480,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050500
+  },
+  {
+    "id": "G13-12",
+    "gen": 13,
+    "parents": [
+      "G12-04",
+      "G12-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050481,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050501
+  },
+  {
+    "id": "G13-13",
+    "gen": 13,
+    "parents": [
+      "G12-09",
+      "G12-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050484,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050502
+  },
+  {
+    "id": "G13-14",
+    "gen": 13,
+    "parents": [
+      "G12-09",
+      "G12-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050485,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050503
+  },
+  {
+    "id": "G13-15",
+    "gen": 13,
+    "parents": [
+      "G12-01",
+      "G12-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050486,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050504
+  },
+  {
+    "id": "G13-16",
+    "gen": 13,
+    "parents": [
+      "G12-01",
+      "G12-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050487,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050505
+  },
+  {
+    "id": "G14-01",
+    "gen": 14,
+    "parents": [
+      "G13-09",
+      "G13-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050507,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050532
+  },
+  {
+    "id": "G14-02",
+    "gen": 14,
+    "parents": [
+      "G13-09",
+      "G13-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050508,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050533
+  },
+  {
+    "id": "G14-03",
+    "gen": 14,
+    "parents": [
+      "G13-03",
+      "G13-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050509,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050534
+  },
+  {
+    "id": "G14-04",
+    "gen": 14,
+    "parents": [
+      "G13-03",
+      "G13-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050510,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050535
+  },
+  {
+    "id": "G14-05",
+    "gen": 14,
+    "parents": [
+      "G13-03",
+      "G13-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050511,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050536
+  },
+  {
+    "id": "G14-06",
+    "gen": 14,
+    "parents": [
+      "G13-11",
+      "G13-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050512,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050537
+  },
+  {
+    "id": "G14-07",
+    "gen": 14,
+    "parents": [
+      "G13-11",
+      "G13-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050514,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050538
+  },
+  {
+    "id": "G14-08",
+    "gen": 14,
+    "parents": [
+      "G13-16",
+      "G13-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050517,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050539
+  },
+  {
+    "id": "G14-09",
+    "gen": 14,
+    "parents": [
+      "G13-13",
+      "G13-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050518,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050540
+  },
+  {
+    "id": "G14-10",
+    "gen": 14,
+    "parents": [
+      "G13-13",
+      "G13-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050519,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050541
+  },
+  {
+    "id": "G14-11",
+    "gen": 14,
+    "parents": [
+      "G13-04",
+      "G13-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050521,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050542
+  },
+  {
+    "id": "G14-12",
+    "gen": 14,
+    "parents": [
+      "G13-04",
+      "G13-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050522,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050543
+  },
+  {
+    "id": "G14-13",
+    "gen": 14,
+    "parents": [
+      "G13-04",
+      "G13-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050523,
+    "mutated": true,
+    "mutation_seed": 1050530,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050544
+  },
+  {
+    "id": "G14-14",
+    "gen": 14,
+    "parents": [
+      "G13-08",
+      "G13-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050524,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050545
+  },
+  {
+    "id": "G14-15",
+    "gen": 14,
+    "parents": [
+      "G13-14",
+      "G13-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050527,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050546
+  },
+  {
+    "id": "G14-16",
+    "gen": 14,
+    "parents": [
+      "G13-14",
+      "G13-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050528,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050547
+  },
+  {
+    "id": "G15-01",
+    "gen": 15,
+    "parents": [
+      "G14-13",
+      "G14-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050548,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050574
+  },
+  {
+    "id": "G15-02",
+    "gen": 15,
+    "parents": [
+      "G14-13",
+      "G14-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050550,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050575
+  },
+  {
+    "id": "G15-03",
+    "gen": 15,
+    "parents": [
+      "G14-03",
+      "G14-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050551,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050576
+  },
+  {
+    "id": "G15-04",
+    "gen": 15,
+    "parents": [
+      "G14-03",
+      "G14-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050552,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050577
+  },
+  {
+    "id": "G15-05",
+    "gen": 15,
+    "parents": [
+      "G14-09",
+      "G14-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050555,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050578
+  },
+  {
+    "id": "G15-06",
+    "gen": 15,
+    "parents": [
+      "G14-14",
+      "G14-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050557,
+    "mutated": true,
+    "mutation_seed": 1050573,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050579
+  },
+  {
+    "id": "G15-07",
+    "gen": 15,
+    "parents": [
+      "G14-14",
+      "G14-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050559,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050580
+  },
+  {
+    "id": "G15-08",
+    "gen": 15,
+    "parents": [
+      "G14-02",
+      "G14-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050561,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050581
+  },
+  {
+    "id": "G15-09",
+    "gen": 15,
+    "parents": [
+      "G14-02",
+      "G14-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050562,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050582
+  },
+  {
+    "id": "G15-10",
+    "gen": 15,
+    "parents": [
+      "G14-01",
+      "G14-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050563,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050583
+  },
+  {
+    "id": "G15-11",
+    "gen": 15,
+    "parents": [
+      "G14-01",
+      "G14-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050564,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050584
+  },
+  {
+    "id": "G15-12",
+    "gen": 15,
+    "parents": [
+      "G14-01",
+      "G14-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050565,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050585
+  },
+  {
+    "id": "G15-13",
+    "gen": 15,
+    "parents": [
+      "G14-06",
+      "G14-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050566,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050586
+  },
+  {
+    "id": "G15-14",
+    "gen": 15,
+    "parents": [
+      "G14-06",
+      "G14-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050567,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050587
+  },
+  {
+    "id": "G15-15",
+    "gen": 15,
+    "parents": [
+      "G14-04",
+      "G14-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050569,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050588
+  },
+  {
+    "id": "G15-16",
+    "gen": 15,
+    "parents": [
+      "G14-04",
+      "G14-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050571,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050589
+  },
+  {
+    "id": "G16-01",
+    "gen": 16,
+    "parents": [
+      "G15-04",
+      "G15-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050590,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050615
+  },
+  {
+    "id": "G16-02",
+    "gen": 16,
+    "parents": [
+      "G15-04",
+      "G15-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050591,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050616
+  },
+  {
+    "id": "G16-03",
+    "gen": 16,
+    "parents": [
+      "G15-13",
+      "G15-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050594,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050617
+  },
+  {
+    "id": "G16-04",
+    "gen": 16,
+    "parents": [
+      "G15-13",
+      "G15-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050595,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050618
+  },
+  {
+    "id": "G16-05",
+    "gen": 16,
+    "parents": [
+      "G15-11",
+      "G15-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050596,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050619
+  },
+  {
+    "id": "G16-06",
+    "gen": 16,
+    "parents": [
+      "G15-11",
+      "G15-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050597,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050620
+  },
+  {
+    "id": "G16-07",
+    "gen": 16,
+    "parents": [
+      "G15-11",
+      "G15-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050598,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050621
+  },
+  {
+    "id": "G16-08",
+    "gen": 16,
+    "parents": [
+      "G15-14",
+      "G15-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050599,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050622
+  },
+  {
+    "id": "G16-09",
+    "gen": 16,
+    "parents": [
+      "G15-14",
+      "G15-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050601,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050623
+  },
+  {
+    "id": "G16-10",
+    "gen": 16,
+    "parents": [
+      "G15-07",
+      "G15-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050604,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050624
+  },
+  {
+    "id": "G16-11",
+    "gen": 16,
+    "parents": [
+      "G15-03",
+      "G15-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050606,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050625
+  },
+  {
+    "id": "G16-12",
+    "gen": 16,
+    "parents": [
+      "G15-03",
+      "G15-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050607,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050626
+  },
+  {
+    "id": "G16-13",
+    "gen": 16,
+    "parents": [
+      "G15-08",
+      "G15-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050608,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050627
+  },
+  {
+    "id": "G16-14",
+    "gen": 16,
+    "parents": [
+      "G15-08",
+      "G15-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050610,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050628
+  },
+  {
+    "id": "G16-15",
+    "gen": 16,
+    "parents": [
+      "G15-16",
+      "G15-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050612,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050629
+  },
+  {
+    "id": "G16-16",
+    "gen": 16,
+    "parents": [
+      "G15-16",
+      "G15-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050613,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050630
+  },
+  {
+    "id": "G17-01",
+    "gen": 17,
+    "parents": [
+      "G16-02",
+      "G16-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050632,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050655
+  },
+  {
+    "id": "G17-02",
+    "gen": 17,
+    "parents": [
+      "G16-05",
+      "G16-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050634,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050656
+  },
+  {
+    "id": "G17-03",
+    "gen": 17,
+    "parents": [
+      "G16-05",
+      "G16-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050635,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050657
+  },
+  {
+    "id": "G17-04",
+    "gen": 17,
+    "parents": [
+      "G16-05",
+      "G16-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050636,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050658
+  },
+  {
+    "id": "G17-05",
+    "gen": 17,
+    "parents": [
+      "G16-09",
+      "G16-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050638,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050659
+  },
+  {
+    "id": "G17-06",
+    "gen": 17,
+    "parents": [
+      "G16-09",
+      "G16-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050639,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050660
+  },
+  {
+    "id": "G17-07",
+    "gen": 17,
+    "parents": [
+      "G16-15",
+      "G16-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050640,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050661
+  },
+  {
+    "id": "G17-08",
+    "gen": 17,
+    "parents": [
+      "G16-15",
+      "G16-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050641,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050662
+  },
+  {
+    "id": "G17-09",
+    "gen": 17,
+    "parents": [
+      "G16-07",
+      "G16-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050643,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050663
+  },
+  {
+    "id": "G17-10",
+    "gen": 17,
+    "parents": [
+      "G16-07",
+      "G16-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050644,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050664
+  },
+  {
+    "id": "G17-11",
+    "gen": 17,
+    "parents": [
+      "G16-11",
+      "G16-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050647,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050665
+  },
+  {
+    "id": "G17-12",
+    "gen": 17,
+    "parents": [
+      "G16-08",
+      "G16-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050649,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050666
+  },
+  {
+    "id": "G17-13",
+    "gen": 17,
+    "parents": [
+      "G16-08",
+      "G16-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050650,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050667
+  },
+  {
+    "id": "G17-14",
+    "gen": 17,
+    "parents": [
+      "G16-12",
+      "G16-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050652,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050668
+  },
+  {
+    "id": "G17-15",
+    "gen": 17,
+    "parents": [
+      "G16-12",
+      "G16-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050653,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050669
+  },
+  {
+    "id": "G17-16",
+    "gen": 17,
+    "parents": [
+      "G16-12",
+      "G16-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050654,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050670
+  },
+  {
+    "id": "G18-01",
+    "gen": 18,
+    "parents": [
+      "G17-12",
+      "G17-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050673,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050696
+  },
+  {
+    "id": "G18-02",
+    "gen": 18,
+    "parents": [
+      "G17-04",
+      "G17-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050674,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050697
+  },
+  {
+    "id": "G18-03",
+    "gen": 18,
+    "parents": [
+      "G17-04",
+      "G17-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050675,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050698
+  },
+  {
+    "id": "G18-04",
+    "gen": 18,
+    "parents": [
+      "G17-04",
+      "G17-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050676,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050699
+  },
+  {
+    "id": "G18-05",
+    "gen": 18,
+    "parents": [
+      "G17-07",
+      "G17-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050678,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050700
+  },
+  {
+    "id": "G18-06",
+    "gen": 18,
+    "parents": [
+      "G17-14",
+      "G17-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050680,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050701
+  },
+  {
+    "id": "G18-07",
+    "gen": 18,
+    "parents": [
+      "G17-14",
+      "G17-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050681,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050702
+  },
+  {
+    "id": "G18-08",
+    "gen": 18,
+    "parents": [
+      "G17-14",
+      "G17-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050682,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050703
+  },
+  {
+    "id": "G18-09",
+    "gen": 18,
+    "parents": [
+      "G17-11",
+      "G17-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050683,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050704
+  },
+  {
+    "id": "G18-10",
+    "gen": 18,
+    "parents": [
+      "G17-11",
+      "G17-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050684,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050705
+  },
+  {
+    "id": "G18-11",
+    "gen": 18,
+    "parents": [
+      "G17-11",
+      "G17-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050685,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050706
+  },
+  {
+    "id": "G18-12",
+    "gen": 18,
+    "parents": [
+      "G17-01",
+      "G17-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050687,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050707
+  },
+  {
+    "id": "G18-13",
+    "gen": 18,
+    "parents": [
+      "G17-02",
+      "G17-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050689,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050708
+  },
+  {
+    "id": "G18-14",
+    "gen": 18,
+    "parents": [
+      "G17-02",
+      "G17-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050690,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050709
+  },
+  {
+    "id": "G18-15",
+    "gen": 18,
+    "parents": [
+      "G17-03",
+      "G17-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050692,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050710
+  },
+  {
+    "id": "G18-16",
+    "gen": 18,
+    "parents": [
+      "G17-03",
+      "G17-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050693,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050711
+  },
+  {
+    "id": "G19-01",
+    "gen": 19,
+    "parents": [
+      "G18-13",
+      "G18-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050712,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050737
+  },
+  {
+    "id": "G19-02",
+    "gen": 19,
+    "parents": [
+      "G18-13",
+      "G18-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050714,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050738
+  },
+  {
+    "id": "G19-03",
+    "gen": 19,
+    "parents": [
+      "G18-07",
+      "G18-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050716,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050739
+  },
+  {
+    "id": "G19-04",
+    "gen": 19,
+    "parents": [
+      "G18-07",
+      "G18-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050717,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050740
+  },
+  {
+    "id": "G19-05",
+    "gen": 19,
+    "parents": [
+      "G18-03",
+      "G18-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050719,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050741
+  },
+  {
+    "id": "G19-06",
+    "gen": 19,
+    "parents": [
+      "G18-03",
+      "G18-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050720,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050742
+  },
+  {
+    "id": "G19-07",
+    "gen": 19,
+    "parents": [
+      "G18-09",
+      "G18-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050721,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050743
+  },
+  {
+    "id": "G19-08",
+    "gen": 19,
+    "parents": [
+      "G18-09",
+      "G18-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050722,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050744
+  },
+  {
+    "id": "G19-09",
+    "gen": 19,
+    "parents": [
+      "G18-09",
+      "G18-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050723,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050745
+  },
+  {
+    "id": "G19-10",
+    "gen": 19,
+    "parents": [
+      "G18-15",
+      "G18-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050724,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050746
+  },
+  {
+    "id": "G19-11",
+    "gen": 19,
+    "parents": [
+      "G18-15",
+      "G18-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050725,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050747
+  },
+  {
+    "id": "G19-12",
+    "gen": 19,
+    "parents": [
+      "G18-14",
+      "G18-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050727,
+    "mutated": true,
+    "mutation_seed": 1050736,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050748
+  },
+  {
+    "id": "G19-13",
+    "gen": 19,
+    "parents": [
+      "G18-16",
+      "G18-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050731,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050749
+  },
+  {
+    "id": "G19-14",
+    "gen": 19,
+    "parents": [
+      "G18-16",
+      "G18-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050732,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050750
+  },
+  {
+    "id": "G19-15",
+    "gen": 19,
+    "parents": [
+      "G18-04",
+      "G18-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050734,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050751
+  },
+  {
+    "id": "G19-16",
+    "gen": 19,
+    "parents": [
+      "G18-04",
+      "G18-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050735,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050752
+  },
+  {
+    "id": "G20-01",
+    "gen": 20,
+    "parents": [
+      "G19-11",
+      "G19-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050753,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050778
+  },
+  {
+    "id": "G20-02",
+    "gen": 20,
+    "parents": [
+      "G19-11",
+      "G19-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050754,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050779
+  },
+  {
+    "id": "G20-03",
+    "gen": 20,
+    "parents": [
+      "G19-03",
+      "G19-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050758,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050780
+  },
+  {
+    "id": "G20-04",
+    "gen": 20,
+    "parents": [
+      "G19-14",
+      "G19-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050759,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050781
+  },
+  {
+    "id": "G20-05",
+    "gen": 20,
+    "parents": [
+      "G19-14",
+      "G19-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050760,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050782
+  },
+  {
+    "id": "G20-06",
+    "gen": 20,
+    "parents": [
+      "G19-14",
+      "G19-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050761,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050783
+  },
+  {
+    "id": "G20-07",
+    "gen": 20,
+    "parents": [
+      "G19-07",
+      "G19-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050762,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050784
+  },
+  {
+    "id": "G20-08",
+    "gen": 20,
+    "parents": [
+      "G19-06",
+      "G19-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050766,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050785
+  },
+  {
+    "id": "G20-09",
+    "gen": 20,
+    "parents": [
+      "G19-06",
+      "G19-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050767,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050786
+  },
+  {
+    "id": "G20-10",
+    "gen": 20,
+    "parents": [
+      "G19-16",
+      "G19-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050770,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050787
+  },
+  {
+    "id": "G20-11",
+    "gen": 20,
+    "parents": [
+      "G19-05",
+      "G19-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050771,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050788
+  },
+  {
+    "id": "G20-12",
+    "gen": 20,
+    "parents": [
+      "G19-05",
+      "G19-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050772,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050789
+  },
+  {
+    "id": "G20-13",
+    "gen": 20,
+    "parents": [
+      "G19-05",
+      "G19-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050773,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050790
+  },
+  {
+    "id": "G20-14",
+    "gen": 20,
+    "parents": [
+      "G19-09",
+      "G19-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050774,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050791
+  },
+  {
+    "id": "G20-15",
+    "gen": 20,
+    "parents": [
+      "G19-09",
+      "G19-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050775,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050792
+  },
+  {
+    "id": "G20-16",
+    "gen": 20,
+    "parents": [
+      "G19-09",
+      "G19-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": 1050776,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": null,
+    "gen_seed": 1050793
+  }
+]
