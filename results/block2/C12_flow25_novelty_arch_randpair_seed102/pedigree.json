@@ -1,0 +1,5018 @@
+[
+  {
+    "id": "F1",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "cute green dragon",
+    "gen_seed": 1020001
+  },
+  {
+    "id": "F2",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "blue slime monster",
+    "gen_seed": 1020002
+  },
+  {
+    "id": "F3",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "red fox",
+    "gen_seed": 1020003
+  },
+  {
+    "id": "F4",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "white owl",
+    "gen_seed": 1020004
+  },
+  {
+    "id": "F5",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "purple mushroom monster",
+    "gen_seed": 1020005
+  },
+  {
+    "id": "F6",
+    "gen": 0,
+    "parents": null,
+    "alpha": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": null,
+    "wild_weight": null,
+    "prompt": "yellow chick bird",
+    "gen_seed": 1020006
+  },
+  {
+    "id": "G1-01",
+    "gen": 1,
+    "parents": [
+      "F6",
+      "F4"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020009
+  },
+  {
+    "id": "G1-02",
+    "gen": 1,
+    "parents": [
+      "F6",
+      "F4"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020010
+  },
+  {
+    "id": "G1-03",
+    "gen": 1,
+    "parents": [
+      "F6",
+      "F4"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020011
+  },
+  {
+    "id": "G1-04",
+    "gen": 1,
+    "parents": [
+      "F1",
+      "F3"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020012
+  },
+  {
+    "id": "G1-05",
+    "gen": 1,
+    "parents": [
+      "F1",
+      "F3"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020013
+  },
+  {
+    "id": "G1-06",
+    "gen": 1,
+    "parents": [
+      "F1",
+      "F3"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020014
+  },
+  {
+    "id": "G1-07",
+    "gen": 1,
+    "parents": [
+      "F5",
+      "F2"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020015
+  },
+  {
+    "id": "G1-08",
+    "gen": 1,
+    "parents": [
+      "F5",
+      "F2"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020007,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020016
+  },
+  {
+    "id": "G1-09",
+    "gen": 1,
+    "parents": [
+      "F5",
+      "F2"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020008,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020017
+  },
+  {
+    "id": "G2-01",
+    "gen": 2,
+    "parents": [
+      "G1-01",
+      "G1-09"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020019
+  },
+  {
+    "id": "G2-02",
+    "gen": 2,
+    "parents": [
+      "G1-01",
+      "G1-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020020
+  },
+  {
+    "id": "G2-03",
+    "gen": 2,
+    "parents": [
+      "G1-01",
+      "G1-09"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020021
+  },
+  {
+    "id": "G2-04",
+    "gen": 2,
+    "parents": [
+      "G1-04",
+      "G1-06"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020022
+  },
+  {
+    "id": "G2-05",
+    "gen": 2,
+    "parents": [
+      "G1-04",
+      "G1-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020023
+  },
+  {
+    "id": "G2-06",
+    "gen": 2,
+    "parents": [
+      "G1-04",
+      "G1-06"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020024
+  },
+  {
+    "id": "G2-07",
+    "gen": 2,
+    "parents": [
+      "G1-07",
+      "G1-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020018,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020025
+  },
+  {
+    "id": "G2-08",
+    "gen": 2,
+    "parents": [
+      "G1-07",
+      "G1-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020026
+  },
+  {
+    "id": "G2-09",
+    "gen": 2,
+    "parents": [
+      "G1-07",
+      "G1-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020027
+  },
+  {
+    "id": "G2-10",
+    "gen": 2,
+    "parents": [
+      "G1-05",
+      "G1-08"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020028
+  },
+  {
+    "id": "G2-11",
+    "gen": 2,
+    "parents": [
+      "G1-05",
+      "G1-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020029
+  },
+  {
+    "id": "G2-12",
+    "gen": 2,
+    "parents": [
+      "G1-05",
+      "G1-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020030
+  },
+  {
+    "id": "G3-01",
+    "gen": 3,
+    "parents": [
+      "G2-03",
+      "G2-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020032
+  },
+  {
+    "id": "G3-02",
+    "gen": 3,
+    "parents": [
+      "G2-03",
+      "G2-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020033
+  },
+  {
+    "id": "G3-03",
+    "gen": 3,
+    "parents": [
+      "G2-04",
+      "G2-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020034
+  },
+  {
+    "id": "G3-04",
+    "gen": 3,
+    "parents": [
+      "G2-04",
+      "G2-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020035
+  },
+  {
+    "id": "G3-05",
+    "gen": 3,
+    "parents": [
+      "G2-12",
+      "G2-11"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020036
+  },
+  {
+    "id": "G3-06",
+    "gen": 3,
+    "parents": [
+      "G2-12",
+      "G2-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020037
+  },
+  {
+    "id": "G3-07",
+    "gen": 3,
+    "parents": [
+      "G2-12",
+      "G2-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020038
+  },
+  {
+    "id": "G3-08",
+    "gen": 3,
+    "parents": [
+      "G2-07",
+      "G2-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020039
+  },
+  {
+    "id": "G3-09",
+    "gen": 3,
+    "parents": [
+      "G2-07",
+      "G2-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020040
+  },
+  {
+    "id": "G3-10",
+    "gen": 3,
+    "parents": [
+      "G2-07",
+      "G2-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020041
+  },
+  {
+    "id": "G3-11",
+    "gen": 3,
+    "parents": [
+      "G2-09",
+      "G2-08"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020042
+  },
+  {
+    "id": "G3-12",
+    "gen": 3,
+    "parents": [
+      "G2-09",
+      "G2-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020031,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020043
+  },
+  {
+    "id": "G3-13",
+    "gen": 3,
+    "parents": [
+      "G2-09",
+      "G2-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020044
+  },
+  {
+    "id": "G3-14",
+    "gen": 3,
+    "parents": [
+      "G2-06",
+      "G2-05"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020045
+  },
+  {
+    "id": "G3-15",
+    "gen": 3,
+    "parents": [
+      "G2-06",
+      "G2-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020046
+  },
+  {
+    "id": "G3-16",
+    "gen": 3,
+    "parents": [
+      "G2-06",
+      "G2-05"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020047
+  },
+  {
+    "id": "G4-01",
+    "gen": 4,
+    "parents": [
+      "G3-13",
+      "G3-09"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020049
+  },
+  {
+    "id": "G4-02",
+    "gen": 4,
+    "parents": [
+      "G3-13",
+      "G3-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020050
+  },
+  {
+    "id": "G4-03",
+    "gen": 4,
+    "parents": [
+      "G3-13",
+      "G3-09"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020051
+  },
+  {
+    "id": "G4-04",
+    "gen": 4,
+    "parents": [
+      "G3-01",
+      "G3-11"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020052
+  },
+  {
+    "id": "G4-05",
+    "gen": 4,
+    "parents": [
+      "G3-01",
+      "G3-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020053
+  },
+  {
+    "id": "G4-06",
+    "gen": 4,
+    "parents": [
+      "G3-01",
+      "G3-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020054
+  },
+  {
+    "id": "G4-07",
+    "gen": 4,
+    "parents": [
+      "G3-03",
+      "G3-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020055
+  },
+  {
+    "id": "G4-08",
+    "gen": 4,
+    "parents": [
+      "G3-02",
+      "G3-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020056
+  },
+  {
+    "id": "G4-09",
+    "gen": 4,
+    "parents": [
+      "G3-02",
+      "G3-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020057
+  },
+  {
+    "id": "G4-10",
+    "gen": 4,
+    "parents": [
+      "G3-04",
+      "G3-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020058
+  },
+  {
+    "id": "G4-11",
+    "gen": 4,
+    "parents": [
+      "G3-04",
+      "G3-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020059
+  },
+  {
+    "id": "G4-12",
+    "gen": 4,
+    "parents": [
+      "G3-08",
+      "G3-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020060
+  },
+  {
+    "id": "G4-13",
+    "gen": 4,
+    "parents": [
+      "G3-08",
+      "G3-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020061
+  },
+  {
+    "id": "G4-14",
+    "gen": 4,
+    "parents": [
+      "G3-15",
+      "G3-06"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020062
+  },
+  {
+    "id": "G4-15",
+    "gen": 4,
+    "parents": [
+      "G3-15",
+      "G3-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020063
+  },
+  {
+    "id": "G4-16",
+    "gen": 4,
+    "parents": [
+      "G3-05",
+      "G3-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020064
+  },
+  {
+    "id": "G5-01",
+    "gen": 5,
+    "parents": [
+      "G4-06",
+      "G4-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020066
+  },
+  {
+    "id": "G5-02",
+    "gen": 5,
+    "parents": [
+      "G4-16",
+      "G4-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020067
+  },
+  {
+    "id": "G5-03",
+    "gen": 5,
+    "parents": [
+      "G4-16",
+      "G4-09"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020068
+  },
+  {
+    "id": "G5-04",
+    "gen": 5,
+    "parents": [
+      "G4-15",
+      "G4-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020069
+  },
+  {
+    "id": "G5-05",
+    "gen": 5,
+    "parents": [
+      "G4-15",
+      "G4-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020070
+  },
+  {
+    "id": "G5-06",
+    "gen": 5,
+    "parents": [
+      "G4-04",
+      "G4-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020071
+  },
+  {
+    "id": "G5-07",
+    "gen": 5,
+    "parents": [
+      "G4-04",
+      "G4-14"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020072
+  },
+  {
+    "id": "G5-08",
+    "gen": 5,
+    "parents": [
+      "G4-11",
+      "G4-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020073
+  },
+  {
+    "id": "G5-09",
+    "gen": 5,
+    "parents": [
+      "G4-11",
+      "G4-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020074
+  },
+  {
+    "id": "G5-10",
+    "gen": 5,
+    "parents": [
+      "G4-05",
+      "G4-01"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020075
+  },
+  {
+    "id": "G5-11",
+    "gen": 5,
+    "parents": [
+      "G4-05",
+      "G4-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020065,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020076
+  },
+  {
+    "id": "G5-12",
+    "gen": 5,
+    "parents": [
+      "G4-05",
+      "G4-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020077
+  },
+  {
+    "id": "G5-13",
+    "gen": 5,
+    "parents": [
+      "G4-12",
+      "G4-03"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020078
+  },
+  {
+    "id": "G5-14",
+    "gen": 5,
+    "parents": [
+      "G4-12",
+      "G4-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020079
+  },
+  {
+    "id": "G5-15",
+    "gen": 5,
+    "parents": [
+      "G4-13",
+      "G4-08"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020080
+  },
+  {
+    "id": "G5-16",
+    "gen": 5,
+    "parents": [
+      "G4-13",
+      "G4-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020081
+  },
+  {
+    "id": "G6-01",
+    "gen": 6,
+    "parents": [
+      "G5-03",
+      "G5-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020085
+  },
+  {
+    "id": "G6-02",
+    "gen": 6,
+    "parents": [
+      "G5-03",
+      "G5-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020082,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020086
+  },
+  {
+    "id": "G6-03",
+    "gen": 6,
+    "parents": [
+      "G5-12",
+      "G5-14"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020087
+  },
+  {
+    "id": "G6-04",
+    "gen": 6,
+    "parents": [
+      "G5-16",
+      "G5-06"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020088
+  },
+  {
+    "id": "G6-05",
+    "gen": 6,
+    "parents": [
+      "G5-16",
+      "G5-06"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020089
+  },
+  {
+    "id": "G6-06",
+    "gen": 6,
+    "parents": [
+      "G5-04",
+      "G5-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020090
+  },
+  {
+    "id": "G6-07",
+    "gen": 6,
+    "parents": [
+      "G5-04",
+      "G5-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020091
+  },
+  {
+    "id": "G6-08",
+    "gen": 6,
+    "parents": [
+      "G5-13",
+      "G5-09"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020092
+  },
+  {
+    "id": "G6-09",
+    "gen": 6,
+    "parents": [
+      "G5-13",
+      "G5-09"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020093
+  },
+  {
+    "id": "G6-10",
+    "gen": 6,
+    "parents": [
+      "G5-05",
+      "G5-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020094
+  },
+  {
+    "id": "G6-11",
+    "gen": 6,
+    "parents": [
+      "G5-05",
+      "G5-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020095
+  },
+  {
+    "id": "G6-12",
+    "gen": 6,
+    "parents": [
+      "G5-05",
+      "G5-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020096
+  },
+  {
+    "id": "G6-13",
+    "gen": 6,
+    "parents": [
+      "G5-15",
+      "G5-08"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020097
+  },
+  {
+    "id": "G6-14",
+    "gen": 6,
+    "parents": [
+      "G5-15",
+      "G5-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020098
+  },
+  {
+    "id": "G6-15",
+    "gen": 6,
+    "parents": [
+      "G5-01",
+      "G5-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020084,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020099
+  },
+  {
+    "id": "G6-16",
+    "gen": 6,
+    "parents": [
+      "G5-01",
+      "G5-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020100
+  },
+  {
+    "id": "G7-01",
+    "gen": 7,
+    "parents": [
+      "G6-05",
+      "G6-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020104
+  },
+  {
+    "id": "G7-02",
+    "gen": 7,
+    "parents": [
+      "G6-05",
+      "G6-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020105
+  },
+  {
+    "id": "G7-03",
+    "gen": 7,
+    "parents": [
+      "G6-05",
+      "G6-15"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020106
+  },
+  {
+    "id": "G7-04",
+    "gen": 7,
+    "parents": [
+      "G6-01",
+      "G6-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020107
+  },
+  {
+    "id": "G7-05",
+    "gen": 7,
+    "parents": [
+      "G6-01",
+      "G6-03"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020108
+  },
+  {
+    "id": "G7-06",
+    "gen": 7,
+    "parents": [
+      "G6-16",
+      "G6-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020109
+  },
+  {
+    "id": "G7-07",
+    "gen": 7,
+    "parents": [
+      "G6-04",
+      "G6-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020110
+  },
+  {
+    "id": "G7-08",
+    "gen": 7,
+    "parents": [
+      "G6-04",
+      "G6-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020111
+  },
+  {
+    "id": "G7-09",
+    "gen": 7,
+    "parents": [
+      "G6-12",
+      "G6-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020112
+  },
+  {
+    "id": "G7-10",
+    "gen": 7,
+    "parents": [
+      "G6-11",
+      "G6-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020103,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020113
+  },
+  {
+    "id": "G7-11",
+    "gen": 7,
+    "parents": [
+      "G6-11",
+      "G6-14"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020114
+  },
+  {
+    "id": "G7-12",
+    "gen": 7,
+    "parents": [
+      "G6-02",
+      "G6-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020115
+  },
+  {
+    "id": "G7-13",
+    "gen": 7,
+    "parents": [
+      "G6-02",
+      "G6-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020116
+  },
+  {
+    "id": "G7-14",
+    "gen": 7,
+    "parents": [
+      "G6-02",
+      "G6-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020117
+  },
+  {
+    "id": "G7-15",
+    "gen": 7,
+    "parents": [
+      "G6-06",
+      "G6-08"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020118
+  },
+  {
+    "id": "G7-16",
+    "gen": 7,
+    "parents": [
+      "G6-06",
+      "G6-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020119
+  },
+  {
+    "id": "G8-01",
+    "gen": 8,
+    "parents": [
+      "G7-02",
+      "G7-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020120
+  },
+  {
+    "id": "G8-02",
+    "gen": 8,
+    "parents": [
+      "G7-02",
+      "G7-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020121
+  },
+  {
+    "id": "G8-03",
+    "gen": 8,
+    "parents": [
+      "G7-01",
+      "G7-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020122
+  },
+  {
+    "id": "G8-04",
+    "gen": 8,
+    "parents": [
+      "G7-01",
+      "G7-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020123
+  },
+  {
+    "id": "G8-05",
+    "gen": 8,
+    "parents": [
+      "G7-08",
+      "G7-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020124
+  },
+  {
+    "id": "G8-06",
+    "gen": 8,
+    "parents": [
+      "G7-08",
+      "G7-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020125
+  },
+  {
+    "id": "G8-07",
+    "gen": 8,
+    "parents": [
+      "G7-08",
+      "G7-14"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020126
+  },
+  {
+    "id": "G8-08",
+    "gen": 8,
+    "parents": [
+      "G7-09",
+      "G7-11"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020127
+  },
+  {
+    "id": "G8-09",
+    "gen": 8,
+    "parents": [
+      "G7-09",
+      "G7-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020128
+  },
+  {
+    "id": "G8-10",
+    "gen": 8,
+    "parents": [
+      "G7-05",
+      "G7-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020129
+  },
+  {
+    "id": "G8-11",
+    "gen": 8,
+    "parents": [
+      "G7-16",
+      "G7-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020130
+  },
+  {
+    "id": "G8-12",
+    "gen": 8,
+    "parents": [
+      "G7-07",
+      "G7-04"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020131
+  },
+  {
+    "id": "G8-13",
+    "gen": 8,
+    "parents": [
+      "G7-07",
+      "G7-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020132
+  },
+  {
+    "id": "G8-14",
+    "gen": 8,
+    "parents": [
+      "G7-13",
+      "G7-06"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020133
+  },
+  {
+    "id": "G8-15",
+    "gen": 8,
+    "parents": [
+      "G7-13",
+      "G7-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020134
+  },
+  {
+    "id": "G8-16",
+    "gen": 8,
+    "parents": [
+      "G7-13",
+      "G7-06"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020135
+  },
+  {
+    "id": "G9-01",
+    "gen": 9,
+    "parents": [
+      "G8-08",
+      "G8-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020139
+  },
+  {
+    "id": "G9-02",
+    "gen": 9,
+    "parents": [
+      "G8-08",
+      "G8-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020136,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020140
+  },
+  {
+    "id": "G9-03",
+    "gen": 9,
+    "parents": [
+      "G8-01",
+      "G8-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020137,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020141
+  },
+  {
+    "id": "G9-04",
+    "gen": 9,
+    "parents": [
+      "G8-01",
+      "G8-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020142
+  },
+  {
+    "id": "G9-05",
+    "gen": 9,
+    "parents": [
+      "G8-01",
+      "G8-15"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020143
+  },
+  {
+    "id": "G9-06",
+    "gen": 9,
+    "parents": [
+      "G8-11",
+      "G8-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020144
+  },
+  {
+    "id": "G9-07",
+    "gen": 9,
+    "parents": [
+      "G8-11",
+      "G8-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020145
+  },
+  {
+    "id": "G9-08",
+    "gen": 9,
+    "parents": [
+      "G8-07",
+      "G8-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020146
+  },
+  {
+    "id": "G9-09",
+    "gen": 9,
+    "parents": [
+      "G8-07",
+      "G8-04"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020147
+  },
+  {
+    "id": "G9-10",
+    "gen": 9,
+    "parents": [
+      "G8-03",
+      "G8-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020148
+  },
+  {
+    "id": "G9-11",
+    "gen": 9,
+    "parents": [
+      "G8-03",
+      "G8-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020149
+  },
+  {
+    "id": "G9-12",
+    "gen": 9,
+    "parents": [
+      "G8-03",
+      "G8-16"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020150
+  },
+  {
+    "id": "G9-13",
+    "gen": 9,
+    "parents": [
+      "G8-09",
+      "G8-06"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020151
+  },
+  {
+    "id": "G9-14",
+    "gen": 9,
+    "parents": [
+      "G8-10",
+      "G8-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020152
+  },
+  {
+    "id": "G9-15",
+    "gen": 9,
+    "parents": [
+      "G8-10",
+      "G8-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020153
+  },
+  {
+    "id": "G9-16",
+    "gen": 9,
+    "parents": [
+      "G8-05",
+      "G8-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020154
+  },
+  {
+    "id": "G10-01",
+    "gen": 10,
+    "parents": [
+      "G9-06",
+      "G9-03"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020158
+  },
+  {
+    "id": "G10-02",
+    "gen": 10,
+    "parents": [
+      "G9-06",
+      "G9-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020159
+  },
+  {
+    "id": "G10-03",
+    "gen": 10,
+    "parents": [
+      "G9-06",
+      "G9-03"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020160
+  },
+  {
+    "id": "G10-04",
+    "gen": 10,
+    "parents": [
+      "G9-09",
+      "G9-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020161
+  },
+  {
+    "id": "G10-05",
+    "gen": 10,
+    "parents": [
+      "G9-09",
+      "G9-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020162
+  },
+  {
+    "id": "G10-06",
+    "gen": 10,
+    "parents": [
+      "G9-09",
+      "G9-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020155,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020163
+  },
+  {
+    "id": "G10-07",
+    "gen": 10,
+    "parents": [
+      "G9-04",
+      "G9-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020164
+  },
+  {
+    "id": "G10-08",
+    "gen": 10,
+    "parents": [
+      "G9-14",
+      "G9-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020157,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020165
+  },
+  {
+    "id": "G10-09",
+    "gen": 10,
+    "parents": [
+      "G9-14",
+      "G9-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020166
+  },
+  {
+    "id": "G10-10",
+    "gen": 10,
+    "parents": [
+      "G9-07",
+      "G9-05"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020167
+  },
+  {
+    "id": "G10-11",
+    "gen": 10,
+    "parents": [
+      "G9-07",
+      "G9-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020168
+  },
+  {
+    "id": "G10-12",
+    "gen": 10,
+    "parents": [
+      "G9-07",
+      "G9-05"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020169
+  },
+  {
+    "id": "G10-13",
+    "gen": 10,
+    "parents": [
+      "G9-01",
+      "G9-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020170
+  },
+  {
+    "id": "G10-14",
+    "gen": 10,
+    "parents": [
+      "G9-16",
+      "G9-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020171
+  },
+  {
+    "id": "G10-15",
+    "gen": 10,
+    "parents": [
+      "G9-13",
+      "G9-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020172
+  },
+  {
+    "id": "G10-16",
+    "gen": 10,
+    "parents": [
+      "G9-13",
+      "G9-15"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020173
+  },
+  {
+    "id": "G11-01",
+    "gen": 11,
+    "parents": [
+      "G10-02",
+      "G10-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020174
+  },
+  {
+    "id": "G11-02",
+    "gen": 11,
+    "parents": [
+      "G10-02",
+      "G10-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020175
+  },
+  {
+    "id": "G11-03",
+    "gen": 11,
+    "parents": [
+      "G10-02",
+      "G10-14"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020176
+  },
+  {
+    "id": "G11-04",
+    "gen": 11,
+    "parents": [
+      "G10-10",
+      "G10-05"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020177
+  },
+  {
+    "id": "G11-05",
+    "gen": 11,
+    "parents": [
+      "G10-10",
+      "G10-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020178
+  },
+  {
+    "id": "G11-06",
+    "gen": 11,
+    "parents": [
+      "G10-11",
+      "G10-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020179
+  },
+  {
+    "id": "G11-07",
+    "gen": 11,
+    "parents": [
+      "G10-06",
+      "G10-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020180
+  },
+  {
+    "id": "G11-08",
+    "gen": 11,
+    "parents": [
+      "G10-06",
+      "G10-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020181
+  },
+  {
+    "id": "G11-09",
+    "gen": 11,
+    "parents": [
+      "G10-06",
+      "G10-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020182
+  },
+  {
+    "id": "G11-10",
+    "gen": 11,
+    "parents": [
+      "G10-15",
+      "G10-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020183
+  },
+  {
+    "id": "G11-11",
+    "gen": 11,
+    "parents": [
+      "G10-09",
+      "G10-01"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020184
+  },
+  {
+    "id": "G11-12",
+    "gen": 11,
+    "parents": [
+      "G10-09",
+      "G10-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020185
+  },
+  {
+    "id": "G11-13",
+    "gen": 11,
+    "parents": [
+      "G10-04",
+      "G10-03"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020186
+  },
+  {
+    "id": "G11-14",
+    "gen": 11,
+    "parents": [
+      "G10-04",
+      "G10-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020187
+  },
+  {
+    "id": "G11-15",
+    "gen": 11,
+    "parents": [
+      "G10-13",
+      "G10-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020188
+  },
+  {
+    "id": "G11-16",
+    "gen": 11,
+    "parents": [
+      "G10-13",
+      "G10-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020189
+  },
+  {
+    "id": "G12-01",
+    "gen": 12,
+    "parents": [
+      "G11-05",
+      "G11-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020191
+  },
+  {
+    "id": "G12-02",
+    "gen": 12,
+    "parents": [
+      "G11-11",
+      "G11-06"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020192
+  },
+  {
+    "id": "G12-03",
+    "gen": 12,
+    "parents": [
+      "G11-11",
+      "G11-06"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020193
+  },
+  {
+    "id": "G12-04",
+    "gen": 12,
+    "parents": [
+      "G11-16",
+      "G11-13"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020194
+  },
+  {
+    "id": "G12-05",
+    "gen": 12,
+    "parents": [
+      "G11-16",
+      "G11-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020190,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020195
+  },
+  {
+    "id": "G12-06",
+    "gen": 12,
+    "parents": [
+      "G11-16",
+      "G11-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020196
+  },
+  {
+    "id": "G12-07",
+    "gen": 12,
+    "parents": [
+      "G11-03",
+      "G11-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020197
+  },
+  {
+    "id": "G12-08",
+    "gen": 12,
+    "parents": [
+      "G11-02",
+      "G11-04"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020198
+  },
+  {
+    "id": "G12-09",
+    "gen": 12,
+    "parents": [
+      "G11-02",
+      "G11-04"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020199
+  },
+  {
+    "id": "G12-10",
+    "gen": 12,
+    "parents": [
+      "G11-14",
+      "G11-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020200
+  },
+  {
+    "id": "G12-11",
+    "gen": 12,
+    "parents": [
+      "G11-14",
+      "G11-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020201
+  },
+  {
+    "id": "G12-12",
+    "gen": 12,
+    "parents": [
+      "G11-14",
+      "G11-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020202
+  },
+  {
+    "id": "G12-13",
+    "gen": 12,
+    "parents": [
+      "G11-08",
+      "G11-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020203
+  },
+  {
+    "id": "G12-14",
+    "gen": 12,
+    "parents": [
+      "G11-08",
+      "G11-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020204
+  },
+  {
+    "id": "G12-15",
+    "gen": 12,
+    "parents": [
+      "G11-09",
+      "G11-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020205
+  },
+  {
+    "id": "G12-16",
+    "gen": 12,
+    "parents": [
+      "G11-09",
+      "G11-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020206
+  },
+  {
+    "id": "G13-01",
+    "gen": 13,
+    "parents": [
+      "G12-15",
+      "G12-06"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020211
+  },
+  {
+    "id": "G13-02",
+    "gen": 13,
+    "parents": [
+      "G12-15",
+      "G12-06"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020212
+  },
+  {
+    "id": "G13-03",
+    "gen": 13,
+    "parents": [
+      "G12-10",
+      "G12-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020213
+  },
+  {
+    "id": "G13-04",
+    "gen": 13,
+    "parents": [
+      "G12-10",
+      "G12-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020214
+  },
+  {
+    "id": "G13-05",
+    "gen": 13,
+    "parents": [
+      "G12-01",
+      "G12-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020215
+  },
+  {
+    "id": "G13-06",
+    "gen": 13,
+    "parents": [
+      "G12-04",
+      "G12-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020216
+  },
+  {
+    "id": "G13-07",
+    "gen": 13,
+    "parents": [
+      "G12-04",
+      "G12-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020217
+  },
+  {
+    "id": "G13-08",
+    "gen": 13,
+    "parents": [
+      "G12-09",
+      "G12-13"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020218
+  },
+  {
+    "id": "G13-09",
+    "gen": 13,
+    "parents": [
+      "G12-09",
+      "G12-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020219
+  },
+  {
+    "id": "G13-10",
+    "gen": 13,
+    "parents": [
+      "G12-12",
+      "G12-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020208,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020220
+  },
+  {
+    "id": "G13-11",
+    "gen": 13,
+    "parents": [
+      "G12-12",
+      "G12-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020221
+  },
+  {
+    "id": "G13-12",
+    "gen": 13,
+    "parents": [
+      "G12-12",
+      "G12-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020209,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020222
+  },
+  {
+    "id": "G13-13",
+    "gen": 13,
+    "parents": [
+      "G12-02",
+      "G12-03"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020223
+  },
+  {
+    "id": "G13-14",
+    "gen": 13,
+    "parents": [
+      "G12-02",
+      "G12-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020224
+  },
+  {
+    "id": "G13-15",
+    "gen": 13,
+    "parents": [
+      "G12-05",
+      "G12-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020225
+  },
+  {
+    "id": "G13-16",
+    "gen": 13,
+    "parents": [
+      "G12-05",
+      "G12-16"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020226
+  },
+  {
+    "id": "G14-01",
+    "gen": 14,
+    "parents": [
+      "G13-06",
+      "G13-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020228
+  },
+  {
+    "id": "G14-02",
+    "gen": 14,
+    "parents": [
+      "G13-06",
+      "G13-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020229
+  },
+  {
+    "id": "G14-03",
+    "gen": 14,
+    "parents": [
+      "G13-06",
+      "G13-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020230
+  },
+  {
+    "id": "G14-04",
+    "gen": 14,
+    "parents": [
+      "G13-02",
+      "G13-01"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020231
+  },
+  {
+    "id": "G14-05",
+    "gen": 14,
+    "parents": [
+      "G13-02",
+      "G13-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020232
+  },
+  {
+    "id": "G14-06",
+    "gen": 14,
+    "parents": [
+      "G13-15",
+      "G13-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020227,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020233
+  },
+  {
+    "id": "G14-07",
+    "gen": 14,
+    "parents": [
+      "G13-08",
+      "G13-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020234
+  },
+  {
+    "id": "G14-08",
+    "gen": 14,
+    "parents": [
+      "G13-10",
+      "G13-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020235
+  },
+  {
+    "id": "G14-09",
+    "gen": 14,
+    "parents": [
+      "G13-10",
+      "G13-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020236
+  },
+  {
+    "id": "G14-10",
+    "gen": 14,
+    "parents": [
+      "G13-10",
+      "G13-14"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020237
+  },
+  {
+    "id": "G14-11",
+    "gen": 14,
+    "parents": [
+      "G13-04",
+      "G13-05"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020238
+  },
+  {
+    "id": "G14-12",
+    "gen": 14,
+    "parents": [
+      "G13-04",
+      "G13-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020239
+  },
+  {
+    "id": "G14-13",
+    "gen": 14,
+    "parents": [
+      "G13-13",
+      "G13-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020240
+  },
+  {
+    "id": "G14-14",
+    "gen": 14,
+    "parents": [
+      "G13-13",
+      "G13-09"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020241
+  },
+  {
+    "id": "G14-15",
+    "gen": 14,
+    "parents": [
+      "G13-03",
+      "G13-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020242
+  },
+  {
+    "id": "G14-16",
+    "gen": 14,
+    "parents": [
+      "G13-03",
+      "G13-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020243
+  },
+  {
+    "id": "G15-01",
+    "gen": 15,
+    "parents": [
+      "G14-11",
+      "G14-03"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020247
+  },
+  {
+    "id": "G15-02",
+    "gen": 15,
+    "parents": [
+      "G14-11",
+      "G14-03"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020244,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020248
+  },
+  {
+    "id": "G15-03",
+    "gen": 15,
+    "parents": [
+      "G14-08",
+      "G14-13"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020249
+  },
+  {
+    "id": "G15-04",
+    "gen": 15,
+    "parents": [
+      "G14-08",
+      "G14-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020250
+  },
+  {
+    "id": "G15-05",
+    "gen": 15,
+    "parents": [
+      "G14-08",
+      "G14-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020245,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020251
+  },
+  {
+    "id": "G15-06",
+    "gen": 15,
+    "parents": [
+      "G14-14",
+      "G14-01"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020252
+  },
+  {
+    "id": "G15-07",
+    "gen": 15,
+    "parents": [
+      "G14-14",
+      "G14-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020253
+  },
+  {
+    "id": "G15-08",
+    "gen": 15,
+    "parents": [
+      "G14-14",
+      "G14-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020246,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020254
+  },
+  {
+    "id": "G15-09",
+    "gen": 15,
+    "parents": [
+      "G14-16",
+      "G14-05"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020255
+  },
+  {
+    "id": "G15-10",
+    "gen": 15,
+    "parents": [
+      "G14-04",
+      "G14-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020256
+  },
+  {
+    "id": "G15-11",
+    "gen": 15,
+    "parents": [
+      "G14-06",
+      "G14-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020257
+  },
+  {
+    "id": "G15-12",
+    "gen": 15,
+    "parents": [
+      "G14-07",
+      "G14-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020258
+  },
+  {
+    "id": "G15-13",
+    "gen": 15,
+    "parents": [
+      "G14-07",
+      "G14-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020259
+  },
+  {
+    "id": "G15-14",
+    "gen": 15,
+    "parents": [
+      "G14-10",
+      "G14-09"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020260
+  },
+  {
+    "id": "G15-15",
+    "gen": 15,
+    "parents": [
+      "G14-10",
+      "G14-09"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020261
+  },
+  {
+    "id": "G15-16",
+    "gen": 15,
+    "parents": [
+      "G14-10",
+      "G14-09"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020262
+  },
+  {
+    "id": "G16-01",
+    "gen": 16,
+    "parents": [
+      "G15-06",
+      "G15-05"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020263
+  },
+  {
+    "id": "G16-02",
+    "gen": 16,
+    "parents": [
+      "G15-11",
+      "G15-04"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020264
+  },
+  {
+    "id": "G16-03",
+    "gen": 16,
+    "parents": [
+      "G15-11",
+      "G15-04"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020265
+  },
+  {
+    "id": "G16-04",
+    "gen": 16,
+    "parents": [
+      "G15-01",
+      "G15-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020266
+  },
+  {
+    "id": "G16-05",
+    "gen": 16,
+    "parents": [
+      "G15-01",
+      "G15-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020267
+  },
+  {
+    "id": "G16-06",
+    "gen": 16,
+    "parents": [
+      "G15-01",
+      "G15-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020268
+  },
+  {
+    "id": "G16-07",
+    "gen": 16,
+    "parents": [
+      "G15-13",
+      "G15-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020269
+  },
+  {
+    "id": "G16-08",
+    "gen": 16,
+    "parents": [
+      "G15-13",
+      "G15-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020270
+  },
+  {
+    "id": "G16-09",
+    "gen": 16,
+    "parents": [
+      "G15-13",
+      "G15-15"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020271
+  },
+  {
+    "id": "G16-10",
+    "gen": 16,
+    "parents": [
+      "G15-14",
+      "G15-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020272
+  },
+  {
+    "id": "G16-11",
+    "gen": 16,
+    "parents": [
+      "G15-14",
+      "G15-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020273
+  },
+  {
+    "id": "G16-12",
+    "gen": 16,
+    "parents": [
+      "G15-14",
+      "G15-16"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020274
+  },
+  {
+    "id": "G16-13",
+    "gen": 16,
+    "parents": [
+      "G15-03",
+      "G15-07"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020275
+  },
+  {
+    "id": "G16-14",
+    "gen": 16,
+    "parents": [
+      "G15-08",
+      "G15-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020276
+  },
+  {
+    "id": "G16-15",
+    "gen": 16,
+    "parents": [
+      "G15-08",
+      "G15-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020277
+  },
+  {
+    "id": "G16-16",
+    "gen": 16,
+    "parents": [
+      "G15-09",
+      "G15-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020278
+  },
+  {
+    "id": "G17-01",
+    "gen": 17,
+    "parents": [
+      "G16-16",
+      "G16-04"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020283
+  },
+  {
+    "id": "G17-02",
+    "gen": 17,
+    "parents": [
+      "G16-16",
+      "G16-04"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020284
+  },
+  {
+    "id": "G17-03",
+    "gen": 17,
+    "parents": [
+      "G16-06",
+      "G16-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020285
+  },
+  {
+    "id": "G17-04",
+    "gen": 17,
+    "parents": [
+      "G16-06",
+      "G16-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020286
+  },
+  {
+    "id": "G17-05",
+    "gen": 17,
+    "parents": [
+      "G16-06",
+      "G16-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020287
+  },
+  {
+    "id": "G17-06",
+    "gen": 17,
+    "parents": [
+      "G16-01",
+      "G16-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020288
+  },
+  {
+    "id": "G17-07",
+    "gen": 17,
+    "parents": [
+      "G16-01",
+      "G16-15"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020289
+  },
+  {
+    "id": "G17-08",
+    "gen": 17,
+    "parents": [
+      "G16-05",
+      "G16-08"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020290
+  },
+  {
+    "id": "G17-09",
+    "gen": 17,
+    "parents": [
+      "G16-05",
+      "G16-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020291
+  },
+  {
+    "id": "G17-10",
+    "gen": 17,
+    "parents": [
+      "G16-11",
+      "G16-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020292
+  },
+  {
+    "id": "G17-11",
+    "gen": 17,
+    "parents": [
+      "G16-11",
+      "G16-14"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020293
+  },
+  {
+    "id": "G17-12",
+    "gen": 17,
+    "parents": [
+      "G16-09",
+      "G16-07"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020279,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020294
+  },
+  {
+    "id": "G17-13",
+    "gen": 17,
+    "parents": [
+      "G16-09",
+      "G16-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020280,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020295
+  },
+  {
+    "id": "G17-14",
+    "gen": 17,
+    "parents": [
+      "G16-12",
+      "G16-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020281,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020296
+  },
+  {
+    "id": "G17-15",
+    "gen": 17,
+    "parents": [
+      "G16-12",
+      "G16-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020297
+  },
+  {
+    "id": "G17-16",
+    "gen": 17,
+    "parents": [
+      "G16-03",
+      "G16-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020282,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020298
+  },
+  {
+    "id": "G18-01",
+    "gen": 18,
+    "parents": [
+      "G17-06",
+      "G17-11"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020299,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020303
+  },
+  {
+    "id": "G18-02",
+    "gen": 18,
+    "parents": [
+      "G17-06",
+      "G17-11"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020304
+  },
+  {
+    "id": "G18-03",
+    "gen": 18,
+    "parents": [
+      "G17-06",
+      "G17-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020305
+  },
+  {
+    "id": "G18-04",
+    "gen": 18,
+    "parents": [
+      "G17-07",
+      "G17-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020306
+  },
+  {
+    "id": "G18-05",
+    "gen": 18,
+    "parents": [
+      "G17-07",
+      "G17-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020307
+  },
+  {
+    "id": "G18-06",
+    "gen": 18,
+    "parents": [
+      "G17-07",
+      "G17-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020308
+  },
+  {
+    "id": "G18-07",
+    "gen": 18,
+    "parents": [
+      "G17-09",
+      "G17-04"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020300,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020309
+  },
+  {
+    "id": "G18-08",
+    "gen": 18,
+    "parents": [
+      "G17-09",
+      "G17-04"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020301,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020310
+  },
+  {
+    "id": "G18-09",
+    "gen": 18,
+    "parents": [
+      "G17-01",
+      "G17-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020311
+  },
+  {
+    "id": "G18-10",
+    "gen": 18,
+    "parents": [
+      "G17-05",
+      "G17-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020312
+  },
+  {
+    "id": "G18-11",
+    "gen": 18,
+    "parents": [
+      "G17-05",
+      "G17-12"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020313
+  },
+  {
+    "id": "G18-12",
+    "gen": 18,
+    "parents": [
+      "G17-03",
+      "G17-14"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020314
+  },
+  {
+    "id": "G18-13",
+    "gen": 18,
+    "parents": [
+      "G17-08",
+      "G17-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020302,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020315
+  },
+  {
+    "id": "G18-14",
+    "gen": 18,
+    "parents": [
+      "G17-08",
+      "G17-16"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020316
+  },
+  {
+    "id": "G18-15",
+    "gen": 18,
+    "parents": [
+      "G17-13",
+      "G17-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020317
+  },
+  {
+    "id": "G18-16",
+    "gen": 18,
+    "parents": [
+      "G17-13",
+      "G17-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020318
+  },
+  {
+    "id": "G19-01",
+    "gen": 19,
+    "parents": [
+      "G18-08",
+      "G18-16"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020319,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020322
+  },
+  {
+    "id": "G19-02",
+    "gen": 19,
+    "parents": [
+      "G18-10",
+      "G18-01"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020323
+  },
+  {
+    "id": "G19-03",
+    "gen": 19,
+    "parents": [
+      "G18-10",
+      "G18-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020324
+  },
+  {
+    "id": "G19-04",
+    "gen": 19,
+    "parents": [
+      "G18-10",
+      "G18-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020325
+  },
+  {
+    "id": "G19-05",
+    "gen": 19,
+    "parents": [
+      "G18-05",
+      "G18-03"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020326
+  },
+  {
+    "id": "G19-06",
+    "gen": 19,
+    "parents": [
+      "G18-05",
+      "G18-03"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020327
+  },
+  {
+    "id": "G19-07",
+    "gen": 19,
+    "parents": [
+      "G18-06",
+      "G18-02"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020328
+  },
+  {
+    "id": "G19-08",
+    "gen": 19,
+    "parents": [
+      "G18-06",
+      "G18-02"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020320,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020329
+  },
+  {
+    "id": "G19-09",
+    "gen": 19,
+    "parents": [
+      "G18-06",
+      "G18-02"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "spooky ghost",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020330
+  },
+  {
+    "id": "G19-10",
+    "gen": 19,
+    "parents": [
+      "G18-12",
+      "G18-13"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020331
+  },
+  {
+    "id": "G19-11",
+    "gen": 19,
+    "parents": [
+      "G18-12",
+      "G18-13"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020332
+  },
+  {
+    "id": "G19-12",
+    "gen": 19,
+    "parents": [
+      "G18-12",
+      "G18-13"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020321,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020333
+  },
+  {
+    "id": "G19-13",
+    "gen": 19,
+    "parents": [
+      "G18-14",
+      "G18-11"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "moth creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020334
+  },
+  {
+    "id": "G19-14",
+    "gen": 19,
+    "parents": [
+      "G18-14",
+      "G18-11"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020335
+  },
+  {
+    "id": "G19-15",
+    "gen": 19,
+    "parents": [
+      "G18-09",
+      "G18-15"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020336
+  },
+  {
+    "id": "G19-16",
+    "gen": 19,
+    "parents": [
+      "G18-04",
+      "G18-07"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020337
+  },
+  {
+    "id": "G20-01",
+    "gen": 20,
+    "parents": [
+      "G19-03",
+      "G19-05"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "jellyfish monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020343
+  },
+  {
+    "id": "G20-02",
+    "gen": 20,
+    "parents": [
+      "G19-03",
+      "G19-05"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "frog monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020344
+  },
+  {
+    "id": "G20-03",
+    "gen": 20,
+    "parents": [
+      "G19-03",
+      "G19-05"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020345
+  },
+  {
+    "id": "G20-04",
+    "gen": 20,
+    "parents": [
+      "G19-02",
+      "G19-08"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020338,
+    "wild": "snail dragon",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020346
+  },
+  {
+    "id": "G20-05",
+    "gen": 20,
+    "parents": [
+      "G19-02",
+      "G19-08"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020347
+  },
+  {
+    "id": "G20-06",
+    "gen": 20,
+    "parents": [
+      "G19-04",
+      "G19-12"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020348
+  },
+  {
+    "id": "G20-07",
+    "gen": 20,
+    "parents": [
+      "G19-04",
+      "G19-12"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020339,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020349
+  },
+  {
+    "id": "G20-08",
+    "gen": 20,
+    "parents": [
+      "G19-06",
+      "G19-09"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020340,
+    "wild": "pumpkin monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020350
+  },
+  {
+    "id": "G20-09",
+    "gen": 20,
+    "parents": [
+      "G19-11",
+      "G19-10"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020341,
+    "wild": "bat creature",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020351
+  },
+  {
+    "id": "G20-10",
+    "gen": 20,
+    "parents": [
+      "G19-11",
+      "G19-10"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020352
+  },
+  {
+    "id": "G20-11",
+    "gen": 20,
+    "parents": [
+      "G19-11",
+      "G19-10"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "robot cat",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020353
+  },
+  {
+    "id": "G20-12",
+    "gen": 20,
+    "parents": [
+      "G19-07",
+      "G19-16"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020354
+  },
+  {
+    "id": "G20-13",
+    "gen": 20,
+    "parents": [
+      "G19-13",
+      "G19-01"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "octopus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020355
+  },
+  {
+    "id": "G20-14",
+    "gen": 20,
+    "parents": [
+      "G19-13",
+      "G19-01"
+    ],
+    "alpha": 0.65,
+    "crossover_seed": null,
+    "mutated": true,
+    "mutation_seed": 1020342,
+    "wild": "one-eyed eyeball monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020356
+  },
+  {
+    "id": "G20-15",
+    "gen": 20,
+    "parents": [
+      "G19-14",
+      "G19-15"
+    ],
+    "alpha": 0.35,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "cactus monster",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020357
+  },
+  {
+    "id": "G20-16",
+    "gen": 20,
+    "parents": [
+      "G19-14",
+      "G19-15"
+    ],
+    "alpha": 0.5,
+    "crossover_seed": null,
+    "mutated": false,
+    "mutation_seed": null,
+    "wild": "skeleton fish",
+    "wild_weight": 0.25,
+    "prompt": null,
+    "gen_seed": 1020358
+  }
+]

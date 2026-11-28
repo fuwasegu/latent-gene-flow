@@ -1,0 +1,206 @@
+{
+  "run_dir": "/content/runs/block2/C04_novelty_arch_seed102",
+  "n_generations": 20,
+  "gen0": {
+    "gen": 0,
+    "n": 6,
+    "founder_alive": 6,
+    "founder_effective_n": 6.0,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.791759469228055,
+    "lineage_effective_n": 6.0,
+    "lineage_hhi": 0.16666666666666666,
+    "dominant_lineage": "F1",
+    "dominant_lineage_share": 0.16666666666666666,
+    "dominant_count_lineage": "F1",
+    "dominant_count_frac": 0.16666666666666666,
+    "geno_cosine_dist": 0.2625899816933861,
+    "geno_vendi": 2.3663122237113514,
+    "geno_unit_euclid_var": 0.21882499056174368,
+    "geno_unit_centroid_norm": 0.8838410692063962,
+    "geno_euclid_var": 353.40446334162976,
+    "geno_centroid_norm": 35.29915567338002,
+    "pheno_color_dist": 0.031786039950826295,
+    "pheno_color_vendi": 1.1724799053562638,
+    "pheno_clip_dist": 0.163242358961313,
+    "pheno_clip_vendi": 1.8285458196685234,
+    "pheno_clip_dom_morph": "cute green dragon",
+    "pheno_clip_dom_share": 0.16666666666666666,
+    "pheno_clip_morph_hhi": 0.16666666666666666,
+    "pheno_clip_morph_entropy": 1.791759469228055
+  },
+  "final": {
+    "gen": 20,
+    "n": 16,
+    "founder_alive": 6,
+    "founder_effective_n": 5.844947286518783,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.7655775763237036,
+    "lineage_effective_n": 5.844947286518783,
+    "lineage_hhi": 0.17475881328248705,
+    "dominant_lineage": "F6",
+    "dominant_lineage_share": 0.20212152460819616,
+    "dominant_count_lineage": "F6",
+    "dominant_count_frac": 1.0,
+    "geno_cosine_dist": 0.00015870020363428772,
+    "geno_vendi": 1.0017155308208112,
+    "geno_unit_euclid_var": 0.0001487814440993936,
+    "geno_unit_centroid_norm": 0.9999256108009655,
+    "geno_euclid_var": 0.15947492314194206,
+    "geno_centroid_norm": 32.72420402325607,
+    "pheno_color_dist": 0.004506077714742651,
+    "pheno_color_vendi": 1.0354242617930658,
+    "pheno_clip_dist": 0.02514053689670981,
+    "pheno_clip_vendi": 1.183630464410543,
+    "pheno_clip_dom_asymmetry": 0.14893120774119217,
+    "pheno_clip_parent_dist_ratio": 1.30280651782294,
+    "pheno_clip_dom_morph": "red fox",
+    "pheno_clip_dom_share": 0.5625,
+    "pheno_clip_morph_hhi": 0.4609375,
+    "pheno_clip_morph_entropy": 0.8647400965276372
+  },
+  "founder_extinction_gen": {
+    "F1": null,
+    "F2": null,
+    "F3": null,
+    "F4": null,
+    "F5": null,
+    "F6": null
+  },
+  "final_shares": {
+    "F1": 0.1919578850833702,
+    "F3": 0.18031000965491698,
+    "F6": 0.20212152460819616,
+    "F4": 0.1914816758594294,
+    "F5": 0.10168964955060343,
+    "F2": 0.13243925524348388
+  },
+  "established_wild_species": [],
+  "final_clip_zero_shot": {
+    "red fox": 9,
+    "robot cat": 6,
+    "yellow chick bird": 1
+  },
+  "clip_zero_shot_by_gen": {
+    "0": {
+      "cute green dragon": 1,
+      "blue slime monster": 1,
+      "red fox": 1,
+      "white owl": 1,
+      "purple mushroom monster": 1,
+      "yellow chick bird": 1
+    },
+    "1": {
+      "red fox": 3,
+      "white owl": 2,
+      "blue slime monster": 2,
+      "yellow chick bird": 1,
+      "purple mushroom monster": 1
+    },
+    "2": {
+      "white owl": 4,
+      "red fox": 3,
+      "yellow chick bird": 2,
+      "blue slime monster": 2,
+      "robot cat": 1
+    },
+    "3": {
+      "white owl": 7,
+      "yellow chick bird": 4,
+      "blue slime monster": 2,
+      "robot cat": 2,
+      "red fox": 1
+    },
+    "4": {
+      "red fox": 8,
+      "robot cat": 3,
+      "white owl": 3,
+      "yellow chick bird": 2
+    },
+    "5": {
+      "robot cat": 6,
+      "white owl": 5,
+      "red fox": 3,
+      "yellow chick bird": 2
+    },
+    "6": {
+      "red fox": 9,
+      "white owl": 4,
+      "robot cat": 3
+    },
+    "7": {
+      "robot cat": 7,
+      "red fox": 6,
+      "white owl": 2,
+      "yellow chick bird": 1
+    },
+    "8": {
+      "red fox": 8,
+      "robot cat": 6,
+      "white owl": 2
+    },
+    "9": {
+      "red fox": 10,
+      "robot cat": 4,
+      "white owl": 2
+    },
+    "10": {
+      "red fox": 10,
+      "robot cat": 5,
+      "yellow chick bird": 1
+    },
+    "11": {
+      "red fox": 11,
+      "robot cat": 3,
+      "white owl": 2
+    },
+    "12": {
+      "red fox": 10,
+      "robot cat": 4,
+      "white owl": 2
+    },
+    "13": {
+      "red fox": 8,
+      "robot cat": 4,
+      "white owl": 4
+    },
+    "14": {
+      "red fox": 10,
+      "robot cat": 3,
+      "white owl": 3
+    },
+    "15": {
+      "red fox": 9,
+      "robot cat": 5,
+      "yellow chick bird": 1,
+      "white owl": 1
+    },
+    "16": {
+      "red fox": 12,
+      "robot cat": 3,
+      "yellow chick bird": 1
+    },
+    "17": {
+      "red fox": 10,
+      "robot cat": 6
+    },
+    "18": {
+      "red fox": 8,
+      "robot cat": 5,
+      "white owl": 2,
+      "yellow chick bird": 1
+    },
+    "19": {
+      "red fox": 11,
+      "robot cat": 4,
+      "yellow chick bird": 1
+    },
+    "20": {
+      "red fox": 9,
+      "robot cat": 6,
+      "yellow chick bird": 1
+    }
+  }
+}
