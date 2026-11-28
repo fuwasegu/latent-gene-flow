@@ -17,5 +17,6 @@ this workspace.
 | `research-paper-writing` | Manuscript drafting craft for ML-style papers: section-by-section guidance, paragraph flow, claim–evidence alignment, adversarial self-review. Primary writing skill for the paper (LaTeX, English). Vendored from [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) (MIT). |
 | `scientific-writing` | Writing governance: no-fabrication rules, claim–evidence binding, consistency/reference lint scripts. Use alongside `research-paper-writing` when drafting and auditing the manuscript. From K-Dense-AI/scientific-agent-skills. |
 | `venue-templates` | Venue-specific LaTeX scaffolds and formatting checks. Use for the arXiv (cs.NE) preprint format. From K-Dense-AI/scientific-agent-skills. |
+| `scientific-critical-thinking` | Interpretation discipline for the Results/Discussion: claim–evidence quality, confounders, statistical interpretation, what the data does and does not support. Use when drafting the Discussion against the population-genetics theory. From K-Dense-AI/scientific-agent-skills. |
 
 Fetched and file-verified on 2026-11-28. Paper-writing set added 2026-11-28 (owner decision: AGY drafts the manuscript in LaTeX; Miu reviews).
