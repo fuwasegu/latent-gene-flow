@@ -16,18 +16,21 @@
 
 ## 系譜となる研究（検証済み）
 
+PDF を入手しタイトルページで照合済みのもの。ファイルは `references/pdf/` を参照。
+
 | 研究 | 書誌 | 関係 |
 |---|---|---|
 | Picbreeder | Secretan et al. Evolutionary Computation 19(3): 373–403, 2011. DOI: 10.1162/EVCO_a_00030 | CPPN を遺伝子型とする協調型 IEC。画像交配進化の直系の先祖 |
 | Novelty Search | Lehman & Stanley. "Abandoning Objectives: Evolution Through the Search for Novelty Alone." Evolutionary Computation 19(2): 189–223, 2011. DOI: 10.1162/EVCO_a_00025 | 本研究の新奇性選抜の理論的基盤。アーカイブ付きが原典であり、本研究の「アーカイブなし」条件との対比が H5 になる |
+| Artificial Evolution for Computer Graphics | Sims. SIGGRAPH '91 / Computer Graphics 25(4): 319–328. DOI: 10.1145/122718.122752 | IEC の起源 |
+| Deep Interactive Evolution | Bontrager et al. EvoMUSART 2018. arXiv:1801.08230 | GAN 潜在空間をゲノムとする DeepIE |
+| MAP-Elites | Mouret & Clune. "Illuminating search spaces by mapping elites." arXiv:1504.04909 | Quality-Diversity の基礎 |
+| The Vendi Score | Friedman & Dieng. arXiv:2210.02410 | 参照データ不要の多様性指標。本研究の指標設計に採用予定 |
+| Model Collapse | Alemohammad et al. "Self-Consuming Generative Models Go MAD." arXiv:2307.01850 / Shumailov et al. "The Curse of Recursion." arXiv:2305.17493（Nature 2024 版が発展形） | モデル崩壊。本研究はその推論時・条件付け空間版のアナロジーを検証する |
+| ImageBreeder | Sobania, Briesch & Rothlauf. GECCO 2025, pp. 463–471. DOI: 10.1145/3712256.3726439 | 拡散モデルの潜在空間交配を含む10種の変異演算子を ImageReward 目的関数で比較。QD-Diffusion でもベースライン演算子として採用。目的関数あり・多世代の集団動態は対象外 |
 
 ## 系譜となる研究（要再確認：調査報告より）
 
-- Sims (1991) "Artificial Evolution for Computer Graphics", SIGGRAPH '91 — IEC の起源。
-- Bontrager et al. (2018) "Deep Interactive Evolution", EvoMUSART 2018 — GAN 潜在空間をゲノムとする DeepIE。
-- Mouret & Clune (2015) "Illuminating search spaces by mapping elites" — MAP-Elites / Quality-Diversity の基礎。
-- Friedman & Dieng (2023) "The Vendi Score" — 参照データ不要の多様性指標。本研究の指標設計に採用予定。
-- Alemohammad et al. (2024) "Self-Consuming Generative Models Go MAD" / Shumailov et al. (2024, Nature) "AI models collapse when trained on recursively generated data" — モデル崩壊。本研究はその推論時・条件付け空間版のアナロジーを検証する。
 - Eiben et al. (1994) 多親交配（multi-parent recombination）、UNDX (Ono & Kobayashi, 1997)、SPX (Tsutsui et al., 1999) — 実数値多親交叉と分散保存の理論。三元交雑の位置づけに用いる。
 - Cantú-Paz (1998) 並列 GA サーベイ / Whitley et al. (1999) 島モデル — 移住（migration）による多様性維持の古典的知見。
 - Ichinose & Arita (2008) — 移住と創始者効果の計算機シミュレーション（多水準選抜の文脈）。
@@ -35,7 +38,6 @@
 ## 未確認（調査報告でも未確認扱い、または著者未検証）
 
 - Inch et al. (2025) "Evolve to Inspire / WANDER"（NeurIPS Workshop とされる）— 著者未検証。
-- Sobania, Briesch & Rothlauf (2025) "ImageBreeder" — 調査報告側でも詳細未確認。
 
 ## 本研究の新規性（現時点の評価）
 
