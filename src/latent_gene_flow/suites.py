@@ -95,20 +95,24 @@ CONDITIONS: dict[str, dict] = {
         "selection": "random",
     },
     # --- Controls (H4 mutation vs introgression, and Lerp vs Slerp) ---
+    # Mutation sigma for K01/K02 is the variance-matched sigma* = 1.4023 for
+    # introgression w=0.25, calibrated on real voyage-4-nano embeddings with
+    # scripts/calibrate_mutation_sigma.py (Colab L4 smoke run, 2026-11-28;
+    # sigma_calibration.json). Both H4 arms use the same matched variance.
     "K01_asexual_mut": {
         "reproduction": "asexual",
         "introgression_weight": 0.0,
         "pairing": "random",
         "selection": "random",
         "mutation_rate": 1.0,
-        "mutation_sigma": 0.20,
+        "mutation_sigma": 1.4023,
     },
     "K02_high_mut": {
         "introgression_weight": 0.0,
         "pairing": "random",
         "selection": "random",
         "mutation_rate": 1.0,
-        "mutation_sigma": 0.40,
+        "mutation_sigma": 1.4023,
     },
     "K03_slerp_baseline": {
         "introgression_weight": 0.0,
