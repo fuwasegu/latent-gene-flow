@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+\setmainjfont{Noto Serif CJK JP}
+\setsansjfont{Noto Sans CJK JP}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{凍結した拡散モデルの条件付け空間における融合遺伝と三元遺伝子移入}
+
+% 投稿前に、責任著者が実名・所属・メールアドレスを記入すること。
+\author{
+  [著者名 TBD] \\
+  \small [所属 TBD] \\
+  \small \texttt{[email@domain.tld]}
+}
+\date{2026年11月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+凍結した拡散モデルのテキスト条件付け埋め込み同士の線形補間は、レンダリングされた画像に両親の形質を組み合わせる再結合演算子として振る舞う。では、外部の目的も重みの更新もなしに、この交配を何世代も反復したら何が起こるのか。我々は、凍結したテキスト条件付け空間における多世代交配を定量的な集団遺伝学の系として定式化し、凍結したフロー・マッチング方式のスプライト生成器（\texttt{LiliPixel-V1-190M} / \texttt{voyage-4-nano}）上で、96本の統制された20世代ラン（$n=5$ の対応シードによる $2\times 2\times 3$ 要因計画、移入率スイープ、分散を一致させた変異対照、粒子型／外挿型の再結合対照、集団サイズ $N \in \{8, 16, 64\}$ のスケーリングを含む）を評価した。実験により4つの主要結果が確立した：
+\textbf{(C1) 定量的な融合崩壊：}二項線形補間は純粋な融合遺伝（無限小モデルの分離分散ゼロ極限）を再現し、遺伝子型ユークリッド分散 $V_t$ を1世代あたり $\rho_{1..10}=0.4922$［IQR $0.0174$、$R^2=0.9886$］の率で崩壊させる（理論予測 $0.4969$）。しかも集団サイズを8倍に変えても不変である（$N=64$：$\rho_{1..10}=0.5164$ vs.\ 理論 $0.5217$。Wright--Fisher 浮動だけなら $70\%$ 以上が残るはずが、$V_0$ の $0.025\%$ まで崩壊）。
+\textbf{(C2) 遺伝子流動下のモデル識別：}外部重み $w \in \{0.10, 0.25, 0.40\}$ による連続的な三元移入は単調な平衡を確立し（$V_{\mathrm{eq}} = 3.24 \to 16.60 \to 37.36$、比 $1.00 : 5.12 : 11.52$）、二次式 $w^2$ 型の三元融合／Friedkin--Johnsen 則（$1.00 : 5.18 : 11.64$、$R^2=1.0000$、MAPE $0.42\%$）と一致して、メンデル型島モデル（MAPE $171.1\%$）と線形 $w$ 型の個体置換モデル（MAPE $85.4\%$）の双方を決定的に棄却する。
+\textbf{(C3) 移入 $\neq$ 変異：}分散を一致させた等方ガウス変異（$\sigma^*=1.4023$）は、無性生殖下では多様体外へ爆発するか（$V_{20} \approx 9.08\times 10^4$）、$w=0.25$ の流動より $7.1\times$ 高い遺伝子型分散を維持しても CLIP 表現型多様度は増えず（$1.58$ vs.\ $1.62$、$p=0.44$）、外部形態の定着も起きない（$0$ vs.\ $12$）。
+\textbf{(C4) 演算子の因果性：}融合を離散的なトークン単位交叉に置き換えると（$w=0$）、分散の収縮が消える（$\rho_{1..10}=0.9860$、$V_{20}=349.64$、ベースラインの $7707\times$）。分散保存型の外挿は Wright--Fisher 浮動を回復する（$\rho_{1..10}=0.9334$ vs.\ $0.9375$）。
+対照的に、アーカイブ付き新奇性選抜（H5）と遠縁ペアリングは、ヌルないし直感に反する効果を示した。コード、固定したモデルリビジョン、96ランの再現ログは全て公開している。
+\end{abstract}
+
+% ==============================================================================
+\section{序論}
+\label{sec:intro}
+
+テキスト条件付きの拡散モデルおよびフロー・マッチングモデルは、連続的な条件付けテンソルを構造化された視覚的表現型へ写像する。進化計算と人工生命の文脈では、この写像は直接的な生物学的アナロジーを誘う。すなわち、条件付けテンソルが連続的な\emph{ゲノム}として、凍結した生成器が決定論的な\emph{遺伝子型--表現型写像}として、2つの条件付けテンソルの補間が\emph{有性再結合}として働く \citep{videau2023ieldm,sobania2025imagebreeder,kumada2026diffusion}。この系統の先行研究は、人間が誘導する対話型進化や、目的駆動の Quality-Diversity 最適化に焦点を当ててきた \citep{janmohamed2026qddiffusion,neto2025inference}。一方、モデルの重みを完全に凍結したまま、推論時に純粋に交配を何世代も反復したときに現れる、\emph{無目的な開放型の集団動態}については、ほとんど知られていない。
+
+この設定は、古典集団遺伝学に根ざす根本的な緊張を露わにする。メンデル遺伝では、離散的な対立遺伝子の分離が毎世代、家系内の分散を補充するため、閉じた集団は有限集団浮動による $1 - 1/N$ の率でしか多様性を失わない。対して\emph{融合遺伝}——無限小モデルの分離分散ゼロ極限として定式化される \citep{barton2017infinitesimal}——では、子は両親の決定論的な凸結合となり、集団サイズによらず毎世代、分散が幾何級数的に収縮する \citep{bodin2025linear,chatterjee2022phase}。AI のモデル崩壊に関する最近の研究は、再帰的再学習と融合遺伝の間の概念的なつながりを指摘してきた \citep{shumailov2024curse,alemohammad2023mad,yoon2025model,gilestro2026evolution} が、それらは\emph{パラメータ再学習}のレベルで動作する。本研究では、融合の動態を厳密に\emph{凍結した推論時の条件付け空間}の内部に分離し、遺伝子型分散、表現型多様度、系統の祖先関係、再結合演算子を独立に測定・操作できるようにする。
+
+我々は、凍結したフロー・マッチング方式のピクセルアート生成器（\texttt{voyage-4-nano} テキスト埋め込みで条件付けされた \texttt{LiliPixel-V1-190M}）上で、5つの対応ランダムシード（$n=5$）にわたり20世代の二層（遺伝子型・表現型）動態を測定する、96ランの体系的実験を行った。貢献は、定量的に検証された4つの主張に凝縮される：
+\begin{enumerate}
+  \item \textbf{C1（定量的な融合崩壊）：}線形補間交配は純粋な融合収縮を高精度で再現し（$\rho_{1..10}=0.4922$ vs.\ 理論 $0.4969$、$R^2=0.9886$）、集団サイズを8倍に変えても（$N \in \{8, 16, 64\}$）不変に崩壊する。有限集団浮動が主因である可能性を排除する。
+  \item \textbf{C2（三元遺伝子流動下のモデル識別）：}外部の12種プールからの連続的遺伝子流動を重み $w \in \{0.10, 0.25, 0.40\}$ で導入すると、平衡分散の曲線（$1.00 : 5.12 : 11.52$）が得られ、二次式 $w^2$ 型の三元融合／Friedkin--Johnsen 平衡（$1.00 : 5.18 : 11.64$、$R^2=1.0000$、MAPE $0.42\%$）と一致し、メンデル型島モデル（MAPE $171.1\%$）と線形 $w$ 型置換モデル（MAPE $85.4\%$）を決定的に棄却する。
+  \item \textbf{C3（構造化された移入 $\neq$ 等方変異）：}実測で分散を一致させたガウス変異（$\sigma^*=1.4023$）は移入を再現できない。無性変異は多様体外へ爆発し（$V_{20} \approx 9.08\times 10^4$）、有性の高変異は $w=0.25$ の流動より $7.1\times$ 高い遺伝子型分散を維持しながら、CLIP 表現型多様度は増えず（$1.58$ vs.\ $1.62$）、野生種の定着はゼロである。
+  \item \textbf{C4（演算子の因果性）：}融合を離散的なトークン単位交叉に置き換えると（$w=0$）、分散の崩壊が完全に防がれ（$\rho_{1..10}=0.9860$、$V_{20}=349.64$）、分散保存型の外挿は Wright--Fisher 浮動を回復する（$\rho_{1..10}=0.9334$ vs.\ $0.9375$）。崩壊の原因が条件付け空間の幾何ではなく平均化演算子そのものであることを証明する。
+\end{enumerate}
+
+完全な $2\times 2\times 3$ 要因計画からは、示唆に富むヌル結果と直感に反する結果も報告する。アーカイブ付き新奇性選抜（H5）は有意な効果を示さず（$p=0.35\text{--}0.92$）、これは入れ子凸包の収縮により過去アーカイブが 1-NN 距離の下で非活性化するためである。また、最も遠い者同士の遠縁ペアリングは、子を集団の重心方向へ引き寄せることで、むしろ融合崩壊を加速させた（$\rho_{1..10}=0.3864$）。
+
+% ==============================================================================
+\section{関連研究}
+\label{sec:related}
+
+\paragraph{進化的・対話型の画像生成。}
+進化アートは、記号表現の交配 \citep{sims1991artificial}、Picbreeder における CPPN の協調進化 \citep{secretan2011picbreeder}、GAN の潜在空間での対話型進化 \citep{bontrager2018deep} に遡る。近年の研究は進化演算子を拡散モデルへ拡張している。IELDM \citep{videau2023ieldm} はボロノイ再結合とプロンプト埋め込みの線形補間を人間参加型の選抜と組み合わせ、ImageBreeder \citep{sobania2025imagebreeder} は ImageReward 目的の下で10種の潜在変異演算子を比較し、Diffusion Crossover \citep{kumada2026diffusion} は逆拡散ノイズ軌道に球面線形補間（Slerp）を適用し、QD-Diffusion \citep{janmohamed2026qddiffusion} はスペクトル変異と Dominated Novelty Search および MAP-Elites \citep{mouret2015mapelites} を組み合わせ、\citet{neto2025inference} は sep-CMA-ES でプロンプト埋め込みを最適化する。これらの目的駆動・利用者駆動の枠組み全てと異なり、本研究は無目的な多世代集団動態を研究し、多様性崩壊と遺伝子流動平衡を支配する数学的法則を分離する。
+
+\paragraph{モデル崩壊と AI の集団遺伝学。}
+生成モデルを自身の出力で再帰的に訓練すると、裾野の喪失と分散の収縮が進行し、モデル崩壊あるいは MADness と呼ばれる \citep{shumailov2024curse,alemohammad2023mad}。\citet{yoon2025model} は自己消費型の拡散ファインチューニングを Wright--Fisher 動態と育種家方程式でモデル化した。概念的に最も近いのが \citet{gilestro2026evolution} で、AI 集団における多世代の重み・出力平均化を古典的な融合遺伝として定式化し、実データ流入の平衡を導いている。本研究は3つの軸で異なる：(i) 重みは完全に凍結され、推論時の条件付け空間の動態が分離される；(ii) Vendi Score \citep{friedman2022vendi} と CLIP 埋め込みにより、遺伝子型とレンダリングされた表現型の両層を同時に測定する；(iii) 構造化された移入と分散一致の等方変異を実験的に分離し（C3）、離散的な粒子型交叉を検証する（C4）。
+
+\paragraph{融合・平均化・新奇性の数理理論。}
+量的遺伝学では、\citet{barton2017infinitesimal} が無限小モデルをメンデル遺伝の多遺伝子座極限として厳密に導いた。そこでは家系内の分離分散が中間親平均化を相殺する。分離分散をゼロに置くと純粋な融合遺伝が得られる。生成モデルの潜在空間では、\citet{bodin2025linear} が独立な潜在変数の線形結合が共分散を $\beta = \sum_k w_k^2$ だけ収縮させることを示した（等重みでは $\beta=0.5$）。反復的なペアワイズ平均化は幾何級数的な $L_2$ 収縮と鋭い $L_1$ カットオフ転移を示し \citep{chatterjee2022phase}、意見力学における頑固なアンカーによる平均化 \citep{friedkin1990social} は、我々の三元遺伝子流動演算子と同形の、二次式のアンカー重み平衡を与える。最後に、我々の選抜要因は、収縮する連続空間における、履歴アーカイブあり／なしの新奇性探索 \citep{lehman2011novelty} を検証する。
+
+% ==============================================================================
+\section{形式的枠組みと実験計画}
+\label{sec:method}
+
+\subsection{凍結した条件付け空間における交配系}
+
+凍結したフロー・マッチング方式のスプライト生成器 \texttt{Pinkstack/LiliPixel-V1-190M}（191M パラメータ、$32\times 32$ RGBA 出力、推論30ステップ、ガイダンス $3.0$、固定コミット \texttt{cd635bfd}）と、凍結したテキストエンコーダ \texttt{MongoDB/voyage-4-nano}（固定コミット \texttt{587d8d6d}）を用いる。エンコーダは各プロンプトを条件付けテンソル $G \in \mathbb{R}^{L \times D}$（$L=64$ トークン、$D=2048$）と二値アテンションマスク $M \in \{0,1\}^L$ へ写像する。
+
+各ランは世代 $t=0$ において6つの始祖種から始まる（始祖セットA：\emph{cute green dragon}、\emph{blue slime monster}、\emph{red fox}、\emph{white owl}、\emph{purple mushroom creature}、\emph{yellow chick bird}。始祖セットBは \emph{brown bear} や \emph{pink turtle} を含む互いに素な6種に置き換えた頑健性確認用）。各世代 $t=1,\dots,20$ では、親を $\lfloor N_t / 2 \rfloor$ 組のペアに組み（$N_t$ が奇数の場合はランダムな1個体を落とす）、各ペアが混合比 $\alpha \in \{0.35, 0.50, 0.65\}$ で3体の子を作り、候補プールを選抜規則により集団上限 $N=16$ まで削る。
+
+\subsection{再結合・移入・対照演算子}
+
+2つの親ゲノム $(G_1, M_1)$ と $(G_2, M_2)$ に対し、二項線形補間（Lerp）は和集合マスク $M_{\mathrm{out}} = M_1 \vee M_2$ を作り、
+\begin{equation}
+  G_{\mathrm{pair}} = \alpha G_1 + (1 - \alpha) G_2 \quad \text{on } M_{\mathrm{out}}.
+  \label{eq:lerp}
+\end{equation}
+重み $w \in \{0.10, 0.25, 0.40\}$ の\textbf{三元遺伝子流動}の下では、各子が外部の12種プール（例：\emph{jellyfish monster}、\emph{cactus monster}、\emph{spooky ghost}、\emph{robot cat}、\emph{frog monster}、\emph{pumpkin monster}）から野生種 $(G_{\mathrm{wild}}, M_{\mathrm{wild}})$ を一様に引き、
+\begin{equation}
+  G_{\mathrm{child}} = (1 - w)\, G_{\mathrm{pair}} + w\, G_{\mathrm{wild}} \quad \text{on } M_{\mathrm{out}} \vee M_{\mathrm{wild}}.
+  \label{eq:ternary}
+\end{equation}
+特に指定しない限り、背景ガウス変異を確率 $p_{\mathrm{mut}}=0.10$、スケール $\sigma_{\mathrm{mut}}=0.15$（各ゲノムのテンソル標準偏差に対する相対値）で適用する。主張 C3 と C4 を検証するため、5つの特殊演算子を定義する：
+\begin{itemize}
+  \item \textbf{分散一致変異（\texttt{K01\_asexual\_mut}、\texttt{K02\_high\_mut}）：}実物の \texttt{voyage-4-nano} 埋め込みを用い、$w$ 重み付き三元移入の平均二乗変位と単位ガウス変異の平均二乗変位を等しくすることで $\sigma^*$ を実測較正した：$\sigma^* = 0.9101$（$w=0.10$）、$\mathbf{1.4023}$（$w=0.25$）、$2.0199$（$w=0.40$）。\texttt{K01}（無性クローン＋変異）と \texttt{K02}（二項 Lerp ＋変異）はともに $w=0$、$p_{\mathrm{mut}}=1.0$、$\sigma_{\mathrm{mut}}=\sigma^*=1.4023$ とする。
+  \item \textbf{粒子型トークン交叉（\texttt{K05\_token\_crossover}）：}$L=64$ の各トークンスロットで、子は親1または親2のトークンベクトル全体を確率 $0.5$ で独立に継承する（$w=0$、標準の背景変異 $0.10 / \sigma=0.15$）。
+  \item \textbf{分散保存型外挿（\texttt{K06\_extrapolation}）：}$\mathbb{E}[\alpha^2 + (1-\alpha)^2] = 1$ となるよう $\alpha \sim \mathrm{Uniform}(-0.366, 1.366)$ とする二項線形結合で、融合収縮を相殺する（$w=0$、背景変異 $0.10 / \sigma=0.15$）。
+  \item \textbf{球面補間（\texttt{K03\_slerp\_baseline}、\texttt{K04\_slerp\_flow25}）：}重なる活性トークン上でのトークン単位 Slerp で、\citet{kumada2026diffusion} に合わせた。
+\end{itemize}
+
+\subsection{モデル識別のための理論予測}
+\label{sec:theory}
+
+$x_i^{(t)} \in \mathbb{R}^{D}$ を世代 $t$ の個体 $i$ のマスクプーリングされた生の条件付けベクトル、$\bar{x}^{(t)} = \frac{1}{N}\sum_{i=1}^N x_i^{(t)}$ を集団重心、$R_t = \|\bar{x}^{(t)}\|_2$ を重心ノルム、$V_t = \frac{1}{N}\sum_{i=1}^N \|x_i^{(t)} - \bar{x}^{(t)}\|_2^2$ を遺伝子型ユークリッド分散とする。ユークリッド分散 $V_t$ で扱うことで、コサイン距離の非線形な歪み（$d_{\cos} \approx V_t / (R_t^2 + V_t)$）を回避する。
+
+\paragraph{C1（融合の減衰率）。}
+$\alpha \in \{0.35, 0.50, 0.65\}$ を等重みで混合する独立な親について、正確な1世代の分散収縮率は $\beta = \mathbb{E}[\alpha^2 + (1-\alpha)^2] = \frac{1}{3}(0.545 + 0.500 + 0.545) = 0.5300$ である。有限集団の標本抽出（$1 - 1/N$）を考慮すると
+\begin{equation}
+  \rho_{\mathrm{blend}}(N) = \left(1 - \frac{1}{N}\right)\beta,
+  \label{eq:rho-blend}
+\end{equation}
+となり、$\rho_{\mathrm{blend}} = 0.4637$（$N=8$）、$0.4969$（$N=16$）、$0.5217$（$N=64$）が得られる。対照的に、融合のないメンデル型 Wright--Fisher 浮動は $\rho_{\mathrm{WF}}(N) = 1 - 1/N \in \{0.8750, 0.9375, 0.9844\}$ を予測する。
+
+\paragraph{C2（遺伝子流動下の競合平衡モデル）。}
+外部プールの分散 $V_{\mathrm{ext}}$ の下で、4つの競合メカニズムが異なるスケールフリーな平衡曲線 $V_{\mathrm{eq}}(w)/V_{\mathrm{ext}}$ を予測する：
+\begin{align}
+  \text{M1（メンデル型島モデル）:} \quad & \frac{V_{\mathrm{eq}}}{V_{\mathrm{ext}}} = \frac{2Nw}{2Nw + 1} \quad \text{（二倍体: } \frac{4Nw}{4Nw+1}\text{）}, \label{eq:m1} \\
+  \text{M2（融合・個体置換）:} \quad & \frac{V_{\mathrm{eq}}}{V_{\mathrm{ext}}} = \frac{w}{1 - (1-w)\rho_0}, \label{eq:m2} \\
+  \text{M3/M4（三元融合 / Friedkin--Johnsen）:} \quad & \frac{V_{\mathrm{eq}}}{V_{\mathrm{ext}}} = \frac{w^2}{1 - (1-w)^2 \rho_0}, \label{eq:m3}
+\end{align}
+ここで $\rho_0 = \rho_{\mathrm{blend}}(16) = 0.4969$。注目すべきことに、式~\eqref{eq:m3} は式~\eqref{eq:ternary} の分散を取ることから直接従い、頑固なアンカーによる意見力学 \citep{friedkin1990social} と全く同じ二次式 $w^2$ スケーリングを共有する。$V_{\mathrm{eq}}(0.10)$ で正規化すると、$w \in \{0.10, 0.25, 0.40\}$ にわたるパラメータフリーな比の予測が得られ、3つの関数族をきれいに分離できる。
+
+\subsection{実験マトリクスと二層指標}
+
+\textbf{96本の完全な20世代ラン}を実行する：
+(i) 完全な $2\times 2\times 3$ 要因計画（$A \in \{0, 0.25\}$ 遺伝子流動 $\times$ $B \in \{\text{random}, \text{outcross}\}$ ペアリング $\times$ $C \in \{\text{random}, \text{novelty}, \text{novelty\_archive}\}$ 選抜；12セル \texttt{C01}--\texttt{C12}）を5つの対応シード（\texttt{101}--\texttt{105}、60ラン）で；
+(ii) H2 スイープ（\texttt{S01\_flow10}、\texttt{S02\_flow40}；$n=5$、10ラン）；
+(iii) C3 変異対照（\texttt{K01}、\texttt{K02}；$n=5$、10ラン）；
+(iv) C4 演算子対照（\texttt{K05}、\texttt{K06}；$n=5$、10ラン）；
+(v) $N$ スケーリング（\texttt{N08\_baseline}、\texttt{N64\_baseline}；\texttt{seed=101}、2ラン）；
+(vi) Block 1 の頑健性確認（\texttt{K03/K04} Slerp、\texttt{F01/F02} 始祖セットB；\texttt{seed=101}、4ラン）。
+
+各世代 $t \in \{0,\dots,20\}$ で次を記録する：
+\textbf{遺伝子型層：}ユークリッド分散 $V_t$、重心ノルム $R_t$、平均ペアワイズコサイン距離、コサインカーネルの Vendi Score \citep{friedman2022vendi}。
+\textbf{表現型層：}RGB 色ヒストグラムのコサイン距離、CLIP（\texttt{openai/clip-vit-base-patch32}）画像特徴の Vendi Score、始祖＋野生の18プロンプトに対する CLIP ゼロショット形態分類（優占形態のシェアを報告）、CLIP による親優占の非対称性 $|d(c, p_1) - d(c, p_2)| / (d(c, p_1) + d(c, p_2))$。
+\textbf{系統層：}始祖の生存、実効始祖数、野生祖先の平均シェア、定着した野生種の数（$\ge 3$ 世代にわたり $\ge 2$ 体の担い手がいるもの）。全ての統計は $n=5$ の対応シードにわたる中央値と四分位範囲（IQR）で報告し、Mann--Whitney U（MWU）、Kruskal--Wallis（KW）、正確な両側 Wilcoxon 符号順位検定を用いる（$p=2\times 2^{-5}=0.0625$ が $n=5$ で到達可能な理論的最小値であることに留意）。
+
+% ==============================================================================
+\section{結果}
+\label{sec:results}
+
+\subsection{C1：定量的な融合崩壊と $N$ 不変性}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_blending_collapse_and_n_scaling.pdf}
+  \caption{\textbf{主張 C1（融合崩壊と $N$ 不変性）。} \textbf{A：}$w=0$ における遺伝子型ユークリッド分散 $V_t$（対数スケール、$n=5$ シードの中央値と IQR）。二項 Lerp（\texttt{C01}）は正確な融合理論（$\rho=0.497$）に沿い、遠縁ペアリング（\texttt{C02}）はさらに速く収縮する（$\rho=0.386$）一方、トークン交叉（\texttt{K05}）と外挿（\texttt{K06}）は崩壊を防ぐ。\textbf{B：}集団サイズのスケーリング（$N \in \{8, 16, 64\}$、\texttt{seed=101}）により、崩壊率が Wright--Fisher 浮動ではなく融合収縮に支配されることが確認される。}
+  \label{fig:c1}
+\end{figure}
+
+$A=0$ の全30要因ラン（6セル $\times$ 5シード）を通じて、遺伝子型多様度は一様にコサイン Vendi Score $1.00$ まで崩壊し、$V_{20}$ の中央値は $0.136$［IQR $0.057$］（$V_0 = 353.40$ の $0.04\%$ 未満）となった。図~\ref{fig:c1}A が示すように、\texttt{C01\_baseline} における世代 $1\text{--}10$（背景変異の床に達する前）の対数線形の分散減衰は、中央値 $\rho_{1..10} = \mathbf{0.4922}$［IQR $0.0174$、$R^2$ の中央値 $0.9886$］を与え、有限 $N$ の理論的な融合率 $\rho_{\mathrm{blend}}(16) = 0.4969$ と $1\%$ 以内で一致する。
+
+注目すべきことに、最も遠い者同士の遠縁ペアリング（\texttt{C02\_outcross}）はランダムペアリングより\emph{速く}収縮し、中央値 $\rho_{1..10} = \mathbf{0.3864}$［IQR $0.0377$、$R^2=0.9628$］で、表現型の収束もより強かった（優占形態シェア $0.81$ vs.\ \texttt{C01} の $0.50$）。幾何学的には、点群の両極端をペアにすると、その凸結合が集団重心の近くに置かれ、凸包の収縮が加速するためである。
+
+図~\ref{fig:c1}B と表~\ref{tab:nscaling} は、集団サイズを8倍に変えたスイープ（\texttt{seed=101}）でも $N$ 不変性が成り立つことを確認する。$N=64$ では、Wright--Fisher 浮動だけ（$\rho_{\mathrm{WF}}=0.9844$）なら世代20で初期分散の $70\%$ 以上が保たれるはずが、観測された分散は $\rho_{1..10} = \mathbf{0.5164}$（融合理論 $0.5217$）で減衰し、$V_{20} = 0.09$（$V_0$ の $0.025\%$、$72\%$ が \emph{red fox}）まで崩壊した。$N=8$ のラン（$\rho_{1..10}=0.4032$ vs.\ 理論 $0.4637$、$\Delta=-0.0605$）は、単一シードの小標本の確率性と、変異の床への早期到達（$V_{10}=0.04$）のため、理論をわずかに下回る。
+
+\begin{table}[t]
+  \centering
+  \caption{融合崩壊の $N$ スケーリング（\texttt{C01\_baseline}、\texttt{seed=101}）。観測された減衰率 $\rho_{1..10}$ は Wright--Fisher 浮動 $\rho_{\mathrm{WF}}$ ではなく有限 $N$ の融合理論 $\rho_{\mathrm{blend}}$ と一致する。}
+  \label{tab:nscaling}
+  \small
+  \begin{tabular}{r l r r r r}
+    \toprule
+    $N$ & $V_0 \to V_5 \to V_{10} \to V_{20}$ & $\rho_{1..10}$（観測） & $\rho_{\mathrm{blend}}$（理論） & $\rho_{\mathrm{WF}}$（浮動） & CLIP Vendi（$t=20$） \\
+    \midrule
+    8  & $353.4 \to 1.61 \to 0.04 \to 0.07$ & 0.4032 & 0.4637 & 0.8750 & 1.32 \\
+    16 & $353.4 \to 12.09 \to 0.39 \to 0.13$ & 0.4849 & 0.4969 & 0.9375 & 1.28 \\
+    64 & $353.4 \to 8.07 \to 0.47 \to 0.09$ & 0.5164 & 0.5217 & 0.9844 & 1.33 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{C2：連続的遺伝子流動下のモデル識別}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_model_discrimination_c2.pdf}
+  \caption{\textbf{主張 C2（遺伝子流動の平衡とモデル識別）。} \textbf{A：}$w \in \{0, 0.10, 0.25, 0.40\}$ における $V_t$ の軌跡（$n=5$、中央値と IQR）は $t=10$ までに安定な平衡へ到達する。\textbf{B：}パラメータフリーな正規化平衡 $V_{\mathrm{eq}}(w)/V_{\mathrm{eq}}(0.10)$ は、二次式 $w^2$ 型の三元融合／Friedkin--Johnsen 則（M3/M4、$R^2=1.0000$、MAPE $0.42\%$）を、線形 $w$ 型置換（M2、MAPE $85.4\%$）とメンデル型島モデル（M1、MAPE $171.1\%$）から決定的に識別する。}
+  \label{fig:c2}
+\end{figure}
+
+$w>0$ の全てのランは世代10までに速やかに正の定常平衡へ収束する（図~\ref{fig:c2}A）。平衡ウィンドウ $t \in [10, 20]$ で $V_t$ を平均し、$n=5$ シードで集計すると、平均 $V_{\mathrm{eq}} = \mathbf{3.24}$（$w=0.10$）、$\mathbf{16.60}$（$w=0.25$）、$\mathbf{37.36}$（$w=0.40$）が得られ、スケールフリーな比は $\mathbf{1.00 : 5.12 : 11.52}$ となる（世代20の中央値：$3.29$、$16.56$、$37.67$）。
+
+表~\ref{tab:model-disc} と図~\ref{fig:c2}B は、これらの観測を第~\ref{sec:theory} 節の4つの競合理論モデルと比較する。メンデル型島モデル（M1）はほぼ平坦な飽和（$1.00 : 1.17 : 1.22$、$R^2=0.1957$、MAPE $171.1\%$）を予測し、線形 $w$ 型の個体置換（M2）は曲率を大幅に過小評価する（$1.00 : 2.20 : 3.15$、$R^2=0.8148$、MAPE $85.4\%$）。対照的に、二次式 $w^2$ 型の三元融合／Friedkin--Johnsen 則（M3/M4）は $\mathbf{1.00 : 5.18 : 11.64}$ を予測し、$\mathbf{R^2 = 1.0000}$ と \textbf{MAPE = 0.42\%} を達成する。さらに、式~\eqref{eq:m3} を各 $w$ で独立に反転させると、外部プールの分散としてほぼ同一の推定値が得られる：$V_{\mathrm{ext}} = 193.7$（$w=0.10$）、$191.3$（$w=0.25$）、$191.7$（$w=0.40$）——$w$ の4倍の範囲にわたり $1.2\%$ 以内で不変である。
+
+\begin{table}[t]
+  \centering
+  \caption{$w \in \{0.10, 0.25, 0.40\}$ における平衡分散 $V_{\mathrm{eq}}(w)$ のモデル識別（$n=5$、世代10--20の平均；観測比 $1.00 : 5.12 : 11.52$）。}
+  \label{tab:model-disc}
+  \small
+  \begin{tabular}{l l r r r}
+    \toprule
+    モデル & 予測比（$0.10 : 0.25 : 0.40$） & フィットした $V_{\mathrm{ext}}$ & $R^2$ & MAPE (\%) \\
+    \midrule
+    M1：メンデル型島（一倍体） & $1.00 : 1.17 : 1.22$ & 23.3 & 0.1957 & 171.11 \\
+    M1：メンデル型島（二倍体） & $1.00 : 1.09 : 1.11$ & 21.2 & 0.1092 & 177.49 \\
+    M2：融合・個体置換 & $1.00 : 2.20 : 3.15$ & 55.2 & 0.8148 & 85.42 \\
+    \textbf{M3/M4：三元融合 / Friedkin--Johnsen} & $\mathbf{1.00 : 5.18 : 11.64}$ & \textbf{191.7} & \textbf{1.0000} & \textbf{0.42} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{C3：構造化された移入 vs.\ 分散一致変異}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_factorial_and_c3_c4.pdf}
+  \caption{\textbf{全条件の比較（$n=5$ シード）。} \textbf{A：}世代20の遺伝子型分散 $V_{20}$（個別シードと中央値バー）。\textbf{B：}表現型 CLIP Vendi Score vs.\ 優占形態シェア（中央値と IQR エラーバー）。遺伝子流動（$w \in \{0.10, 0.25, 0.40\}$）とトークン交叉（\texttt{K05}）は高多様度／低優占の領域を占める一方、\texttt{K02} は野生移入なしに高い優占を示し、\texttt{K01} は多様体外へ漂う。}
+  \label{fig:c3c4}
+\end{figure}
+
+分散を一致させたガウス変異（$\sigma^*=1.4023$、$w=0.25$ に較正）は、遺伝子型分散と構造化された表現型多様度の間の鋭い質的乖離を明らかにする（図~\ref{fig:c3c4} と~\ref{fig:sprites}）：
+\begin{itemize}
+  \item \textbf{\texttt{K01\_asexual\_mut}：}再結合の平均化がゲノムをデータ多様体へ引き戻すことなく、等方摂動が全 $5/5$ シードで無制限に蓄積する（$V_{20} = 90767$［IQR $2832$］、コサイン Vendi $15.91$ で最大値 $16$ 近く）。視覚的には（図~\ref{fig:sprites} 第5行）、スプライトは多様体外の非生物的なアーティファクト（岩、人間の戦士、城の廃墟）へ退化する。
+  \item \textbf{\texttt{K02\_high\_mut}：}有性 Lerp はゲノムを多様体の近くに保ちながら、\texttt{C05\_flow25} より $7.1\times$ 高い遺伝子型分散を維持する（$V_{20} = 115.45$ vs.\ $16.56$、範囲 $5.7\text{--}8.6\times$、$5/5$ シード、Wilcoxon $p=0.0625$）。しかし決定的に重要なことに、この余分な遺伝子型分散は CLIP 表現型多様度の利得を\emph{生まず}（$1.58$ vs.\ $1.62$、$p=0.4375$）、優占形態の集中はより高く（$0.44$ vs.\ $0.25$）、野生種の移入は\emph{ゼロ}である（定着した野生種 $0$ vs.\ \texttt{C05} の $12$；図~\ref{fig:sprites} 第3--4行）。
+\end{itemize}
+したがって、構造化された遺伝子流動は等方変異とは質的に異なる。多様性の保存は、注入される分散の大きさだけでなく、一貫した意味的形質の多様体上での導入によって支配される。
+
+\subsection{C4：粒子型・外挿型の再結合による演算子の因果性}
+
+$w=0$ で二項 Lerp を非融合演算子に置き換えることで、崩壊の原因が条件付け空間なのか平均化演算子そのものなのかを直接検証する（図~\ref{fig:c1}A、\ref{fig:c3c4}、~\ref{fig:sprites}）：
+\begin{itemize}
+  \item \textbf{\texttt{K05\_token\_crossover}：}離散的なスロット単位の継承は、全 $5/5$ シードで融合収縮を完全に消去する：中央値 $\rho_{1..10} = \mathbf{0.9860}$［IQR $0.0262$］、世代20の $V_{20} = \mathbf{349.64}$［IQR $109.53$］（対応する \texttt{C01\_baseline} の $7707\times$、範囲 $1929\text{--}14693\times$、$5/5$ シード、$p=0.0625$）、コサイン Vendi $1.87$、CLIP Vendi $1.76$（\texttt{C01} の $1.28$ に対して）。レンダリングされた表現型は、くっきりした離散的な始祖様の形態を保つ（図~\ref{fig:sprites} 第6行）。
+  \item \textbf{\texttt{K06\_extrapolation}：}融合の分散係数を相殺すると（$\mathbb{E}[\alpha^2+(1-\alpha)^2]=1$）、減衰率は $\rho_{1..10} = \mathbf{0.9334}$［IQR $0.0623$］へ移り、理論的な Wright--Fisher 浮動率 $1 - 1/16 = 0.9375$ と $0.5\%$ 以内で一致する。全 $5/5$ シードが完全な崩壊を回避する（$V_{20} = 35.17$、全範囲 $15.98\text{--}183.19$、対応する \texttt{C01} の $269\text{--}12747\times$）が、有限集団の浮動によりシード間の分散は $10\times$ に及ぶ（例：\texttt{seed=105} は $V_{20}=183.19$ を保ちながら $88\%$ が \emph{white owl} へ漂う）。
+\end{itemize}
+どちらの非融合演算子も、二項 Lerp（\texttt{C01} の $0.223$、\texttt{C05} の $0.191$）より著しく高い CLIP 親優占非対称性を示し（$t=1\text{--}20$ の平均：\texttt{K05} は $0.330$、\texttt{K06} は $0.379$）、離散的／外挿的な再結合が融合した中間体ではなく、より親に似た鋭い表現型を生むことが確認される。
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_qualitative_sprites_grid.pdf}
+  \caption{\textbf{世代20の定性的表現型（\texttt{seed=101}、最初の8個体、最近傍 $32\times 32$ レンダリング）。}二項 Lerp（\texttt{C01}）は均一なキツネ様の生物へ崩壊し、三元遺伝子流動（\texttt{C05}）は多様な野生移入形態を定着させ、高変異（\texttt{K02}）は野生移入のない汎用的な青／灰色の形態を生み、無性変異（\texttt{K01}）は多様体外へ漂い、トークン交叉（\texttt{K05}）と外挿（\texttt{K06}）は遺伝子流動なしにくっきりした始祖様の形態を保存する。}
+  \label{fig:sprites}
+\end{figure}
+
+\subsection{要因計画の全体効果、ヌルのアーカイブ結果（H5）、頑健性}
+
+60本の要因ラン（$n=5$）を通じて、\textbf{要因A（遺伝子流動）}が全ての指標を支配する：$A=0.25$ vs.\ $A=0$ は、$V_{20}$（$15.75$ vs.\ $0.14$）、コサイン Vendi（$1.10$ vs.\ $1.00$）、CLIP Vendi（$1.66$ vs.\ $1.22$）で MWU $p = 3.02 \times 10^{-11}$、優占形態シェア（$0.25$ vs.\ $0.66$）で $p = 1.24 \times 10^{-10}$ を与える。$A=0.25$ の内部では、\textbf{要因B（遠縁ペアリング）}はランダムペアリングに比べて遺伝子型分散 $V_{20}$ を控えめに\emph{低下}させ（MWU $p=0.008$）、CLIP Vendi には効果がない（$p=0.901$）。\textbf{要因C（選抜）}は全指標でヌルである（KW $p=0.21\text{--}0.72$）。
+
+具体的には、\textbf{H5（アーカイブあり vs.\ なしの新奇性）}を全20組の対応シード比較（4ペア $\times$ 5シード）で検証すると、全指標でヌル結果が得られる（Wilcoxon $p=0.35\text{--}0.92$、差の中央値 $0.0000$）。生の特徴量を調べると、きれいな幾何学的説明が得られる：融合収縮の下では、子は現在の集団の入れ子凸包の内部に位置するため、過去のアーカイブベクトルは外側の殻に位置する。$1$-NN 新奇性スコア（\texttt{novelty\_k=1}）の下では、\texttt{C09\_outcross\_novelty}（\texttt{seed=103}）においてアーカイブが現在の集団より近くなったのは $13/300$（$4.3\%$）の個体にすぎず、アーカイブ付き新奇性はそのシードでは正確な no-op、全シードを通じてほぼ不活性であった。
+
+最後に、単一シード（\texttt{seed=101}）の頑健性確認により、知見が Lerp 固有でも始祖固有でもないことが確認される：\textbf{Slerp} は流動なしでは崩壊し（\texttt{K03}：$V_{20}=0.23$、コサイン Vendi $1.00$、CLIP Vendi $1.26$）、流動ありでは多様性を維持する（\texttt{K04}：$V_{20}=30.62$、CLIP Vendi $1.48$、野生種11種）；\textbf{始祖セットB} は流動なしでは $100\%$ \emph{brown bear} へ崩壊し（\texttt{F01}：$V_{20}=0.19$、コサイン Vendi $1.00$）、流動ありでは多様性を維持する（\texttt{F02}：$V_{20}=14.03$、CLIP Vendi $1.64$、優占シェア $0.25$、野生種12種）。
+
+% ==============================================================================
+\section{考察と限界}
+\label{sec:discussion}
+
+\paragraph{重みレベルのモデル崩壊と生物学的融合との接続。}
+本結果は、重みレベルのモデル崩壊 \citep{shumailov2024curse,alemohammad2023mad,gilestro2026evolution} に対する推論時の対応物を提供する。生成器の重みは決して変化しないため、ここでの崩壊は勾配降下のバイアス、有限標本の密度推定誤差、壊滅的忘却からは生じ得ない。それは凸平均化によって誘起される純粋な幾何学的収縮である。これは、ダーウィンの融合遺伝に対する Fleeming Jenkin の19世紀の批判と直接的に対応し、生物学では離散的なメンデル分離によって解決され \citep{barton2017infinitesimal}——我々の条件付け空間では離散的なトークン交叉（\texttt{K05}）によって解決される。
+
+\paragraph{血統の合一 vs.\ 表現型多様度。}
+\texttt{K02\_high\_mut} と \texttt{K06\_extrapolation} から、示唆に富むニュアンスが現れる：血統の個数優占（\texttt{dominant\_count\_frac}）は世代 $13\text{--}17$ までに $1.0$ に達する（個数では単一祖先への合一）一方で、遺伝子型分散 $V_{20}$ は高いままである（\texttt{K02} で $102\text{--}128$、\texttt{K06} で最大 $183$）。逆に、\texttt{seed=105} の \texttt{K06} は高い $V_{20}=183.19$ を保ちながら、表現型の $88\%$ が \emph{white owl} に分類される。したがって二層（遺伝子型＋表現型＋血統）の測定が本質的である：遺伝子型分散だけでも血統の個数だけでも、視覚的多様度を特徴づけるには不十分である。
+
+\paragraph{限界。}
+第一に、本実験は単一の 191M パラメータの $32\times 32$ ピクセルアートモデル（\texttt{LiliPixel-V1-190M}、OpenMDW-1.1 ライセンス）を評価したものであり、より大きな自然画像拡散アーキテクチャ（例：SDXL / Flux）で定量的な $w^2$ スケーリングを検証することは重要な次のステップである。第二に、中核の集団サイズは $N=16$（$N \in \{8, 64\}$ は \texttt{seed=101} で検証）であり、$n=5$ では両側の正確な Wilcoxon $p$ 値は $\ge 0.0625$ に制限されるため、効果量と方向の一貫性が推論の主たる根拠となる。第三に、18プロンプトに対する CLIP ゼロショット形態分類は人間の形態判断の自動化された代理指標であり、$N=16$ では小さなノイズ的シェア（$19\% = 3/16$）を割り当てることがある。
+
+% ==============================================================================
+\section{結論}
+\label{sec:conclusion}
+
+凍結した拡散モデルの条件付け空間における線形補間の反復交配は、古典的な融合遺伝を定量的に再現する：分散は集団サイズによらず、正確な理論率 $\rho_{\mathrm{blend}}=(1-1/N)\mathbb{E}[\alpha^2+(1-\alpha)^2]$ で収縮する（C1）。連続的な三元遺伝子流動は、Friedkin--Johnsen / 三元融合の理論と MAPE $0.42\%$ で一致する二次式 $w^2$ 平衡で崩壊を止める（C2）が、分散を一致させた等方変異は多様体外へ発散するか、新しい形態を定着させることに失敗する（C3）。融合を離散的なトークン交叉に置き換えると、$w=0$ でも収縮が消え（C4）、崩壊を駆動するのは潜在空間ではなく再結合演算子であることが証明される。
+
+\paragraph{再現性と宣言。}
+全てのソースコード、固定したモデルリビジョン、個体単位の正確な血統、96ランの指標ログは \url{https://github.com/fuwasegu/latent-gene-flow} で公開している。\emph{[著者の貢献、資金源、利益相反、OpenMDW-1.1 の成果物ライセンス確認、AI 支援の開示は、arXiv 投稿前に責任著者が確定し承認する。]}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ==============================================================================
+\appendix
+\section{全18条件の要約（$n=5$）}
+\label{app:summary}
+
+表~\ref{tab:full18} は、18の中核実験条件全てについて、$n=5$ の対応シード（\texttt{101}--\texttt{105}）にわたる世代20の中央値と IQR を報告する。
+
+\begin{table}[h]
+  \centering
+  \caption{全18条件の世代20要約（$n=5$、中央値［IQR］）。}
+  \label{tab:full18}
+  \scriptsize
+  \begin{tabular}{l r r r r r r}
+    \toprule
+    条件 & $V_{20}$（中央値［IQR］） & Geno Vendi & CLIP Vendi & Color Dist & Wild Share & Dom Share \\
+    \midrule
+    \texttt{C01\_baseline} & 0.06 [0.09] & 1.00 [0.00] & 1.28 [0.08] & 0.0088 & 0.00 & 0.50 \\
+    \texttt{C02\_outcross} & 0.07 [0.06] & 1.00 [0.00] & 1.20 [0.03] & 0.0065 & 0.00 & 0.81 \\
+    \texttt{C03\_novelty} & 0.16 [0.01] & 1.00 [0.00] & 1.25 [0.07] & 0.0082 & 0.00 & 0.56 \\
+    \texttt{C04\_novelty\_arch} & 0.17 [0.01] & 1.00 [0.00] & 1.24 [0.06] & 0.0082 & 0.00 & 0.44 \\
+    \texttt{C05\_flow25} & 16.56 [1.36] & 1.10 [0.00] & 1.62 [0.10] & 0.0195 & 1.00 & 0.25 \\
+    \texttt{C06\_flow25\_outcross} & 14.86 [2.86] & 1.10 [0.02] & 1.67 [0.01] & 0.0210 & 1.00 & 0.31 \\
+    \texttt{C07\_flow25\_novelty} & 13.38 [2.70] & 1.09 [0.02] & 1.64 [0.05] & 0.0165 & 1.00 & 0.25 \\
+    \texttt{C08\_flow25\_novelty\_arch} & 14.16 [2.37] & 1.09 [0.01] & 1.67 [0.04] & 0.0194 & 1.00 & 0.31 \\
+    \texttt{C09\_outcross\_novelty} & 0.15 [0.05] & 1.00 [0.00] & 1.21 [0.02] & 0.0060 & 0.00 & 0.69 \\
+    \texttt{C10\_outcross\_novelty\_arch} & 0.15 [0.05] & 1.00 [0.00] & 1.21 [0.01] & 0.0061 & 0.00 & 0.75 \\
+    \texttt{C11\_flow25\_novelty\_randpair} & 15.99 [2.28] & 1.10 [0.01] & 1.68 [0.10] & 0.0183 & 1.00 & 0.19 \\
+    \texttt{C12\_flow25\_novelty\_arch\_randpair} & 16.16 [1.06] & 1.10 [0.01] & 1.65 [0.07] & 0.0170 & 1.00 & 0.19 \\
+    \midrule
+    \texttt{S01\_flow10} & 3.29 [0.42] & 1.03 [0.00] & 1.51 [0.03] & 0.0156 & 0.88 & 0.25 \\
+    \texttt{S02\_flow40} & 37.67 [1.39] & 1.21 [0.00] & 1.83 [0.07] & 0.0226 & 1.00 & 0.19 \\
+    \midrule
+    \texttt{K01\_asexual\_mut} & 90766.98 [2831.59] & 15.91 [0.01] & 2.22 [0.06] & 0.0254 & 0.00 & 0.25 \\
+    \texttt{K02\_high\_mut} & 115.45 [13.72] & 1.70 [0.07] & 1.58 [0.13] & 0.0178 & 0.00 & 0.44 \\
+    \texttt{K05\_token\_crossover} & 349.64 [109.53] & 1.87 [0.50] & 1.76 [0.02] & 0.0279 & 0.00 & 0.38 \\
+    \texttt{K06\_extrapolation} & 35.17 [129.46] & 1.15 [0.23] & 1.44 [0.22] & 0.0290 & 0.00 & 0.88 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}
