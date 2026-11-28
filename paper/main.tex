@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{Blending Inheritance and Ternary Introgression in Frozen Diffusion Conditioning Space}
+
+% Accountable human authors to fill in final names, affiliations, and email before arXiv submission.
+\author{
+  [Author Name(s) TBD] \\
+  \small [Affiliation TBD] \\
+  \small \texttt{[email@domain.tld]}
+}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear interpolation between text conditioning embeddings of a frozen diffusion model behaves as a recombination operator whose rendered images combine parental traits. Yet what happens when such breeding is iterated over many generations without an external objective or weight updates? We formulate multi-generational breeding in frozen text-conditioning space as a quantitative population-genetics system and evaluate 96 controlled 20-generation runs (including a $2\times 2\times 3$ factorial design with $n=5$ paired seeds, an introgression-rate sweep, variance-matched mutation controls, particle/extrapolative recombination controls, and population-size scaling $N \in \{8, 16, 64\}$) on a frozen flow-matching sprite generator (\texttt{LiliPixel-V1-190M} / \texttt{voyage-4-nano}). Our experiments establish four main results:
+\textbf{(C1) Quantitative blending collapse:} Binary linear interpolation reproduces pure blending inheritance (the zero-segregation-variance limit of the infinitesimal model), collapsing genotype Euclidean variance $V_t$ at per-generation rate $\rho_{1..10}=0.4922$ [IQR $0.0174$, $R^2=0.9886$] vs.\ the theoretical prediction $0.4969$, and doing so invariantly across an $8\times$ range in population size ($N=64$: $\rho_{1..10}=0.5164$ vs.\ theory $0.5217$, collapsing to $0.025\%$ of $V_0$ where Wright--Fisher drift alone would retain $>70\%$).
+\textbf{(C2) Model discrimination under gene flow:} Continuous ternary introgression with external weight $w \in \{0.10, 0.25, 0.40\}$ establishes a monotonic equilibrium ($V_{\mathrm{eq}} = 3.24 \to 16.60 \to 37.36$; ratios $1.00 : 5.12 : 11.52$) that matches the quadratic-$w^2$ ternary-blending / Friedkin--Johnsen law ($1.00 : 5.18 : 11.64$, $R^2=1.0000$, MAPE $0.42\%$), decisively rejecting both the Mendelian island model (MAPE $171.1\%$) and linear-$w$ individual replacement (MAPE $85.4\%$).
+\textbf{(C3) Introgression $\neq$ mutation:} Variance-matched isotropic Gaussian mutation ($\sigma^*=1.4023$) either explodes off-manifold under asexual reproduction ($V_{20} \approx 9.08\times 10^4$) or sustains $7.1\times$ higher genotype variance than $w=0.25$ flow without increasing CLIP phenotypic diversity ($1.58$ vs.\ $1.62$, $p=0.44$) or establishing external morphs ($0$ vs.\ $12$).
+\textbf{(C4) Operator causality:} Replacing blending with discrete token-level crossover ($w=0$) eliminates variance contraction ($\rho_{1..10}=0.9860$, $V_{20}=349.64$, $7707\times$ above baseline), while variance-preserving extrapolation recovers Wright--Fisher drift ($\rho_{1..10}=0.9334$ vs.\ $0.9375$).
+By contrast, archival novelty selection (H5) and outcross pairing yield null or counter-intuitive effects. All code, pinned model revisions, and 96-run reproducibility logs are publicly available.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Text-conditioned diffusion and flow-matching models map continuous conditioning tensors to structured visual phenotypes. In evolutionary computation and artificial life, this mapping invites a direct biological analogy: the conditioning tensor acts as a continuous \emph{genome}, the frozen generator acts as a deterministic \emph{genotype-to-phenotype map}, and interpolating two conditioning tensors acts as \emph{sexual recombination} \citep{videau2023ieldm,sobania2025imagebreeder,kumada2026diffusion}. Prior work in this lineage has focused on human-guided interactive evolution or objective-driven quality-diversity optimization \citep{janmohamed2026qddiffusion,neto2025inference}. Far less is known about the \emph{open-ended, objective-free population dynamics} that emerge when breeding is iterated across many generations purely at inference time, with model weights completely frozen.
+
+This setting exposes a fundamental tension rooted in classical population genetics. In Mendelian inheritance, discrete allele segregation replenishes within-family variance each generation, so a closed population loses diversity only slowly via finite-population drift at rate $1 - 1/N$. Under \emph{blending inheritance}---formalized as the zero-segregation-variance limit of the infinitesimal model \citep{barton2017infinitesimal}---offspring are deterministic convex combinations of their parents, causing population variance to contract geometrically every generation regardless of population size \citep{bodin2025linear,chatterjee2022phase}. Recent work on AI model collapse has drawn a conceptual link between recursive retraining and blending inheritance \citep{shumailov2024curse,alemohammad2023mad,yoon2025model,gilestro2026evolution}, but those studies operate at the level of \emph{parameter retraining}. Here we isolate blending dynamics strictly inside a \emph{frozen inference-time conditioning space}, where genotype variance, phenotype diversity, lineage ancestry, and recombination operators can be measured and manipulated independently.
+
+We conduct a systematic 96-run experimental study on a frozen flow-matching pixel-art generator (\texttt{LiliPixel-V1-190M} conditioned on \texttt{voyage-4-nano} text embeddings), measuring dual-layer genotype and phenotype dynamics over 20 generations across five paired random seeds ($n=5$). Our contributions condense into four quantitatively verified claims:
+\begin{enumerate}
+  \item \textbf{C1 (Quantitative blending collapse):} Linear-interpolation breeding reproduces pure blending contraction with high precision ($\rho_{1..10}=0.4922$ vs.\ theory $0.4969$, $R^2=0.9886$) and collapses invariantly across an $8\times$ population-size sweep ($N \in \{8, 16, 64\}$), ruling out finite-population drift as the primary driver.
+  \item \textbf{C2 (Model discrimination under ternary gene flow):} Introducing continuous gene flow from an external 12-species pool at weight $w \in \{0.10, 0.25, 0.40\}$ yields an equilibrium variance curve ($1.00 : 5.12 : 11.52$) that matches the quadratic-$w^2$ ternary-blending / Friedkin--Johnsen equilibrium ($1.00 : 5.18 : 11.64$, $R^2=1.0000$, MAPE $0.42\%$) and decisively rejects Mendelian island (MAPE $171.1\%$) and linear-$w$ replacement (MAPE $85.4\%$) models.
+  \item \textbf{C3 (Structured introgression $\neq$ isotropic mutation):} Empirically variance-matched Gaussian mutation ($\sigma^*=1.4023$) fails to replicate introgression: asexual mutation explodes off-manifold ($V_{20} \approx 9.08\times 10^4$), while sexual high-mutation sustains $7.1\times$ higher genotype variance than $w=0.25$ flow with no gain in CLIP phenotypic diversity ($1.58$ vs.\ $1.62$) and zero wild-species establishment.
+  \item \textbf{C4 (Operator causality):} Replacing blending with discrete token-level crossover ($w=0$) completely prevents variance collapse ($\rho_{1..10}=0.9860$, $V_{20}=349.64$), and variance-preserving extrapolation recovers Wright--Fisher drift ($\rho_{1..10}=0.9334$ vs.\ $0.9375$), proving that collapse is caused by the averaging operator rather than the geometry of the conditioning space.
+\end{enumerate}
+
+We also report instructive null and counter-intuitive results from our full $2\times 2\times 3$ factorial design: archival novelty selection (H5) shows no significant effect ($p=0.35\text{--}0.92$) due to nested convex-hull contraction rendering past archives inactive under 1-NN distance, and maximally distant outcross pairing actually \emph{accelerates} blending collapse ($\rho_{1..10}=0.3864$) by pulling offspring toward the population centroid.
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Evolutionary and interactive image generation.}
+Evolutionary art traces back to symbolic expression breeding \citep{sims1991artificial}, collaborative CPPN evolution in Picbreeder \citep{secretan2011picbreeder}, and latent-space interactive evolution in GANs \citep{bontrager2018deep}. Recent studies extend evolutionary operators to diffusion models: IELDM \citep{videau2023ieldm} combines Voronoi recombination and linear prompt-embedding interpolation under human-in-the-loop selection; ImageBreeder \citep{sobania2025imagebreeder} compares ten latent variation operators under an ImageReward objective; Diffusion Crossover \citep{kumada2026diffusion} applies spherical linear interpolation (Slerp) to reverse-diffusion noise trajectories; QD-Diffusion \citep{janmohamed2026qddiffusion} pairs spectral mutations with Dominated Novelty Search and MAP-Elites \citep{mouret2015mapelites}; and \citet{neto2025inference} optimize prompt embeddings with sep-CMA-ES. Unlike all of these objective- or user-driven frameworks, we study objective-free, multi-generational population dynamics and isolate the mathematical law governing diversity collapse and gene-flow equilibrium.
+
+\paragraph{Model collapse and population genetics of AI.}
+Recursive training of generative models on their own outputs induces progressive tail loss and variance contraction, termed model collapse or MADness \citep{shumailov2024curse,alemohammad2023mad}. \citet{yoon2025model} model self-consuming diffusion finetuning through Wright--Fisher dynamics and the breeder's equation. Most closely related conceptually is \citet{gilestro2026evolution}, who formulates multi-generational weight and output averaging in AI populations as classical blending inheritance and derives real-data influx equilibria. Our work differs along three axes: (i) weights remain completely frozen, isolating inference-time conditioning-space dynamics; (ii) we measure both genotype and rendered phenotype layers simultaneously via Vendi Score \citep{friedman2022vendi} and CLIP embeddings; and (iii) we experimentally separate structured introgression from variance-matched isotropic mutation (C3) and test discrete particle crossover (C4).
+
+\paragraph{Mathematical theory of blending, averaging, and novelty.}
+In quantitative genetics, \citet{barton2017infinitesimal} rigorously derive the infinitesimal model as the many-locus limit of Mendelian inheritance, where within-family segregation variance compensates for mid-parent averaging; setting segregation variance to zero yields pure blending inheritance. In generative latent spaces, \citet{bodin2025linear} show that linear combinations of independent latents contract covariance by $\beta = \sum_k w_k^2$ ($\beta=0.5$ for equal weights). Repeated pairwise averaging exhibits geometric $L_2$ contraction and sharp $L_1$ cutoff transitions \citep{chatterjee2022phase}, while stubborn-anchor averaging in opinion dynamics \citep{friedkin1990social} yields a quadratic anchor-weight equilibrium identical in form to our ternary gene-flow operator. Finally, our selection factor tests novelty search \citep{lehman2011novelty} with and without historical archives in a contracting continuous space.
+
+% ==============================================================================
+\section{Formal Framework and Experimental Design}
+\label{sec:method}
+
+\subsection{Frozen Conditioning-Space Breeding System}
+
+We use the frozen flow-matching sprite generator \texttt{Pinkstack/LiliPixel-V1-190M} (191M parameters, $32\times 32$ RGBA output, 30 inference steps, guidance $3.0$; pinned commit \texttt{cd635bfd}) paired with the frozen text encoder \texttt{MongoDB/voyage-4-nano} (pinned commit \texttt{587d8d6d}), which maps each prompt to a conditioning tensor $G \in \mathbb{R}^{L \times D}$ ($L=64$ tokens, $D=2048$) and binary attention mask $M \in \{0,1\}^L$.
+
+Each run begins at generation $t=0$ with 6 founder species (Founder Set A: \emph{cute green dragon}, \emph{blue slime monster}, \emph{red fox}, \emph{white owl}, \emph{purple mushroom creature}, \emph{yellow chick bird}; Founder Set B replaces these with 6 disjoint species including \emph{brown bear} and \emph{pink turtle} for robustness). At each generation $t=1,\dots,20$, parents are paired into $\lfloor N_t / 2 \rfloor$ couples (uniformly dropping one random individual if $N_t$ is odd), each couple produces 3 offspring with mixing ratios $\alpha \in \{0.35, 0.50, 0.65\}$, and the candidate pool is trimmed to population cap $N=16$ via the selection rule.
+
+\subsection{Recombination, Introgression, and Control Operators}
+
+For two parental genomes $(G_1, M_1)$ and $(G_2, M_2)$, binary linear interpolation (Lerp) forms the union mask $M_{\mathrm{out}} = M_1 \vee M_2$ and sets
+\begin{equation}
+  G_{\mathrm{pair}} = \alpha G_1 + (1 - \alpha) G_2 \quad \text{on } M_{\mathrm{out}}.
+  \label{eq:lerp}
+\end{equation}
+Under \textbf{ternary gene flow} with weight $w \in \{0.10, 0.25, 0.40\}$, each offspring independently draws a wild species $(G_{\mathrm{wild}}, M_{\mathrm{wild}})$ uniformly from an external pool of 12 species (e.g., \emph{jellyfish monster}, \emph{cactus monster}, \emph{spooky ghost}, \emph{robot cat}, \emph{frog monster}, \emph{pumpkin monster}) and computes
+\begin{equation}
+  G_{\mathrm{child}} = (1 - w)\, G_{\mathrm{pair}} + w\, G_{\mathrm{wild}} \quad \text{on } M_{\mathrm{out}} \vee M_{\mathrm{wild}}.
+  \label{eq:ternary}
+\end{equation}
+Unless specified otherwise, background Gaussian mutation is applied with probability $p_{\mathrm{mut}}=0.10$ and scale $\sigma_{\mathrm{mut}}=0.15$ (relative to each genome's tensor standard deviation). To test Claims C3 and C4, we define five specialized operators:
+\begin{itemize}
+  \item \textbf{Variance-matched mutation (\texttt{K01\_asexual\_mut}, \texttt{K02\_high\_mut}):} Using real \texttt{voyage-4-nano} embeddings, we empirically calibrated $\sigma^*$ by equating the mean squared displacement of $w$-weighted ternary introgression to unit Gaussian mutation: $\sigma^* = 0.9101$ ($w=0.10$), $\mathbf{1.4023}$ ($w=0.25$), and $2.0199$ ($w=0.40$). Both \texttt{K01} (asexual cloning + mutation) and \texttt{K02} (binary Lerp + mutation) set $w=0$, $p_{\mathrm{mut}}=1.0$, $\sigma_{\mathrm{mut}}=\sigma^*=1.4023$.
+  \item \textbf{Particle token crossover (\texttt{K05\_token\_crossover}):} At each of the $L=64$ token slots, the child inherits the entire token vector from parent 1 or parent 2 independently with probability $0.5$ ($w=0$, standard background mutation $0.10 / \sigma=0.15$).
+  \item \textbf{Variance-preserving extrapolation (\texttt{K06\_extrapolation}):} Binary linear combination with $\alpha \sim \mathrm{Uniform}(-0.366, 1.366)$ so that $\mathbb{E}[\alpha^2 + (1-\alpha)^2] = 1$, canceling blending contraction ($w=0$, background mutation $0.10 / \sigma=0.15$).
+  \item \textbf{Spherical interpolation (\texttt{K03\_slerp\_baseline}, \texttt{K04\_slerp\_flow25}):} Token-wise Slerp on overlapping active tokens, matching \citet{kumada2026diffusion}.
+\end{itemize}
+
+\subsection{Theoretical Predictions for Model Discrimination}
+\label{sec:theory}
+
+Let $x_i^{(t)} \in \mathbb{R}^{D}$ denote the mask-pooled raw conditioning vector of individual $i$ at generation $t$, $\bar{x}^{(t)} = \frac{1}{N}\sum_{i=1}^N x_i^{(t)}$ the population centroid, $R_t = \|\bar{x}^{(t)}\|_2$ the centroid norm, and $V_t = \frac{1}{N}\sum_{i=1}^N \|x_i^{(t)} - \bar{x}^{(t)}\|_2^2$ the genotype Euclidean variance. Working in Euclidean variance $V_t$ avoids the nonlinear distortion of cosine distance ($d_{\cos} \approx V_t / (R_t^2 + V_t)$).
+
+\paragraph{C1 (Blending decay rate).}
+For independent parents mixed with $\alpha \in \{0.35, 0.50, 0.65\}$ equally weighted, the exact single-generation variance contraction factor is $\beta = \mathbb{E}[\alpha^2 + (1-\alpha)^2] = \frac{1}{3}(0.545 + 0.500 + 0.545) = 0.5300$. Accounting for finite-population sampling ($1 - 1/N$) yields
+\begin{equation}
+  \rho_{\mathrm{blend}}(N) = \left(1 - \frac{1}{N}\right)\beta,
+  \label{eq:rho-blend}
+\end{equation}
+giving $\rho_{\mathrm{blend}} = 0.4637$ ($N=8$), $0.4969$ ($N=16$), and $0.5217$ ($N=64$). In contrast, Mendelian Wright--Fisher drift without blending predicts $\rho_{\mathrm{WF}}(N) = 1 - 1/N \in \{0.8750, 0.9375, 0.9844\}$.
+
+\paragraph{C2 (Competing equilibrium models under gene flow).}
+Under external pool variance $V_{\mathrm{ext}}$, four competing mechanisms predict distinct scale-free equilibrium curves $V_{\mathrm{eq}}(w)/V_{\mathrm{ext}}$:
+\begin{align}
+  \text{M1 (Mendelian island):} \quad & \frac{V_{\mathrm{eq}}}{V_{\mathrm{ext}}} = \frac{2Nw}{2Nw + 1} \quad \text{(diploid: } \frac{4Nw}{4Nw+1}\text{)}, \label{eq:m1} \\
+  \text{M2 (Blending, indiv.\ replacement):} \quad & \frac{V_{\mathrm{eq}}}{V_{\mathrm{ext}}} = \frac{w}{1 - (1-w)\rho_0}, \label{eq:m2} \\
+  \text{M3/M4 (Ternary blend / Friedkin--Johnsen):} \quad & \frac{V_{\mathrm{eq}}}{V_{\mathrm{ext}}} = \frac{w^2}{1 - (1-w)^2 \rho_0}, \label{eq:m3}
+\end{align}
+where $\rho_0 = \rho_{\mathrm{blend}}(16) = 0.4969$. Notably, Eq.~\eqref{eq:m3} follows directly from taking the variance of Eq.~\eqref{eq:ternary} and shares the exact quadratic-$w^2$ scaling of stubborn-anchor opinion dynamics \citep{friedkin1990social}. Normalizing by $V_{\mathrm{eq}}(0.10)$ yields parameter-free ratio predictions across $w \in \{0.10, 0.25, 0.40\}$ that cleanly separate all three functional families.
+
+\subsection{Experimental Matrix and Dual-Layer Metrics}
+
+We execute \textbf{96 complete 20-generation runs}:
+(i) a full $2\times 2\times 3$ factorial design ($A \in \{0, 0.25\}$ gene flow $\times$ $B \in \{\text{random}, \text{outcross}\}$ pairing $\times$ $C \in \{\text{random}, \text{novelty}, \text{novelty\_archive}\}$ selection; 12 cells \texttt{C01}--\texttt{C12}) across 5 paired seeds (\texttt{101}--\texttt{105}, 60 runs);
+(ii) the H2 sweep (\texttt{S01\_flow10}, \texttt{S02\_flow40}; $n=5$, 10 runs);
+(iii) C3 mutation controls (\texttt{K01}, \texttt{K02}; $n=5$, 10 runs);
+(iv) C4 operator controls (\texttt{K05}, \texttt{K06}; $n=5$, 10 runs);
+(v) $N$-scaling (\texttt{N08\_baseline}, \texttt{N64\_baseline}; \texttt{seed=101}, 2 runs); and
+(vi) Block 1 robustness checks (\texttt{K03/K04} Slerp, \texttt{F01/F02} Founder Set B; \texttt{seed=101}, 4 runs).
+
+At every generation $t \in \{0,\dots,20\}$, we record:
+\textbf{Genotype layer:} Euclidean variance $V_t$, centroid norm $R_t$, mean pairwise cosine distance, and cosine-kernel Vendi Score \citep{friedman2022vendi}.
+\textbf{Phenotype layer:} RGB color-histogram cosine distance, CLIP (\texttt{openai/clip-vit-base-patch32}) image-feature Vendi Score, zero-shot CLIP morph classification across the 18 founder+wild prompts (reporting dominant morph share), and CLIP parental dominance asymmetry $|d(c, p_1) - d(c, p_2)| / (d(c, p_1) + d(c, p_2))$.
+\textbf{Lineage layer:} founder survival, effective founder count, mean wild ancestry share, and established wild species count (present at $\ge 3$ generations with $\ge 2$ carriers). All statistics report medians and interquartile ranges (IQR) across $n=5$ paired seeds, using Mann--Whitney U (MWU), Kruskal--Wallis (KW), and exact two-sided Wilcoxon signed-rank tests (noting that $p=2\times 2^{-5}=0.0625$ is the theoretical minimum attainable at $n=5$).
+
+% ==============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{C1: Quantitative Blending Collapse and $N$-Invariance}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_blending_collapse_and_n_scaling.pdf}
+  \caption{\textbf{Claim C1 (Blending collapse and $N$-invariance).} \textbf{A:} Genotype Euclidean variance $V_t$ (log scale, median and IQR across $n=5$ seeds) under $w=0$. Binary Lerp (\texttt{C01}) tracks exact blending theory ($\rho=0.497$), outcross pairing (\texttt{C02}) contracts even faster ($\rho=0.386$), whereas token crossover (\texttt{K05}) and extrapolation (\texttt{K06}) prevent collapse. \textbf{B:} Population-size scaling ($N \in \{8, 16, 64\}$, \texttt{seed=101}) confirms that collapse rate is governed by blending contraction rather than Wright--Fisher drift.}
+  \label{fig:c1}
+\end{figure}
+
+Across all 30 factorial runs with $A=0$ (6 cells $\times$ 5 seeds), genotype diversity collapses uniformly to cosine Vendi Score $1.00$ and median $V_{20} = 0.136$ [IQR $0.057$] ($<0.04\%$ of $V_0 = 353.40$). Figure~\ref{fig:c1}A shows that log-linear variance decay in \texttt{C01\_baseline} over generations $1\text{--}10$ (prior to hitting the background mutation floor) yields median $\rho_{1..10} = \mathbf{0.4922}$ [IQR $0.0174$, median $R^2 = 0.9886$], matching the theoretical finite-$N$ blending rate $\rho_{\mathrm{blend}}(16) = 0.4969$ within $1\%$.
+
+Remarkably, maximally distant outcross pairing (\texttt{C02\_outcross}) contracts \emph{faster} than random pairing, with median $\rho_{1..10} = \mathbf{0.3864}$ [IQR $0.0377$, $R^2=0.9628$], and drives higher phenotypic convergence (dominant morph share $0.81$ vs.\ $0.50$ in \texttt{C01}). Geometrically, pairing opposite extremes of a point cloud places their convex combinations near the population centroid, accelerating convex-hull shrinkage.
+
+Figure~\ref{fig:c1}B and Table~\ref{tab:nscaling} confirm $N$-invariance across an $8\times$ population-size sweep (\texttt{seed=101}). At $N=64$, where Wright--Fisher drift alone ($\rho_{\mathrm{WF}}=0.9844$) would preserve $>70\%$ of initial variance at generation 20, observed variance decays at $\rho_{1..10} = \mathbf{0.5164}$ (vs.\ blending theory $0.5217$) and collapses to $V_{20} = 0.09$ ($0.025\%$ of $V_0$, $72\%$ \emph{red fox}). The $N=8$ run ($\rho_{1..10}=0.4032$ vs.\ theory $0.4637$, $\Delta=-0.0605$) sits slightly below theory due to single-seed small-sample stochasticity and earlier arrival at the mutation floor ($V_{10}=0.04$).
+
+\begin{table}[t]
+  \centering
+  \caption{$N$-scaling of blending collapse (\texttt{C01\_baseline}, \texttt{seed=101}). Observed decay rates $\rho_{1..10}$ match finite-$N$ blending theory $\rho_{\mathrm{blend}}$ rather than Wright--Fisher drift $\rho_{\mathrm{WF}}$.}
+  \label{tab:nscaling}
+  \small
+  \begin{tabular}{r l r r r r}
+    \toprule
+    $N$ & $V_0 \to V_5 \to V_{10} \to V_{20}$ & $\rho_{1..10}$ (obs) & $\rho_{\mathrm{blend}}$ (theory) & $\rho_{\mathrm{WF}}$ (drift) & CLIP Vendi ($t=20$) \\
+    \midrule
+    8  & $353.4 \to 1.61 \to 0.04 \to 0.07$ & 0.4032 & 0.4637 & 0.8750 & 1.32 \\
+    16 & $353.4 \to 12.09 \to 0.39 \to 0.13$ & 0.4849 & 0.4969 & 0.9375 & 1.28 \\
+    64 & $353.4 \to 8.07 \to 0.47 \to 0.09$ & 0.5164 & 0.5217 & 0.9844 & 1.33 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{C2: Model Discrimination Under Continuous Gene Flow}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_model_discrimination_c2.pdf}
+  \caption{\textbf{Claim C2 (Gene-flow equilibrium and model discrimination).} \textbf{A:} $V_t$ trajectories across $w \in \{0, 0.10, 0.25, 0.40\}$ ($n=5$, median and IQR) reach stable equilibria by $t=10$. \textbf{B:} Parameter-free normalized equilibrium $V_{\mathrm{eq}}(w)/V_{\mathrm{eq}}(0.10)$ decisively discriminates the quadratic-$w^2$ ternary-blending / Friedkin--Johnsen law (M3/M4, $R^2=1.0000$, MAPE $0.42\%$) from linear-$w$ replacement (M2, MAPE $85.4\%$) and Mendelian island (M1, MAPE $171.1\%$) models.}
+  \label{fig:c2}
+\end{figure}
+
+Every run with $w>0$ rapidly converges to a positive stationary equilibrium by generation 10 (Figure~\ref{fig:c2}A). Averaging $V_t$ over the equilibrium window $t \in [10, 20]$ across $n=5$ seeds gives mean $V_{\mathrm{eq}} = \mathbf{3.24}$ ($w=0.10$), $\mathbf{16.60}$ ($w=0.25$), and $\mathbf{37.36}$ ($w=0.40$), corresponding to scale-free ratios $\mathbf{1.00 : 5.12 : 11.52}$ (Gen-20 medians: $3.29$, $16.56$, $37.67$).
+
+Table~\ref{tab:model-disc} and Figure~\ref{fig:c2}B compare these observations against the four competing theoretical models from Section~\ref{sec:theory}. The Mendelian island model (M1) predicts near-flat saturation ($1.00 : 1.17 : 1.22$, $R^2=0.1957$, MAPE $171.1\%$), and linear-$w$ individual replacement (M2) severely underestimates curvature ($1.00 : 2.20 : 3.15$, $R^2=0.8148$, MAPE $85.4\%$). In contrast, the quadratic-$w^2$ ternary-blending / Friedkin--Johnsen law (M3/M4) predicts $\mathbf{1.00 : 5.18 : 11.64}$, achieving $\mathbf{R^2 = 1.0000}$ and \textbf{MAPE = 0.42\%}. Furthermore, inverting Eq.~\eqref{eq:m3} independently at each $w$ recovers virtually identical estimates of the external pool variance: $V_{\mathrm{ext}} = 193.7$ ($w=0.10$), $191.3$ ($w=0.25$), and $191.7$ ($w=0.40$)---invariant within $1.2\%$ across a $4\times$ span of $w$.
+
+\begin{table}[t]
+  \centering
+  \caption{Model discrimination on equilibrium variance $V_{\mathrm{eq}}(w)$ across $w \in \{0.10, 0.25, 0.40\}$ ($n=5$, gen 10--20 mean; observed ratios $1.00 : 5.12 : 11.52$).}
+  \label{tab:model-disc}
+  \small
+  \begin{tabular}{l l r r r}
+    \toprule
+    Model & Predicted Ratios ($0.10 : 0.25 : 0.40$) & Fitted $V_{\mathrm{ext}}$ & $R^2$ & MAPE (\%) \\
+    \midrule
+    M1: Mendelian island (haploid) & $1.00 : 1.17 : 1.22$ & 23.3 & 0.1957 & 171.11 \\
+    M1: Mendelian island (diploid) & $1.00 : 1.09 : 1.11$ & 21.2 & 0.1092 & 177.49 \\
+    M2: Blending, indiv.\ replacement & $1.00 : 2.20 : 3.15$ & 55.2 & 0.8148 & 85.42 \\
+    \textbf{M3/M4: Ternary blend / Friedkin--Johnsen} & $\mathbf{1.00 : 5.18 : 11.64}$ & \textbf{191.7} & \textbf{1.0000} & \textbf{0.42} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{C3: Structured Introgression vs.\ Variance-Matched Mutation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_factorial_and_c3_c4.pdf}
+  \caption{\textbf{Full condition comparison ($n=5$ seeds).} \textbf{A:} Gen-20 genotype variance $V_{20}$ (individual seeds and median bars). \textbf{B:} Phenotype CLIP Vendi Score vs.\ dominant morph share (medians and IQR error bars). Gene flow ($w \in \{0.10, 0.25, 0.40\}$) and token crossover (\texttt{K05}) occupy the high-diversity / low-dominance regime, whereas \texttt{K02} exhibits higher dominance without wild introgression and \texttt{K01} drifts off-manifold.}
+  \label{fig:c3c4}
+\end{figure}
+
+Variance-matched Gaussian mutation ($\sigma^*=1.4023$, calibrated to $w=0.25$) reveals a sharp qualitative dissociation between genotype variance and structured phenotypic diversity (Figures~\ref{fig:c3c4} and~\ref{fig:sprites}):
+\begin{itemize}
+  \item \textbf{\texttt{K01\_asexual\_mut}:} Without recombination averaging to pull genomes back toward the data manifold, isotropic perturbations accumulate unchecked across all $5/5$ seeds ($V_{20} = 90767$ [IQR $2832$], cosine Vendi $15.91$ near the maximum of $16$). Visually (Figure~\ref{fig:sprites}, row 5), sprites degenerate into off-manifold non-creature artifacts (rocks, human warriors, castle ruins).
+  \item \textbf{\texttt{K02\_high\_mut}:} Sexual Lerp keeps genomes near the manifold while sustaining $7.1\times$ higher genotype variance than \texttt{C05\_flow25} ($V_{20} = 115.45$ vs.\ $16.56$, range $5.7\text{--}8.6\times$, $5/5$ seeds, Wilcoxon $p=0.0625$). Crucially, however, this extra genotype variance produces \emph{no gain} in CLIP phenotypic diversity ($1.58$ vs.\ $1.62$, $p=0.4375$), higher dominant morph concentration ($0.44$ vs.\ $0.25$), and \emph{zero} wild-species introgression ($0$ established wild species vs.\ $12$ in \texttt{C05}; Figure~\ref{fig:sprites}, rows 3--4).
+\end{itemize}
+Thus, structured gene flow is qualitatively distinct from isotropic mutation: diversity preservation is governed not merely by injected variance magnitude, but by on-manifold introduction of coherent semantic traits.
+
+\subsection{C4: Operator Causality via Particle and Extrapolative Recombination}
+
+Replacing binary Lerp with non-blending operators at $w=0$ directly tests whether collapse is caused by the conditioning space or by the averaging operator itself (Figures~\ref{fig:c1}A, \ref{fig:c3c4}, and~\ref{fig:sprites}):
+\begin{itemize}
+  \item \textbf{\texttt{K05\_token\_crossover}:} Discrete slot-wise inheritance eliminates blending contraction completely across $5/5$ seeds: median $\rho_{1..10} = \mathbf{0.9860}$ [IQR $0.0262$], Gen-20 $V_{20} = \mathbf{349.64}$ [IQR $109.53$] ($7707\times$ above paired \texttt{C01\_baseline}, range $1929\text{--}14693\times$, $5/5$ seeds, $p=0.0625$), cosine Vendi $1.87$, and CLIP Vendi $1.76$ (vs.\ $1.28$ in \texttt{C01}). Rendered phenotypes remain crisp, discrete founder-like morphs (Figure~\ref{fig:sprites}, row 6).
+  \item \textbf{\texttt{K06\_extrapolation}:} Canceling the blending variance factor ($\mathbb{E}[\alpha^2+(1-\alpha)^2]=1$) shifts the decay rate to $\rho_{1..10} = \mathbf{0.9334}$ [IQR $0.0623$], matching the theoretical Wright--Fisher drift rate $1 - 1/16 = 0.9375$ to within $0.5\%$. All $5/5$ seeds avoid total collapse ($V_{20} = 35.17$, full range $15.98\text{--}183.19$, $269\text{--}12747\times$ above paired \texttt{C01}), though finite-population drift induces $10\times$ seed-to-seed variance (e.g., \texttt{seed=105} retains $V_{20}=183.19$ yet drifts to $88\%$ \emph{white owl}).
+\end{itemize}
+Both non-blending operators also exhibit markedly higher CLIP parental dominance asymmetry (mean across $t=1\text{--}20$: $0.330$ for \texttt{K05}, $0.379$ for \texttt{K06}) than binary Lerp ($0.223$ for \texttt{C01}, $0.191$ for \texttt{C05}), confirming that discrete/extrapolative recombination yields sharper parent-like phenotypes rather than blended intermediates.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_qualitative_sprites_grid.pdf}
+  \caption{\textbf{Qualitative Gen-20 phenotypes (\texttt{seed=101}, first 8 individuals, nearest-neighbor $32\times 32$ rendering).} Binary Lerp (\texttt{C01}) collapses to homogeneous fox-like creatures; ternary gene flow (\texttt{C05}) establishes diverse wild-introgressed morphs; high mutation (\texttt{K02}) yields generic blue/gray forms without wild introgression; asexual mutation (\texttt{K01}) drifts off-manifold; token crossover (\texttt{K05}) and extrapolation (\texttt{K06}) preserve crisp founder-like morphs without gene flow.}
+  \label{fig:sprites}
+\end{figure}
+
+\subsection{Full Factorial Effects, Null Archive Result (H5), and Robustness}
+
+Across the 60 factorial runs ($n=5$), \textbf{Factor A (gene flow)} dominates every metric: $A=0.25$ vs.\ $A=0$ yields MWU $p = 3.02 \times 10^{-11}$ on $V_{20}$ ($15.75$ vs.\ $0.14$), cosine Vendi ($1.10$ vs.\ $1.00$), and CLIP Vendi ($1.66$ vs.\ $1.22$), and $p = 1.24 \times 10^{-10}$ on dominant morph share ($0.25$ vs.\ $0.66$). Within $A=0.25$, \textbf{Factor B (outcross)} modestly \emph{reduces} genotype variance $V_{20}$ relative to random pairing (MWU $p=0.008$) with no effect on CLIP Vendi ($p=0.901$). \textbf{Factor C (selection)} is null across all metrics (KW $p=0.21\text{--}0.72$).
+
+Specifically, testing \textbf{H5 (archive minus no-archive novelty)} across all 20 paired seed comparisons (4 pairs $\times$ 5 seeds) yields null results on every metric (Wilcoxon $p=0.35\text{--}0.92$, median difference $0.0000$). Inspection of raw features reveals a clean geometric explanation: under blending contraction, offspring lie inside the nested convex hull of the current population, so historical archive vectors sit on outer shells. Under $1$-NN novelty scoring (\texttt{novelty\_k=1}), the archive is closer than the current population for only $13/300$ ($4.3\%$) of individuals in \texttt{C09\_outcross\_novelty} (\texttt{seed=103}), making archival novelty an exact no-op in that seed and nearly inert across all seeds.
+
+Finally, single-seed (\texttt{seed=101}) robustness checks confirm that our findings are neither Lerp-specific nor founder-specific: \textbf{Slerp} collapses without flow (\texttt{K03}: $V_{20}=0.23$, cosine Vendi $1.00$, CLIP Vendi $1.26$) and sustains diversity with flow (\texttt{K04}: $V_{20}=30.62$, CLIP Vendi $1.48$, 11 wild species); \textbf{Founder Set B} collapses to $100\%$ \emph{brown bear} without flow (\texttt{F01}: $V_{20}=0.19$, cosine Vendi $1.00$) and sustains diversity with flow (\texttt{F02}: $V_{20}=14.03$, CLIP Vendi $1.64$, dominant share $0.25$, 12 wild species).
+
+% ==============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Connection to weight-level model collapse and biological blending.}
+Our results provide an inference-time counterpart to weight-level model collapse \citep{shumailov2024curse,alemohammad2023mad,gilestro2026evolution}. Because the generator weights never change, collapse here cannot arise from gradient-descent bias, finite-sample density estimation error, or catastrophic forgetting: it is pure geometric contraction induced by convex averaging. This directly parallels Fleeming Jenkin's nineteenth-century critique of Darwinian blending inheritance, resolved in biology by discrete Mendelian segregation \citep{barton2017infinitesimal}---and resolved in our conditioning space by discrete token crossover (\texttt{K05}).
+
+\paragraph{Pedigree coalescence vs.\ phenotypic diversity.}
+An illuminating nuance emerges in \texttt{K02\_high\_mut} and \texttt{K06\_extrapolation}: pedigree count dominance (\texttt{dominant\_count\_frac}) reaches $1.0$ by generations $13\text{--}17$ (single-ancestor coalescence by count) even while genotype variance $V_{20}$ remains high ($102\text{--}128$ in \texttt{K02}; up to $183$ in \texttt{K06}). Conversely, \texttt{K06} at \texttt{seed=105} retains high $V_{20}=183.19$ while $88\%$ of phenotypes classify as \emph{white owl}. Dual-layer (genotype + phenotype + pedigree) measurement is therefore essential: neither genotype variance nor pedigree counts alone suffice to characterize visual diversity.
+
+\paragraph{Limitations.}
+First, our experiments evaluate a single 191M-parameter $32\times 32$ pixel-art model (\texttt{LiliPixel-V1-190M}, OpenMDW-1.1 license); verifying quantitative $w^2$ scaling on larger natural-image diffusion architectures (e.g., SDXL / Flux) is an important next step. Second, our core population size is $N=16$ (with $N \in \{8, 64\}$ verified at \texttt{seed=101}), and $n=5$ limits two-sided exact Wilcoxon $p$-values to $\ge 0.0625$, making effect sizes and directional consistency our primary inferential basis. Third, CLIP zero-shot morph classification over 18 prompts is an automated proxy for human morphological judgment and can assign small noisy shares ($19\% = 3/16$) at $N=16$.
+
+% ==============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Iterated linear-interpolation breeding in a frozen diffusion conditioning space quantitatively reproduces classical blending inheritance: variance contracts at the exact theoretical rate $\rho_{\mathrm{blend}}=(1-1/N)\mathbb{E}[\alpha^2+(1-\alpha)^2]$ independently of population size (C1). Continuous ternary gene flow halts collapse at a quadratic-$w^2$ equilibrium matching Friedkin--Johnsen / ternary-blending theory to $0.42\%$ MAPE (C2), whereas variance-matched isotropic mutation either diverges off-manifold or fails to establish new morphs (C3). Replacing blending with discrete token crossover eliminates contraction even at $w=0$ (C4), proving that the recombination operator---not the latent space---drives collapse.
+
+\paragraph{Reproducibility and Declarations.}
+All source code, pinned model revisions, exact per-individual pedigrees, and 96-run metric logs are released at \url{https://github.com/fuwasegu/latent-gene-flow}. \emph{[Author contributions, funding, conflicts of interest, OpenMDW-1.1 artifact license confirmation, and AI-assistance disclosure to be finalized and approved by the accountable human authors prior to arXiv submission.]}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ==============================================================================
+\appendix
+\section{Complete 18-Condition Summary ($n=5$)}
+\label{app:summary}
+
+Table~\ref{tab:full18} reports Gen-20 medians and IQRs across all $n=5$ paired seeds (\texttt{101}--\texttt{105}) for the 18 core experimental conditions.
+
+\begin{table}[h]
+  \centering
+  \caption{Gen-20 summary across all 18 core conditions ($n=5$, median [IQR]).}
+  \label{tab:full18}
+  \scriptsize
+  \begin{tabular}{l r r r r r r}
+    \toprule
+    Condition & $V_{20}$ (med [IQR]) & Geno Vendi & CLIP Vendi & Color Dist & Wild Share & Dom Share \\
+    \midrule
+    \texttt{C01\_baseline} & 0.06 [0.09] & 1.00 [0.00] & 1.28 [0.08] & 0.0088 & 0.00 & 0.50 \\
+    \texttt{C02\_outcross} & 0.07 [0.06] & 1.00 [0.00] & 1.20 [0.03] & 0.0065 & 0.00 & 0.81 \\
+    \texttt{C03\_novelty} & 0.16 [0.01] & 1.00 [0.00] & 1.25 [0.07] & 0.0082 & 0.00 & 0.56 \\
+    \texttt{C04\_novelty\_arch} & 0.17 [0.01] & 1.00 [0.00] & 1.24 [0.06] & 0.0082 & 0.00 & 0.44 \\
+    \texttt{C05\_flow25} & 16.56 [1.36] & 1.10 [0.00] & 1.62 [0.10] & 0.0195 & 1.00 & 0.25 \\
+    \texttt{C06\_flow25\_outcross} & 14.86 [2.86] & 1.10 [0.02] & 1.67 [0.01] & 0.0210 & 1.00 & 0.31 \\
+    \texttt{C07\_flow25\_novelty} & 13.38 [2.70] & 1.09 [0.02] & 1.64 [0.05] & 0.0165 & 1.00 & 0.25 \\
+    \texttt{C08\_flow25\_novelty\_arch} & 14.16 [2.37] & 1.09 [0.01] & 1.67 [0.04] & 0.0194 & 1.00 & 0.31 \\
+    \texttt{C09\_outcross\_novelty} & 0.15 [0.05] & 1.00 [0.00] & 1.21 [0.02] & 0.0060 & 0.00 & 0.69 \\
+    \texttt{C10\_outcross\_novelty\_arch} & 0.15 [0.05] & 1.00 [0.00] & 1.21 [0.01] & 0.0061 & 0.00 & 0.75 \\
+    \texttt{C11\_flow25\_novelty\_randpair} & 15.99 [2.28] & 1.10 [0.01] & 1.68 [0.10] & 0.0183 & 1.00 & 0.19 \\
+    \texttt{C12\_flow25\_novelty\_arch\_randpair} & 16.16 [1.06] & 1.10 [0.01] & 1.65 [0.07] & 0.0170 & 1.00 & 0.19 \\
+    \midrule
+    \texttt{S01\_flow10} & 3.29 [0.42] & 1.03 [0.00] & 1.51 [0.03] & 0.0156 & 0.88 & 0.25 \\
+    \texttt{S02\_flow40} & 37.67 [1.39] & 1.21 [0.00] & 1.83 [0.07] & 0.0226 & 1.00 & 0.19 \\
+    \midrule
+    \texttt{K01\_asexual\_mut} & 90766.98 [2831.59] & 15.91 [0.01] & 2.22 [0.06] & 0.0254 & 0.00 & 0.25 \\
+    \texttt{K02\_high\_mut} & 115.45 [13.72] & 1.70 [0.07] & 1.58 [0.13] & 0.0178 & 0.00 & 0.44 \\
+    \texttt{K05\_token\_crossover} & 349.64 [109.53] & 1.87 [0.50] & 1.76 [0.02] & 0.0279 & 0.00 & 0.38 \\
+    \texttt{K06\_extrapolation} & 35.17 [129.46] & 1.15 [0.23] & 1.44 [0.22] & 0.0290 & 0.00 & 0.88 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}
