@@ -19,11 +19,10 @@
 
 \title{Blending Inheritance and Ternary Introgression in Frozen Diffusion Conditioning Space}
 
-% Accountable human authors to fill in final names, affiliations, and email before arXiv submission.
 \author{
-  [Author Name(s) TBD] \\
-  \small [Affiliation TBD] \\
-  \small \texttt{[email@domain.tld]}
+  Hirosugu Takeshita \\
+  \small Independent Researcher \\
+  \small \texttt{contact@fuwasegu.com}
 }
 \date{November 2026}
 
@@ -287,7 +286,12 @@ First, our experiments evaluate a single 191M-parameter $32\times 32$ pixel-art 
 Iterated linear-interpolation breeding in a frozen diffusion conditioning space quantitatively reproduces classical blending inheritance: variance contracts at the exact theoretical rate $\rho_{\mathrm{blend}}=(1-1/N)\mathbb{E}[\alpha^2+(1-\alpha)^2]$ independently of population size (C1). Continuous ternary gene flow halts collapse at a quadratic-$w^2$ equilibrium matching Friedkin--Johnsen / ternary-blending theory to $0.42\%$ MAPE (C2), whereas variance-matched isotropic mutation either diverges off-manifold or fails to establish new morphs (C3). Replacing blending with discrete token crossover eliminates contraction even at $w=0$ (C4), proving that the recombination operator---not the latent space---drives collapse.
 
 \paragraph{Reproducibility and Declarations.}
-All source code, pinned model revisions, exact per-individual pedigrees, and 96-run metric logs are released at \url{https://github.com/fuwasegu/latent-gene-flow}. \emph{[Author contributions, funding, conflicts of interest, OpenMDW-1.1 artifact license confirmation, and AI-assistance disclosure to be finalized and approved by the accountable human authors prior to arXiv submission.]}
+All source code, pinned model revisions, exact per-individual pedigrees, and 96-run metric logs are released at \url{https://github.com/fuwasegu/latent-gene-flow}.
+\emph{Author contributions:} The author is the sole author of this work: he conceived the three-way introgression hypothesis, directed the study and its interpretation, and takes full responsibility for the final manuscript.
+\emph{Funding:} This work received no external funding; computing resources were provided by Google Colab under the author's personal subscription.
+\emph{Competing interests:} The author declares no competing interests.
+\emph{Model license:} The base model (LiliPixel-V1-190M, Pinkstack) is distributed under the OpenMDW-1.1 license and is used within those terms; no model weights are redistributed in this work.
+\emph{AI-assistance disclosure:} AI systems were used extensively as research assistants: an AI coding agent (Antigravity) carried out implementation, experiment execution, and drafting support, and an AI assistant (Muse) carried out design review, statistical checking, and the Japanese translation. AI systems are not authors of this work. All reported results were produced by the released code and its logged metrics, and all AI-assisted text was reviewed and approved by the author, who is accountable for the entire content.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
