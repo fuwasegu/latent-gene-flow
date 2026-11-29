@@ -78,9 +78,16 @@
 \section{形式的枠組みと実験計画}
 \label{sec:method}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig0_concept_mechanism.pdf}
+  \caption{\textbf{凍結した条件付け空間における交配系の全体構成。}凍結した \texttt{voyage-4-nano} から得た両親のテキスト条件付けテンソル（$G_1, G_2 \in \mathbb{R}^{64 \times 2048}$）を、二項 Lerp（$w=0$、C1）、12種の外部野生プールとの三元移入（$w>0$、C2）、または非融合対照（\texttt{K05} トークン交叉／\texttt{K06} 外挿、C4）によって再結合し、重みを一切更新しない凍結フロー・マッチング生成器（\texttt{LiliPixel-V1-190M}）でレンダリングして $t=1\dots 20$ 世代にわたり反復する。}
+  \label{fig:concept}
+\end{figure}
+
 \subsection{凍結した条件付け空間における交配系}
 
-凍結したフロー・マッチング方式のスプライト生成器 \texttt{Pinkstack/LiliPixel-V1-190M}（191M パラメータ、$32\times 32$ RGBA 出力、推論30ステップ、ガイダンス $3.0$、固定コミット \texttt{cd635bfd}）と、凍結したテキストエンコーダ \texttt{MongoDB/voyage-4-nano}（固定コミット \texttt{587d8d6d}）を用いる。エンコーダは各プロンプトを条件付けテンソル $G \in \mathbb{R}^{L \times D}$（$L=64$ トークン、$D=2048$）と二値アテンションマスク $M \in \{0,1\}^L$ へ写像する。
+図~\ref{fig:concept} に交配パイプラインの全体像を示す。凍結したフロー・マッチング方式のスプライト生成器 \texttt{Pinkstack/LiliPixel-V1-190M}（191M パラメータ、$32\times 32$ RGBA 出力、推論30ステップ、ガイダンス $3.0$、固定コミット \texttt{cd635bfd}）と、凍結したテキストエンコーダ \texttt{MongoDB/voyage-4-nano}（固定コミット \texttt{587d8d6d}）を用いる。エンコーダは各プロンプトを条件付けテンソル $G \in \mathbb{R}^{L \times D}$（$L=64$ トークン、$D=2048$）と二値アテンションマスク $M \in \{0,1\}^L$ へ写像する。
 
 各ランは世代 $t=0$ において6つの始祖種から始まる（始祖セットA：\emph{cute green dragon}、\emph{blue slime monster}、\emph{red fox}、\emph{white owl}、\emph{purple mushroom creature}、\emph{yellow chick bird}。始祖セットBは \emph{brown bear} や \emph{pink turtle} を含む互いに素な6種に置き換えた頑健性確認用）。各世代 $t=1,\dots,20$ では、親を $\lfloor N_t / 2 \rfloor$ 組のペアに組み（$N_t$ が奇数の場合はランダムな1個体を落とす）、各ペアが混合比 $\alpha \in \{0.35, 0.50, 0.65\}$ で3体の子を作り、候補プールを選抜規則により集団上限 $N=16$ まで削る。
 
@@ -176,6 +183,15 @@ $A=0$ の全30要因ラン（6セル $\times$ 5シード）を通じて、遺伝
   \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_generation_strip_c01_vs_c05.pdf}
+  \caption{\textbf{世代経過に伴う集団スナップショット（\texttt{seed=101}）。}世代0（全6始祖）、5、10、20（16個体中の先頭8個体）の実レンダリングスプライトを用い、閉鎖的な二項融合（\texttt{C01\_baseline}、上段）と三元遺伝子流動（\texttt{C05\_flow25}、下段）を対比した。各列下部に該当世代の $V_t$ と CLIP Vendi Score を示す。}
+  \label{fig:genstrip}
+\end{figure}
+
+図~\ref{fig:genstrip} は、この分岐を表現型空間で世代 $0, 5, 10, 20$ にわたり直接示したものである（\texttt{seed=101}）。\texttt{C01\_baseline} が世代10までにキツネ様の形態へ視覚的に均質化する（$V_{10}=0.39$、$V_{20}=0.13$）のに対し、\texttt{C05\_flow25} は全期間を通じて野生種由来の多様な形態を維持する（$V_{20}=16.56$）。
+
 \subsection{C2：連続的遺伝子流動下のモデル識別}
 
 \begin{figure}[t]
@@ -240,7 +256,14 @@ $w=0$ で二項 Lerp を非融合演算子に置き換えることで、崩壊�
 
 \subsection{要因計画の全体効果、ヌルのアーカイブ結果（H5）、頑健性}
 
-60本の要因ラン（$n=5$）を通じて、\textbf{要因A（遺伝子流動）}が全ての指標を支配する：$A=0.25$ vs.\ $A=0$ は、$V_{20}$（$15.75$ vs.\ $0.14$）、コサイン Vendi（$1.10$ vs.\ $1.00$）、CLIP Vendi（$1.66$ vs.\ $1.22$）で MWU $p = 3.02 \times 10^{-11}$、優占形態シェア（$0.25$ vs.\ $0.66$）で $p = 1.24 \times 10^{-10}$ を与える。$A=0.25$ の内部では、\textbf{要因B（遠縁ペアリング）}はランダムペアリングに比べて遺伝子型分散 $V_{20}$ を控えめに\emph{低下}させ（MWU $p=0.008$）、CLIP Vendi には効果がない（$p=0.901$）。\textbf{要因C（選抜）}は全指標でヌルである（KW $p=0.21\text{--}0.72$）。
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_pedigree_tree_c01_vs_c05.pdf}
+  \caption{\textbf{\texttt{pedigree.json} から再構成した家系 DAG と祖先構成（\texttt{seed=101}）。} \textbf{A, C：}閉鎖的な二項融合（\texttt{C01\_baseline}、$w=0$）では、各個体が6始祖の均質化された混合を保持しつつ、最大割合を占める始祖系統は世代15までに一様に \texttt{F3}（赤キツネ）へ収束する。\textbf{B, D：}三元遺伝子流動（\texttt{C05\_flow25}、$w=0.25$）では、12種の野生プールからの継続的な移入（B では種ごとのノード色、D では濃灰色の合算領域）が始祖由来の祖先割合を速やかに置き換え、多系統の多様性を維持する。}
+  \label{fig:pedigree}
+\end{figure}
+
+図~\ref{fig:pedigree} は \texttt{C01\_baseline} と \texttt{C05\_flow25} の背後にある家系構造と祖先割合の推移を対比したものであり（\texttt{seed=101}）、閉鎖融合が親系統を均質化するのに対して、三元移入が遺伝子プールを継続的に更新する様子を示している。60本の要因ラン（$n=5$）を通じて、\textbf{要因A（遺伝子流動）}が全ての指標を支配する：$A=0.25$ vs.\ $A=0$ は、$V_{20}$（$15.75$ vs.\ $0.14$）、コサイン Vendi（$1.10$ vs.\ $1.00$）、CLIP Vendi（$1.66$ vs.\ $1.22$）で MWU $p = 3.02 \times 10^{-11}$、優占形態シェア（$0.25$ vs.\ $0.66$）で $p = 1.24 \times 10^{-10}$ を与える。$A=0.25$ の内部では、\textbf{要因B（遠縁ペアリング）}はランダムペアリングに比べて遺伝子型分散 $V_{20}$ を控えめに\emph{低下}させ（MWU $p=0.008$）、CLIP Vendi には効果がない（$p=0.901$）。\textbf{要因C（選抜）}は全指標でヌルである（KW $p=0.21\text{--}0.72$）。
 
 具体的には、\textbf{H5（アーカイブあり vs.\ なしの新奇性）}を全20組の対応シード比較（4ペア $\times$ 5シード）で検証すると、全指標でヌル結果が得られる（Wilcoxon $p=0.35\text{--}0.92$、差の中央値 $0.0000$）。生の特徴量を調べると、きれいな幾何学的説明が得られる：融合収縮の下では、子は現在の集団の入れ子凸包の内部に位置するため、過去のアーカイブベクトルは外側の殻に位置する。$1$-NN 新奇性スコア（\texttt{novelty\_k=1}）の下では、\texttt{C09\_outcross\_novelty}（\texttt{seed=103}）においてアーカイブが現在の集団より近くなったのは $13/300$（$4.3\%$）の個体にすぎず、アーカイブ付き新奇性はそのシードでは正確な no-op、全シードを通じてほぼ不活性であった。
 
