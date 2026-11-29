@@ -676,7 +676,11 @@ def make_fig6() -> None:
                 ax_st.set_ylabel("Mean ancestry share")
 
         handles, labels = axes[1, 0].get_legend_handles_labels()
-        fig.legend(handles, labels, loc="outside lower center", ncol=4, fontsize=7.0, frameon=False)
+        try:
+            fig.legend(handles, labels, loc="outside lower center", ncol=4, fontsize=7.0, frameon=False)
+        except ValueError:
+            # Compatibility fallback for matplotlib < 3.8
+            fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=4, fontsize=7.0, frameon=False)
         save_fig(fig, "fig6_pedigree_tree_c01_vs_c05")
 
 
