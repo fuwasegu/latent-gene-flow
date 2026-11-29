@@ -219,7 +219,7 @@ def make_fig2() -> None:
         ax2.set_xticks(ws)
         ax2.set_xlabel("External introgression weight $w$")
         ax2.set_ylabel(r"Normalized equilibrium $V_{\mathrm{eq}}(w) / V_{\mathrm{eq}}(0.10)$")
-        ax2.set_title("B. Model discrimination (§10.4 #3)")
+        ax2.set_title("B. Model discrimination")
         ax2.grid(True, which="major", alpha=0.22, lw=0.5)
         ax2.legend(loc="upper left", fontsize=6.7, handlelength=2.0)
 
