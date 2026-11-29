@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latent Gene Flow — 凍結した拡散モデルの条件付け空間における融合遺伝と三元遺伝子移入</title>
+  <meta name="description" content="Blending Inheritance and Ternary Introgression in Frozen Diffusion Conditioning Space — 96 controlled 20-generation evolutionary runs in frozen diffusion text-conditioning space." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-tint: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --accent-2: #4338ca;
+      --accent-2-light: #e0e7ff;
+      --accent-3: #be123c;
+      --accent-3-light: #ffe4e6;
+      --accent-4: #b45309;
+      --accent-4-light: #fef3c7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1080px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Inter", system-ui, sans-serif;
+      --font-serif: "Hiragino Mincho ProN", "Yu Mincho", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Language switching */
+    body[data-lang="ja"] .lang-en { display: none !important; }
+    body[data-lang="en"] .lang-ja { display: none !important; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-tint);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-toggle button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.2rem 0;
+    }
+    section.alt {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.2rem 0 3.4rem;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(15, 118, 110, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(67, 56, 202, 0.08), transparent 38%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg-tint);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .pill.teal { background: var(--accent-light); color: var(--accent); border-color: #99f6e4; }
+    .pill.indigo { background: var(--accent-2-light); color: var(--accent-2); border-color: #c7d2fe; }
+
+    h1.paper-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.85rem;
+      font-weight: 800;
+    }
+    .paper-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0 auto 1.4rem;
+      max-width: 740px;
+    }
+    .author-block {
+      margin: 1.2rem 0 1.65rem;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+    .author-name {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+    .author-affil {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.4rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+    .btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Figure Cards */
+    .figure-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      text-align: left;
+    }
+    .figure-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: opacity 0.15s;
+    }
+    .figure-card img:hover { opacity: 0.96; }
+    .figure-caption {
+      padding: 1rem 1.25rem;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .figure-caption strong { color: var(--text); }
+
+    /* Section Headings */
+    .sec-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+    h2.sec-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .sec-lead {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin: 0 0 2rem;
+    }
+
+    /* TL;DR & Claims Grid */
+    .claims-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 760px) {
+      .claims-grid { grid-template-columns: 1fr; }
+    }
+    .claim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: box-shadow 0.15s, transform 0.15s;
+    }
+    .claim-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .claim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .claim-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.22rem 0.62rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .c1 .claim-tag { background: var(--accent-light); color: var(--accent); }
+    .c2 .claim-tag { background: var(--accent-2-light); color: var(--accent-2); }
+    .c3 .claim-tag { background: var(--accent-3-light); color: var(--accent-3); }
+    .c4 .claim-tag { background: var(--accent-4-light); color: var(--accent-4); }
+
+    .claim-metric {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .claim-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+    .claim-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Explorer */
+    .sim-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+    .sim-controls {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .control-group output {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .readout-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.65rem;
+    }
+    .readout-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .readout-val {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.1rem;
+    }
+    .sim-charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 680px) {
+      .sim-charts { grid-template-columns: 1fr; }
+    }
+    .chart-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      background: #ffffff;
+    }
+    .chart-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 0.45rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Tabs for Visual Gallery */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      padding: 0.52rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Quantitative Stack */
+    .result-block {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.72rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num { text-align: right; font-family: var(--font-mono); }
+    tr.highlight td { background: #f0fdfa; font-weight: 600; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-tint);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    /* Protocol Grid */
+    .proto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 780px) {
+      .proto-grid { grid-template-columns: 1fr; }
+    }
+    .proto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .proto-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .proto-card p, .proto-card ul {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .proto-card ul { padding-left: 1.15rem; }
+    .proto-card li { margin-bottom: 0.25rem; }
+
+    /* Citation */
+    .bibtex-wrap {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Footer */
+    footer {
+      padding: 2.4rem 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body data-lang="ja">
+  <!-- Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Latent Gene Flow</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#findings"><span class="lang-ja">主要結果</span><span class="lang-en">Findings</span></a>
+        <a href="#explorer"><span class="lang-ja">理論シミュレーター</span><span class="lang-en">Theory Explorer</span></a>
+        <a href="#gallery"><span class="lang-ja">進化ギャラリー</span><span class="lang-en">Visual Gallery</span></a>
+        <a href="#quantitative"><span class="lang-ja">定量検証</span><span class="lang-en">Results</span></a>
+        <a href="#protocol"><span class="lang-ja">実験設定</span><span class="lang-en">Protocol</span></a>
+        <a href="#citation"><span class="lang-ja">引用</span><span class="lang-en">BibTeX</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" id="btn-ja" class="active" onclick="setLang('ja')">日本語</button>
+        <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="pill-row">
+        <span class="pill teal">arXiv Preprint · cs.NE / cs.AI / cs.CV</span>
+        <span class="pill indigo">96 Controlled Runs · 20 Generations</span>
+        <span class="pill">Frozen Diffusion Space</span>
+      </div>
+
+      <h1 class="paper-title">
+        <span class="lang-ja">凍結した拡散モデルの条件付け空間における<br />融合遺伝と三元遺伝子移入</span>
+        <span class="lang-en">Blending Inheritance and Ternary Introgression in Frozen Diffusion Conditioning Space</span>
+      </h1>
+
+      <p class="paper-subtitle">
+        <span class="lang-ja">重みを一切更新せず、拡散モデルのテキスト条件付け埋め込みを何世代も交配し続けたら何が起きるか？ 96 本の統制実験から、集団遺伝学の古典理論と意見動力学（Friedkin–Johnsen 則）が厳密に再現されることを実証した。</span>
+        <span class="lang-en">What happens when linear interpolation between text-conditioning embeddings of a frozen diffusion model is iterated for 20 generations without objectives or weight updates? Across 96 controlled runs, we show exact blending collapse, quadratic-w² ternary equilibrium, and operator-level causality.</span>
+      </p>
+
+      <div class="author-block">
+        <div class="author-name">
+          <span class="lang-ja">竹下 拓秀（Hirosugu Takeshita）</span>
+          <span class="lang-en">Hirosugu Takeshita</span>
+        </div>
+        <div class="author-affil">
+          <span class="lang-ja">個人研究者 · <code>contact@fuwasegu.com</code> · 2026年11月</span>
+          <span class="lang-en">Independent Researcher · <code>contact@fuwasegu.com</code> · November 2026</span>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn primary" href="../paper/main_ja.pdf">
+          <span>📄</span>
+          <span class="lang-ja">日本語版 PDF (13p)</span>
+          <span class="lang-en">Japanese PDF (13p)</span>
+        </a>
+        <a class="btn" href="../paper/main.pdf">
+          <span>📄</span>
+          <span class="lang-ja">英語版 PDF (14p)</span>
+          <span class="lang-en">English PDF (14p)</span>
+        </a>
+        <a class="btn" href="https://github.com/fuwasegu/latent-gene-flow" target="_blank" rel="noopener">
+          <span>💻</span>
+          <span>GitHub Code &amp; Logs</span>
+        </a>
+        <a class="btn" href="#citation">
+          <span>🔖</span>
+          <span>BibTeX</span>
+        </a>
+      </div>
+
+      <figure class="figure-card">
+        <img src="figures/fig0_concept_mechanism.png" alt="Concept diagram of blending inheritance collapse vs ternary gene flow in frozen diffusion conditioning space" loading="eager" />
+        <figcaption class="figure-caption">
+          <strong>Figure 0.</strong>
+          <span class="lang-ja"><strong>研究の全体像：</strong>凍結したフロー・マッチング型スプライト生成器（<code>LiliPixel-V1-190M</code> / <code>voyage-4-nano</code>）の条件付け空間で多世代交配を行うと、二項線形補間（Lerp）は1世代あたり分散をほぼ半減させる「純粋な融合崩壊」を引き起こす（左）。一方、外部の野生種プールを重み <em>w</em> で混ぜる「三元遺伝子移入」を導入すると、二次 <em>w</em>² 則に従う単調な非自明平衡が成立する（右）。クリックで拡大表示できます。</span>
+          <span class="lang-en"><strong>Overview:</strong> Iterating binary linear interpolation (Lerp) in a frozen flow-matching sprite generator (<code>LiliPixel-V1-190M</code> / <code>voyage-4-nano</code>) reproduces pure blending inheritance, halving genotype variance every generation (left). Adding continuous ternary introgression with external weight <em>w</em> establishes a monotonic non-trivial equilibrium governed by a quadratic-<em>w</em>² law (right). Click any figure to zoom.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Four Main Claims -->
+  <section id="findings">
+    <div class="container">
+      <div class="sec-eyebrow">Key Findings</div>
+      <h2 class="sec-title">
+        <span class="lang-ja">4つの主要発見（C1–C4）</span>
+        <span class="lang-en">Four Core Results (C1–C4)</span>
+      </h2>
+      <p class="sec-lead">
+        <span class="lang-ja">2×2×3 要因計画（<em>n</em>=5 対応シード）、移入率スイープ、分散一致変異対照、粒子型／外挿型の再結合対照、集団サイズスケーリング <em>N</em> ∈ {8, 16, 64} の計 96 ランにより、以下の 4 本の主張を定量的に確立した。</span>
+        <span class="lang-en">Evaluated across a 2×2×3 factorial design (<em>n</em>=5 paired seeds), introgression sweep, variance-matched mutation controls, particle/extrapolative recombination controls, and population-size scaling <em>N</em> ∈ {8, 16, 64} (96 runs total).</span>
+      </p>
+
+      <div class="claims-grid">
+        <article class="claim-card c1">
+          <div class="claim-head">
+            <span class="claim-tag">C1 · BLENDING COLLAPSE</span>
+          </div>
+          <div class="claim-metric">ρ = 0.4922 <span style="font-size:0.85rem;font-weight:600;color:var(--text-muted)">vs. theory 0.4969</span></div>
+          <h3>
+            <span class="lang-ja">定量的な融合崩壊と集団サイズ不変性</span>
+            <span class="lang-en">Quantitative Blending Collapse Across 8× Population Size</span>
+          </h3>
+          <p>
+            <span class="lang-ja">二項線形補間は無限小モデルの分離分散ゼロ極限（純粋な融合遺伝）を再現し、遺伝子型ユークリッド分散 <em>V<sub>t</sub></em> を毎世代 ρ<sub>1..10</sub> = 0.4922（IQR 0.0174, <em>R</em>² = 0.9886）で崩壊させる。集団サイズを <em>N</em> = 64 へ 8 倍にしても ρ = 0.5164（理論 0.5217）とほぼ変わらず、Wright–Fisher 浮動（残存 &gt;70%）とは対照的に <em>V</em><sub>0</sub> の 0.025% まで収縮する。</span>
+            <span class="lang-en">Binary Lerp reproduces pure blending inheritance (zero-segregation-variance limit), contracting genotype variance at ρ<sub>1..10</sub> = 0.4922 [IQR 0.0174, <em>R</em>² = 0.9886] vs. 0.4969 theory—remaining invariant at <em>N</em> = 64 (0.5164 vs. 0.5217, collapsing to 0.025% of <em>V</em><sub>0</sub> where Wright–Fisher drift retains &gt;70%).</span>
+          </p>
+        </article>
+
+        <article class="claim-card c2">
+          <div class="claim-head">
+            <span class="claim-tag">C2 · MODEL DISCRIMINATION</span>
+          </div>
+          <div class="claim-metric">MAPE 0.42% <span style="font-size:0.85rem;font-weight:600;color:var(--text-muted)">(R² = 1.0000)</span></div>
+          <h3>
+            <span class="lang-ja">二次 <em>w</em>² 則の同定と競合モデルの棄却</span>
+            <span class="lang-en">Quadratic-<em>w</em>² Law Rejects Mendelian &amp; Linear Models</span>
+          </h3>
+          <p>
+            <span class="lang-ja">外部重み <em>w</em> ∈ {0.10, 0.25, 0.40} の三元移入は単調な平衡分散 <em>V</em><sub>eq</sub> = 3.24 → 16.60 → 37.36（比 1.00 : 5.12 : 11.52）を確立。三元融合／Friedkin–Johnsen 則（1.00 : 5.18 : 11.64）とほぼ完全一致し、メンデル型島モデル（MAPE 171.1%）と線形 <em>w</em> 個体置換モデル（MAPE 85.4%）を決定的に棄却する。</span>
+            <span class="lang-en">Ternary introgression at <em>w</em> ∈ {0.10, 0.25, 0.40} yields <em>V</em><sub>eq</sub> = 3.24 → 16.60 → 37.36 (ratios 1.00 : 5.12 : 11.52), matching the quadratic-<em>w</em>² ternary-blending / Friedkin–Johnsen law (1.00 : 5.18 : 11.64) and decisively rejecting Mendelian island (MAPE 171.1%) and linear replacement (85.4%).</span>
+          </p>
+        </article>
+
+        <article class="claim-card c3">
+          <div class="claim-head">
+            <span class="claim-tag">C3 · INTROGRESSION ≠ MUTATION</span>
+          </div>
+          <div class="claim-metric">7.1× V<sub>20</sub> <span style="font-size:0.85rem;font-weight:600;color:var(--text-muted)">yet CLIP Vendi p = 0.44</span></div>
+          <h3>
+            <span class="lang-ja">遺伝子移入は等方ガウス変異と本質的に異なる</span>
+            <span class="lang-en">Introgression Is Structurally Distinct from Gaussian Mutation</span>
+          </h3>
+          <p>
+            <span class="lang-ja">平均二乗変位を厳密一致させたガウス変異（σ* = 1.4023）は、無性生殖（<code>K01</code>）では多様体外へ爆発（<em>V</em><sub>20</sub> ≈ 9.08×10⁴）。二項 Lerp 併用（<code>K02</code>）は (1−<em>w</em>)² 収縮を欠くため <code>C05</code> より 7.1 倍高い遺伝子型分散（115.45 vs. 16.56）を保つが、CLIP 表現型多様度は増えず（1.58 vs. 1.62, <em>p</em> = 0.44）、野生種形態の定着もゼロ（0 vs. 12）。</span>
+            <span class="lang-en">Variance-matched isotropic Gaussian mutation (σ* = 1.4023) either explodes off-manifold under asexual cloning (<code>K01</code>, <em>V</em><sub>20</sub> ≈ 9.08×10⁴) or sustains 7.1× higher genotype variance than <em>w</em>=0.25 flow (<code>K02</code>, 115.45 vs. 16.56) without increasing CLIP diversity (1.58 vs. 1.62, <em>p</em> = 0.44) or establishing wild morphs (0 vs. 12).</span>
+          </p>
+        </article>
+
+        <article class="claim-card c4">
+          <div class="claim-head">
+            <span class="claim-tag">C4 · OPERATOR CAUSALITY</span>
+          </div>
+          <div class="claim-metric">7,707× V<sub>20</sub> <span style="font-size:0.85rem;font-weight:600;color:var(--text-muted)">(K05) · ρ = 0.9334 (K06)</span></div>
+          <h3>
+            <span class="lang-ja">演算子の置換で融合崩壊は完全に消失・回復する</span>
+            <span class="lang-en">Replacing the Operator Eliminates Blending Contraction</span>
+          </h3>
+          <p>
+            <span class="lang-ja">融合を離散的なトークン単位交叉（<code>K05</code>, <em>w</em>=0）に置き換えると分散収縮が消失（ρ<sub>1..10</sub> = 0.9860, <em>V</em><sub>20</sub> = 349.64, ベースラインの 7,707 倍）。また分散保存型外挿（<code>K06</code>, <em>w</em>=0）では Wright–Fisher 浮動の理論率（ρ = 0.9334 vs. 0.9375）がそのまま回復する。</span>
+            <span class="lang-en">Replacing blending with discrete particle token crossover (<code>K05</code>, <em>w</em>=0) eliminates contraction (ρ<sub>1..10</sub> = 0.9860, <em>V</em><sub>20</sub> = 349.64, 7,707× above baseline), while variance-preserving extrapolation (<code>K06</code>, <em>w</em>=0) recovers Wright–Fisher drift (ρ<sub>1..10</sub> = 0.9334 vs. 0.9375).</span>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Theory Explorer -->
+  <section class="alt" id="explorer">
+    <div class="container">
+      <div class="sec-eyebrow">Interactive Explorer</div>
+      <h2 class="sec-title">
+        <span class="lang-ja">インタラクティブ理論シミュレーター（C1 &amp; C2）</span>
+        <span class="lang-en">Interactive Theory Explorer (C1 &amp; C2)</span>
+      </h2>
+      <p class="sec-lead">
+        <span class="lang-ja">集団サイズ <em>N</em> と外部遺伝子流動の重み <em>w</em> をスライダーで動かし、<strong>融合崩壊の減衰曲線（左）</strong>と<strong>3 つの競合平衡モデル＋実測点（右）</strong>の違いをリアルタイムに確認できます。</span>
+        <span class="lang-en">Adjust population size <em>N</em> and external introgression weight <em>w</em> to compare blending decay vs. Wright–Fisher drift (left) and the three competing equilibrium laws against our empirical measurements (right).</span>
+      </p>
+
+      <div class="sim-box">
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <div class="control-group">
+              <label for="slider-n">
+                <span><span class="lang-ja">集団サイズ</span><span class="lang-en">Population Size</span> <em>N</em></span>
+                <output id="out-n">16</output>
+              </label>
+              <input type="range" id="slider-n" min="4" max="64" step="1" value="16" />
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:2px;">
+                <span>N=4</span><span>N=8</span><span>N=16</span><span>N=64</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="slider-w">
+                <span><span class="lang-ja">移入重み</span><span class="lang-en">Introgression Weight</span> <em>w</em></span>
+                <output id="out-w">0.25</output>
+              </label>
+              <input type="range" id="slider-w" min="0.02" max="0.50" step="0.01" value="0.25" />
+              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-muted);margin-top:2px;">
+                <span>0.02</span><span>0.10</span><span>0.25</span><span>0.40</span><span>0.50</span>
+              </div>
+            </div>
+
+            <div class="sim-readout">
+              <div class="readout-item">
+                <div class="readout-label">ρ<sub>blend</sub>(N)</div>
+                <div class="readout-val" id="val-rho-blend">0.4969</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">ρ<sub>WF</sub>(N) = 1−1/N</div>
+                <div class="readout-val" id="val-rho-wf">0.9375</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">M3/M4 V<sub>eq</sub>(w)</div>
+                <div class="readout-val" id="val-veq-m3">16.65</div>
+              </div>
+              <div class="readout-item">
+                <div class="readout-label">V<sub>10</sub> / V<sub>0</sub> (Blend)</div>
+                <div class="readout-val" id="val-v10">0.09%</div>
+              </div>
+            </div>
+
+            <div style="font-size:0.78rem;color:var(--text-muted);line-height:1.55;">
+              <span class="lang-ja">理論式：<code>ρ_blend = (1 - 1/N) × 0.53</code>、<code>V_eq/V_ext = w² / (1 - (1-w)² ρ₀)</code>（<code>V_ext = 191.7</code>）。右図の丸点が実測（<em>w</em> = 0.10, 0.25, 0.40）。</span>
+              <span class="lang-en">Formulas: <code>ρ_blend = (1 - 1/N) × 0.53</code>, <code>V_eq/V_ext = w² / (1 - (1-w)² ρ₀)</code> (<code>V_ext = 191.7</code>). Circles mark empirical <em>n</em>=5 means at <em>w</em> = 0.10, 0.25, 0.40.</span>
+            </div>
+          </div>
+
+          <div class="sim-charts">
+            <div class="chart-panel">
+              <div class="chart-title">
+                <span class="lang-ja">A. 世代ごとの分散残存率 V<sub>t</sub> / V<sub>0</sub>（対数スケール）</span>
+                <span class="lang-en">A. Variance Retention V<sub>t</sub> / V<sub>0</sub> Over Generations (Log)</span>
+              </div>
+              <svg id="svg-c1" viewBox="0 0 340 220" width="100%" height="auto" aria-label="C1 decay chart"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#0f766e"></span>Blending ρ<sub>blend</sub>(N)</span>
+                <span><span class="legend-dot" style="background:#94a3b8"></span>Wright–Fisher ρ<sub>WF</sub>(N)</span>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-title">
+                <span class="lang-ja">B. 平衡分散比 V<sub>eq</sub>(w) / V<sub>eq</sub>(0.10) とモデル識別</span>
+                <span class="lang-en">B. Equilibrium Ratio V<sub>eq</sub>(w) / V<sub>eq</sub>(0.10) &amp; Models</span>
+              </div>
+              <svg id="svg-c2" viewBox="0 0 340 220" width="100%" height="auto" aria-label="C2 model discrimination chart"></svg>
+              <div class="chart-legend">
+                <span><span class="legend-dot" style="background:#4338ca"></span>M3/M4 (w²)</span>
+                <span><span class="legend-dot" style="background:#f59e0b"></span>M2 (Linear w)</span>
+                <span><span class="legend-dot" style="background:#cbd5e1"></span>M1 (Island)</span>
+                <span><span class="legend-dot" style="background:#be123c"></span>Observed (n=5)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Evolution Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="sec-eyebrow">Visual Evidence</div>
+      <h2 class="sec-title">
+        <span class="lang-ja">進化ギャラリー：スプライトの世代変化と系譜木</span>
+        <span class="lang-en">Visual Evolution Gallery: Sprites &amp; Pedigree Trees</span>
+      </h2>
+      <p class="sec-lead">
+        <span class="lang-ja">数値だけでなく、実際に生成されたピクセルアート表現型でも「融合崩壊による均質化（<code>C01</code>）」と「三元遺伝子移入による多様性維持（<code>C05</code>）」の差は一目瞭然に現れる。</span>
+        <span class="lang-en">Beyond Euclidean variance, rendered pixel-art phenotypes visibly contrast homogenization under pure blending (<code>C01</code>) against sustained morphological diversity under ternary gene flow (<code>C05</code>).</span>
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="switchTab('tab-strip', this)">
+          <span class="lang-ja">世代推移ストリップ（Fig. 5）</span>
+          <span class="lang-en">Generation Strip (Fig. 5)</span>
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('tab-pedigree', this)">
+          <span class="lang-ja">20世代 系譜木 DAG（Fig. 6）</span>
+          <span class="lang-en">20-Gen Pedigree DAG (Fig. 6)</span>
+        </button>
+        <button type="button" class="tab-btn" onclick="switchTab('tab-grid', this)">
+          <span class="lang-ja">Gen 20 全条件比較グリッド（Fig. 4）</span>
+          <span class="lang-en">Gen 20 Cross-Condition Grid (Fig. 4)</span>
+        </button>
+      </div>
+
+      <div id="tab-strip" class="tab-panel active">
+        <figure class="figure-card">
+          <img src="figures/fig5_generation_strip_c01_vs_c05.png" alt="Generation strip comparing C01 baseline vs C05 ternary gene flow" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 5.</strong>
+            <span class="lang-ja"><code>C01_baseline</code>（<em>w</em>=0）と <code>C05_flow25_neutral</code>（<em>w</em>=0.25）における世代 0 → 20 のスプライト推移（<code>seed=101</code>）。<code>C01</code> は第 10 世代までにキツネ状の単一形態へ均質化する（<em>V</em><sub>10</sub>=0.39, <em>V</em><sub>20</sub>=0.13）のに対し、<code>C05</code> は 20 世代目でも多様な野生種由来の色彩・輪郭を保ち続ける。</span>
+            <span class="lang-en">Sprite progression from Gen 0 to Gen 20 (<code>seed=101</code>) for <code>C01_baseline</code> (<em>w</em>=0) vs. <code>C05_flow25_neutral</code> (<em>w</em>=0.25). Pure blending visibly homogenizes into fox-like morphs by Gen 10 (<em>V</em><sub>10</sub>=0.39, <em>V</em><sub>20</sub>=0.13), whereas ternary gene flow sustains diverse wild-introgressed morphologies through Gen 20.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div id="tab-pedigree" class="tab-panel">
+        <figure class="figure-card">
+          <img src="figures/fig6_pedigree_tree_c01_vs_c05.png" alt="Pedigree DAG tree comparing C01 and C05" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 6.</strong>
+            <span class="lang-ja">20 世代の祖先系譜 DAG（有向非巡回グラフ）比較。<code>C01</code> では閉じられた創始者プール内の反復平均化により急速に均質化するのに対し、<code>C05</code> では各世代で外部野生種ノードからの遺伝子移入エッジが流入し、系統ごとの形態的分化を維持する。</span>
+            <span class="lang-en">20-generation ancestry pedigree DAG comparison. Closed repeated averaging in <code>C01</code> drives rapid homogenization, while external wild-species introgression edges in <code>C05</code> continuously replenish distinct lineages.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div id="tab-grid" class="tab-panel">
+        <figure class="figure-card">
+          <img src="figures/fig4_qualitative_sprites_grid.png" alt="Qualitative Gen 20 sprite comparison across conditions" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 4.</strong>
+            <span class="lang-ja">第 20 世代における主要条件のスプライト比較。<code>C01</code>（融合崩壊）、<code>C05</code>（三元移入）、<code>K01</code>（無性＋高変異：多様体外ノイズへ崩壊）、<code>K02</code>（Lerp＋高変異：高分散でも視覚的多様性は限定的）、<code>K05</code>（トークン交叉：創始者形質を鮮明に維持）、<code>K06</code>（外挿：崩壊回避）。</span>
+            <span class="lang-en">Gen 20 qualitative sprite grid across conditions: <code>C01</code> (blending collapse), <code>C05</code> (ternary flow), <code>K01</code> (asexual high mutation: off-manifold noise), <code>K02</code> (Lerp + high mutation: high variance without wild morphs), <code>K05</code> (token crossover: sharp trait retention), and <code>K06</code> (extrapolation).</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quantitative Verification -->
+  <section class="alt" id="quantitative">
+    <div class="container">
+      <div class="sec-eyebrow">Quantitative Results</div>
+      <h2 class="sec-title">
+        <span class="lang-ja">定量検証と主要サマリー表</span>
+        <span class="lang-en">Quantitative Results &amp; Summary Table</span>
+      </h2>
+      <p class="sec-lead">
+        <span class="lang-ja">全 96 ランの定量解析から得られた主要指標。アーカイブ付き新奇性選抜（H5）や遠縁ペアリング（<code>C02_outcross</code>）が直感に反してヌルまたは収縮加速（ρ = 0.3864）を示すことも明らかになった。</span>
+        <span class="lang-en">Summary statistics across 96 controlled runs. Notably, archival novelty selection (H5) and outcross pairing (<code>C02_outcross</code>, ρ = 0.3864) yield null or counter-intuitive faster contraction due to centroid pull.</span>
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:2.2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-ja">条件</span><span class="lang-en">Condition</span></th>
+              <th><span class="lang-ja">設定概要</span><span class="lang-en">Setup</span></th>
+              <th class="num">n</th>
+              <th class="num">ρ<sub>1..10</sub></th>
+              <th class="num">V<sub>20</sub> (med)</th>
+              <th class="num">CLIP Vendi</th>
+              <th><span class="lang-ja">主な知見</span><span class="lang-en">Takeaway</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>C01_baseline</code></td>
+              <td>Lerp, w=0, N=16</td>
+              <td class="num">5</td>
+              <td class="num">0.4922</td>
+              <td class="num">0.06</td>
+              <td class="num">1.28</td>
+              <td><span class="lang-ja">理論 0.4969 と一致（融合崩壊）</span><span class="lang-en">Matches 0.4969 theory</span></td>
+            </tr>
+            <tr>
+              <td><code>N64_baseline</code></td>
+              <td>Lerp, w=0, N=64</td>
+              <td class="num">1</td>
+              <td class="num">0.5164</td>
+              <td class="num">0.09</td>
+              <td class="num">1.33</td>
+              <td><span class="lang-ja">理論 0.5217（WF 0.9844 を棄却）</span><span class="lang-en">Matches 0.5217 (rejects WF)</span></td>
+            </tr>
+            <tr>
+              <td><code>C02_outcross</code></td>
+              <td>Lerp, w=0, Outcross</td>
+              <td class="num">5</td>
+              <td class="num">0.3864</td>
+              <td class="num">0.07</td>
+              <td class="num">1.20</td>
+              <td><span class="lang-ja">重心への引き戻しで収縮が加速</span><span class="lang-en">Faster collapse via centroid pull</span></td>
+            </tr>
+            <tr>
+              <td><code>S01_flow10</code></td>
+              <td>Ternary, w=0.10</td>
+              <td class="num">5</td>
+              <td class="num">—</td>
+              <td class="num">3.29</td>
+              <td class="num">1.51</td>
+              <td><span class="lang-ja">V<sub>eq</sub>=3.24 · 比 1.00（M3/M4 基準）</span><span class="lang-en">V<sub>eq</sub>=3.24 · Ratio 1.00 (anchor)</span></td>
+            </tr>
+            <tr class="highlight">
+              <td><code>C05_flow25_neutral</code></td>
+              <td>Ternary, w=0.25</td>
+              <td class="num">5</td>
+              <td class="num">—</td>
+              <td class="num">16.56</td>
+              <td class="num">1.62</td>
+              <td><span class="lang-ja">V<sub>eq</sub>=16.60 · 比 5.12（理論 5.18）</span><span class="lang-en">V<sub>eq</sub>=16.60 · Ratio 5.12 (theory 5.18)</span></td>
+            </tr>
+            <tr>
+              <td><code>S02_flow40</code></td>
+              <td>Ternary, w=0.40</td>
+              <td class="num">5</td>
+              <td class="num">—</td>
+              <td class="num">37.67</td>
+              <td class="num">1.83</td>
+              <td><span class="lang-ja">V<sub>eq</sub>=37.36 · 比 11.52（MAPE 0.42%）</span><span class="lang-en">V<sub>eq</sub>=37.36 · Ratio 11.52 (MAPE 0.42%)</span></td>
+            </tr>
+            <tr>
+              <td><code>K01_asexual_mut</code></td>
+              <td>Clone + σ*=1.4023</td>
+              <td class="num">5</td>
+              <td class="num">—</td>
+              <td class="num">90,766.98</td>
+              <td class="num">2.22</td>
+              <td><span class="lang-ja">多様体外へ爆発（ノイズ崩壊）</span><span class="lang-en">Off-manifold explosion</span></td>
+            </tr>
+            <tr>
+              <td><code>K02_high_mut</code></td>
+              <td>Lerp + σ*=1.4023</td>
+              <td class="num">5</td>
+              <td class="num">—</td>
+              <td class="num">115.45</td>
+              <td class="num">1.58</td>
+              <td><span class="lang-ja">7.1× 分散だが CLIP 増加なし (p=0.44)</span><span class="lang-en">7.1× V₂₀, no CLIP gain (p=0.44)</span></td>
+            </tr>
+            <tr class="highlight">
+              <td><code>K05_token_crossover</code></td>
+              <td>Token Crossover, w=0</td>
+              <td class="num">5</td>
+              <td class="num">0.9860</td>
+              <td class="num">349.64</td>
+              <td class="num">1.76</td>
+              <td><span class="lang-ja">融合収縮が完全消失（7,707×）</span><span class="lang-en">Contraction eliminated (7,707×)</span></td>
+            </tr>
+            <tr>
+              <td><code>K06_extrapolation</code></td>
+              <td>Extrapolation, w=0</td>
+              <td class="num">5</td>
+              <td class="num">0.9334</td>
+              <td class="num">35.17</td>
+              <td class="num">1.44</td>
+              <td><span class="lang-ja">WF 浮動（0.9375）を正確に回復</span><span class="lang-en">Recovers WF drift (0.9375)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="result-block">
+        <figure class="figure-card">
+          <img src="figures/fig1_blending_collapse_and_n_scaling.png" alt="Figure 1: Blending collapse and N scaling" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 1 (C1).</strong>
+            <span class="lang-ja">二項線形補間による遺伝子型分散の指数減衰と集団サイズ <em>N</em> ∈ {8, 16, 64} スケーリング。実測傾きはすべての <em>N</em> で理論曲線 ρ<sub>blend</sub>(<em>N</em>) = (1−1/<em>N</em>)×0.5300 に一致し、Wright–Fisher 浮動（1−1/<em>N</em>）と明確に分離される。</span>
+            <span class="lang-en">Exponential decay of genotype variance under binary Lerp and population-size scaling <em>N</em> ∈ {8, 16, 64}. Empirical decay tracks ρ<sub>blend</sub>(<em>N</em>) = (1−1/<em>N</em>)×0.5300 across an 8× change in <em>N</em>, cleanly separating from Wright–Fisher drift.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="figures/fig2_model_discrimination_c2.png" alt="Figure 2: Model discrimination under ternary gene flow" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 2 (C2).</strong>
+            <span class="lang-ja">三元遺伝子流動下の平衡分散 <em>V</em><sub>eq</sub>(<em>w</em>) と競合 3 モデルの識別。実測比（1.00 : 5.12 : 11.52）はパラメータフリーの二次 <em>w</em>² 則（M3/M4, MAPE 0.42%）とほぼ完全に一致し、M1（171.1%）および M2（85.4%）を棄却する。</span>
+            <span class="lang-en">Equilibrium variance under ternary gene flow and parameter-free model discrimination. Observed ratios (1.00 : 5.12 : 11.52) match the quadratic-<em>w</em>² M3/M4 law (MAPE 0.42%) while rejecting M1 (171.1%) and M2 (85.4%).</span>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="figures/fig3_factorial_and_c3_c4.png" alt="Figure 3: Factorial design and C3/C4 controls" loading="lazy" />
+          <figcaption class="figure-caption">
+            <strong>Figure 3 (C3 &amp; C4).</strong>
+            <span class="lang-ja">2×2×3 要因計画（移入・選抜・ペアリング）および C3 変異対照（<code>K01</code>, <code>K02</code>）・C4 演算子対照（<code>K05</code>, <code>K06</code>）の比較。遺伝子型分散と CLIP 表現型 Vendi スコアの乖離、および演算子置換による崩壊消失を示す。</span>
+            <span class="lang-en">Comparison of the 2×2×3 factorial design alongside C3 mutation controls (<code>K01</code>, <code>K02</code>) and C4 operator controls (<code>K05</code>, <code>K06</code>), demonstrating genotype–phenotype decoupling under Gaussian noise and causal recovery under particle/extrapolative operators.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Protocol & Reproducibility -->
+  <section id="protocol">
+    <div class="container">
+      <div class="sec-eyebrow">Experimental Protocol</div>
+      <h2 class="sec-title">
+        <span class="lang-ja">実験設定・モデル・再現性</span>
+        <span class="lang-en">Experimental Setup &amp; Reproducibility</span>
+      </h2>
+      <p class="sec-lead">
+        <span class="lang-ja">すべてのモデルリビジョン・シード・分析スクリプト・96 ランのメトリクスログを GitHub リポジトリで公開しています。</span>
+        <span class="lang-en">All pinned model revisions, paired random seeds, analysis scripts, and 96-run reproducibility logs are publicly available on GitHub.</span>
+      </p>
+
+      <div class="proto-grid">
+        <div class="proto-card">
+          <h3><span class="lang-ja">凍結モデル構成</span><span class="lang-en">Frozen Models</span></h3>
+          <ul>
+            <li>Generator: <code>Pinkstack/LiliPixel-V1-190M</code> (Flow-Matching Sprite Diffusion, OpenMDW-1.1)</li>
+            <li>Text Encoder: <code>MongoDB/voyage-4-nano</code></li>
+            <li>Phenotype Evaluator: <code>openai/clip-vit-base-patch32</code> (CLIP Vendi Score)</li>
+          </ul>
+        </div>
+
+        <div class="proto-card">
+          <h3><span class="lang-ja">96 ランの内訳</span><span class="lang-en">96 Controlled Runs</span></h3>
+          <ul>
+            <li>2×2×3 Factorial (<code>C01</code>–<code>C12</code>, <em>n</em>=5): 60 runs</li>
+            <li>Introgression Sweep (<code>S01</code>, <code>S02</code>, <em>n</em>=5): 10 runs</li>
+            <li>C3 Mutation Controls (<code>K01</code>, <code>K02</code>, <em>n</em>=5): 10 runs</li>
+            <li>C4 Operator Controls (<code>K05</code>, <code>K06</code>, <em>n</em>=5): 10 runs</li>
+            <li>Slerp / Fitness &amp; N-Scaling (<code>K03</code>–<code>F02</code>, <code>N08</code>/<code>N64</code>): 6 runs</li>
+          </ul>
+        </div>
+
+        <div class="proto-card">
+          <h3><span class="lang-ja">透明性・ライセンス</span><span class="lang-en">Declarations</span></h3>
+          <p>
+            <span class="lang-ja">本研究は外部資金なしの個人研究として実施されました。コード実装・実験自動化・作図・原稿執筆において AI コーディング／ライティング支援ツールを活用しており、全実験結果・統計値・主張の最終責任は著者が負います。</span>
+            <span class="lang-en">Conducted independently without external funding. AI coding and writing assistants were used during implementation, figure generation, and manuscript preparation; the author retains full responsibility for all experiments, numbers, and claims.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section class="alt" id="citation">
+    <div class="container">
+      <div class="sec-eyebrow">Citation</div>
+      <h2 class="sec-title">BibTeX</h2>
+      <p class="sec-lead">
+        <span class="lang-ja">本研究を引用される場合は以下の BibTeX をご利用ください。</span>
+        <span class="lang-en">If you find this work useful, please cite:</span>
+      </p>
+
+      <div class="bibtex-wrap">
+        <button type="button" class="copy-btn" id="copy-bib" onclick="copyBibtex()">Copy</button>
+<pre id="bibtex-text" style="margin:0;">@article{takeshita2026latentgeneflow,
+  title   = {Blending Inheritance and Ternary Introgression in Frozen Diffusion Conditioning Space},
+  author  = {Takeshita, Hirosugu},
+  year    = {2026},
+  month   = {November},
+  note    = {Preprint. Code and 96-run reproducibility logs: https://github.com/fuwasegu/latent-gene-flow}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 0.4rem;">
+        © 2026 Hirosugu Takeshita ·
+        <a href="https://github.com/fuwasegu/latent-gene-flow" target="_blank" rel="noopener">GitHub Repository</a> ·
+        <a href="../paper/main.pdf">English PDF</a> ·
+        <a href="../paper/main_ja.pdf">日本語 PDF</a>
+      </p>
+      <p style="margin:0;font-size:0.78rem;">
+        Built as a standalone static page in <code>docs/index.html</code> (GitHub Pages ready).
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" aria-label="Close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    // Language Switcher
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    // Tabs
+    function switchTab(panelId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Lightbox for all figure images
+    document.querySelectorAll('.figure-card img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox-img').alt = img.alt;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // BibTeX Copy
+    function copyBibtex() {
+      const text = document.getElementById('bibtex-text').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-bib');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 1800);
+      });
+    }
+
+    // Interactive Theory Explorer (C1 & C2)
+    const BETA = 0.5300;
+    const V_EXT = 191.7;
+    const OBS_C2 = [
+      { w: 0.10, ratio: 1.00 },
+      { w: 0.25, ratio: 5.12 },
+      { w: 0.40, ratio: 11.52 }
+    ];
+
+    function m1(w, N) { return (2 * N * w) / (2 * N * w + 1); }
+    function m2(w, rho0) { return w / (1 - (1 - w) * rho0); }
+    function m3(w, rho0) { return (w * w) / (1 - (1 - w) * (1 - w) * rho0); }
+
+    function renderSim() {
+      const N = parseInt(document.getElementById('slider-n').value, 10);
+      const w = parseFloat(document.getElementById('slider-w').value);
+      const rhoWF = 1 - 1 / N;
+      const rhoBlend = rhoWF * BETA;
+      const veqM3 = V_EXT * m3(w, rhoBlend);
+      const v10Pct = Math.pow(rhoBlend, 10) * 100;
+
+      document.getElementById('out-n').textContent = N;
+      document.getElementById('out-w').textContent = w.toFixed(2);
+      document.getElementById('val-rho-blend').textContent = rhoBlend.toFixed(4);
+      document.getElementById('val-rho-wf').textContent = rhoWF.toFixed(4);
+      document.getElementById('val-veq-m3').textContent = veqM3.toFixed(2);
+      document.getElementById('val-v10').textContent = v10Pct < 0.01 ? v10Pct.toExponential(1) + '%' : v10Pct.toFixed(2) + '%';
+
+      drawC1(rhoBlend, rhoWF);
+      drawC2(N, w, rhoBlend);
+    }
+
+    function drawC1(rhoBlend, rhoWF) {
+      const svg = document.getElementById('svg-c1');
+      const W = 340, H = 220, padL = 42, padR = 14, padT = 14, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxGen = 20;
+      const minLog = -5, maxLog = 0;
+
+      const xOf = g => padL + (g / maxGen) * plotW;
+      const yOf = val => {
+        const lv = Math.max(minLog, Math.min(maxLog, Math.log10(Math.max(val, 1e-6))));
+        return padT + ((maxLog - lv) / (maxLog - minLog)) * plotH;
+      };
+
+      let grid = '';
+      for (let e = 0; e >= -5; e--) {
+        const y = yOf(Math.pow(10, e));
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+        grid += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748b">10^${e}</text>`;
+      }
+      for (let g = 0; g <= 20; g += 5) {
+        const x = xOf(g);
+        grid += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#64748b">G${g}</text>`;
+      }
+
+      let ptsBlend = [], ptsWF = [];
+      for (let g = 0; g <= maxGen; g++) {
+        ptsBlend.push(`${xOf(g).toFixed(1)},${yOf(Math.pow(rhoBlend, g)).toFixed(1)}`);
+        ptsWF.push(`${xOf(g).toFixed(1)},${yOf(Math.pow(rhoWF, g)).toFixed(1)}`);
+      }
+
+      svg.innerHTML = `
+        ${grid}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1"/>
+        <polyline fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" points="${ptsWF.join(' ')}"/>
+        <polyline fill="none" stroke="#0f766e" stroke-width="2.6" points="${ptsBlend.join(' ')}"/>
+        <circle cx="${xOf(10)}" cy="${yOf(Math.pow(rhoBlend, 10))}" r="4" fill="#0f766e"/>
+      `;
+    }
+
+    function drawC2(N, wCur, rho0) {
+      const svg = document.getElementById('svg-c2');
+      const W = 340, H = 220, padL = 38, padR = 14, padT = 14, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxW = 0.50, maxY = 18;
+
+      const xOf = w => padL + (w / maxW) * plotW;
+      const yOf = r => padT + (1 - Math.min(r, maxY) / maxY) * plotH;
+
+      const r1_01 = m1(0.10, N), r2_01 = m2(0.10, rho0), r3_01 = m3(0.10, rho0);
+
+      let grid = '';
+      for (let yv = 0; yv <= 15; yv += 5) {
+        const y = yOf(yv);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+        grid += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#64748b">${yv}×</text>`;
+      }
+      [0.10, 0.25, 0.40, 0.50].forEach(wv => {
+        grid += `<text x="${xOf(wv)}" y="${H - 10}" text-anchor="middle" font-size="9" fill="#64748b">${wv.toFixed(2)}</text>`;
+      });
+
+      let p1 = [], p2 = [], p3 = [];
+      for (let i = 2; i <= 50; i++) {
+        const w = i / 100;
+        p1.push(`${xOf(w).toFixed(1)},${yOf(m1(w, N) / r1_01).toFixed(1)}`);
+        p2.push(`${xOf(w).toFixed(1)},${yOf(m2(w, rho0) / r2_01).toFixed(1)}`);
+        p3.push(`${xOf(w).toFixed(1)},${yOf(m3(w, rho0) / r3_01).toFixed(1)}`);
+      }
+
+      const curRatio = m3(wCur, rho0) / r3_01;
+      const obsDots = OBS_C2.map(d =>
+        `<circle cx="${xOf(d.w).toFixed(1)}" cy="${yOf(d.ratio).toFixed(1)}" r="4.5" fill="#be123c" stroke="#ffffff" stroke-width="1.5"/>`
+      ).join('');
+
+      svg.innerHTML = `
+        ${grid}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="${xOf(wCur)}" y1="${padT}" x2="${xOf(wCur)}" y2="${H - padB}" stroke="#4338ca" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <polyline fill="none" stroke="#cbd5e1" stroke-width="2" points="${p1.join(' ')}"/>
+        <polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" points="${p2.join(' ')}"/>
+        <polyline fill="none" stroke="#4338ca" stroke-width="2.6" points="${p3.join(' ')}"/>
+        ${obsDots}
+        <circle cx="${xOf(wCur).toFixed(1)}" cy="${yOf(curRatio).toFixed(1)}" r="5" fill="#4338ca" stroke="#ffffff" stroke-width="1.5"/>
+      `;
+    }
+
+    document.getElementById('slider-n').addEventListener('input', renderSim);
+    document.getElementById('slider-w').addEventListener('input', renderSim);
+    renderSim();
+  </script>
+</body>
+</html>
