@@ -1,9 +1,21 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage{luatexja}
-\usepackage{luatexja-fontspec}
-\setmainjfont{Noto Serif CJK JP}
-\setsansjfont{Noto Sans CJK JP}
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \setmainjfont{Noto Serif CJK JP}
+  \setsansjfont{Noto Sans CJK JP}
+\else
+  \usepackage{xeCJK}
+  \IfFontExistsTF{Hiragino Mincho ProN}{
+    \setCJKmainfont[BoldFont={Hiragino Mincho ProN W6}]{Hiragino Mincho ProN}
+    \setCJKsansfont[BoldFont={Hiragino Kaku Gothic ProN W6}]{Hiragino Kaku Gothic ProN}
+  }{
+    \setCJKmainfont{Noto Serif CJK JP}
+    \setCJKsansfont{Noto Sans CJK JP}
+  }
+\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
