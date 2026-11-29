@@ -184,6 +184,7 @@ $A=0$ の全30要因ラン（6セル $\times$ 5シード）を通じて、遺伝
   \caption{融合崩壊の $N$ スケーリング（\texttt{C01\_baseline}、\texttt{seed=101}）。観測された減衰率 $\rho_{1..10}$ は Wright--Fisher 浮動 $\rho_{\mathrm{WF}}$ ではなく有限 $N$ の融合理論 $\rho_{\mathrm{blend}}$ と一致する。}
   \label{tab:nscaling}
   \small
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{r l r r r r}
     \toprule
     $N$ & $V_0 \to V_5 \to V_{10} \to V_{20}$ & $\rho_{1..10}$（観測） & $\rho_{\mathrm{blend}}$（理論） & $\rho_{\mathrm{WF}}$（浮動） & CLIP Vendi（$t=20$） \\
@@ -192,7 +193,7 @@ $A=0$ の全30要因ラン（6セル $\times$ 5シード）を通じて、遺伝
     16 & $353.4 \to 12.09 \to 0.39 \to 0.13$ & 0.4849 & 0.4969 & 0.9375 & 1.28 \\
     64 & $353.4 \to 8.07 \to 0.47 \to 0.09$ & 0.5164 & 0.5217 & 0.9844 & 1.33 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \begin{figure}[t]
@@ -222,6 +223,7 @@ $w>0$ の全てのランは世代10までに速やかに正の定常平衡へ収
   \caption{$w \in \{0.10, 0.25, 0.40\}$ における平衡分散 $V_{\mathrm{eq}}(w)$ のモデル識別（$n=5$、世代10--20の平均；観測比 $1.00 : 5.12 : 11.52$）。}
   \label{tab:model-disc}
   \small
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{l l r r r}
     \toprule
     モデル & 予測比（$0.10 : 0.25 : 0.40$） & フィットした $V_{\mathrm{ext}}$ & $R^2$ & MAPE (\%) \\
@@ -231,7 +233,7 @@ $w>0$ の全てのランは世代10までに速やかに正の定常平衡へ収
     M2：融合・個体置換 & $1.00 : 2.20 : 3.15$ & 55.2 & 0.8148 & 85.42 \\
     \textbf{M3/M4：三元融合 / Friedkin--Johnsen} & $\mathbf{1.00 : 5.18 : 11.64}$ & \textbf{191.7} & \textbf{1.0000} & \textbf{0.42} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \subsection{C3：構造化された移入 vs.\ 分散一致変異}
@@ -318,6 +320,7 @@ $w=0$ で二項 Lerp を非融合演算子に置き換えることで、崩壊�
   \caption{全18条件の世代20要約（$n=5$、中央値［IQR］）。}
   \label{tab:full18}
   \scriptsize
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{l r r r r r r}
     \toprule
     条件 & $V_{20}$（中央値［IQR］） & Geno Vendi & CLIP Vendi & Color Dist & Wild Share & Dom Share \\
@@ -343,7 +346,7 @@ $w=0$ で二項 Lerp を非融合演算子に置き換えることで、崩壊�
     \texttt{K05\_token\_crossover} & 349.64 [109.53] & 1.87 [0.50] & 1.76 [0.02] & 0.0279 & 0.00 & 0.38 \\
     \texttt{K06\_extrapolation} & 35.17 [129.46] & 1.15 [0.23] & 1.44 [0.22] & 0.0290 & 0.00 & 0.88 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \end{document}

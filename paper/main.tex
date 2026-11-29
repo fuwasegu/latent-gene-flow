@@ -168,6 +168,7 @@ Figure~\ref{fig:c1}B and Table~\ref{tab:nscaling} confirm $N$-invariance across 
   \caption{$N$-scaling of blending collapse (\texttt{C01\_baseline}, \texttt{seed=101}). Observed decay rates $\rho_{1..10}$ match finite-$N$ blending theory $\rho_{\mathrm{blend}}$ rather than Wright--Fisher drift $\rho_{\mathrm{WF}}$.}
   \label{tab:nscaling}
   \small
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{r l r r r r}
     \toprule
     $N$ & $V_0 \to V_5 \to V_{10} \to V_{20}$ & $\rho_{1..10}$ (obs) & $\rho_{\mathrm{blend}}$ (theory) & $\rho_{\mathrm{WF}}$ (drift) & CLIP Vendi ($t=20$) \\
@@ -176,7 +177,7 @@ Figure~\ref{fig:c1}B and Table~\ref{tab:nscaling} confirm $N$-invariance across 
     16 & $353.4 \to 12.09 \to 0.39 \to 0.13$ & 0.4849 & 0.4969 & 0.9375 & 1.28 \\
     64 & $353.4 \to 8.07 \to 0.47 \to 0.09$ & 0.5164 & 0.5217 & 0.9844 & 1.33 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \begin{figure}[t]
@@ -206,6 +207,7 @@ Table~\ref{tab:model-disc} and Figure~\ref{fig:c2}B compare these observations a
   \caption{Model discrimination on equilibrium variance $V_{\mathrm{eq}}(w)$ across $w \in \{0.10, 0.25, 0.40\}$ ($n=5$, gen 10--20 mean; observed ratios $1.00 : 5.12 : 11.52$).}
   \label{tab:model-disc}
   \small
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{l l r r r}
     \toprule
     Model & Predicted Ratios ($0.10 : 0.25 : 0.40$) & Fitted $V_{\mathrm{ext}}$ & $R^2$ & MAPE (\%) \\
@@ -215,7 +217,7 @@ Table~\ref{tab:model-disc} and Figure~\ref{fig:c2}B compare these observations a
     M2: Blending, indiv.\ replacement & $1.00 : 2.20 : 3.15$ & 55.2 & 0.8148 & 85.42 \\
     \textbf{M3/M4: Ternary blend / Friedkin--Johnsen} & $\mathbf{1.00 : 5.18 : 11.64}$ & \textbf{191.7} & \textbf{1.0000} & \textbf{0.42} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \subsection{C3: Structured Introgression vs.\ Variance-Matched Mutation}
@@ -302,6 +304,7 @@ Table~\ref{tab:full18} reports Gen-20 medians and IQRs across all $n=5$ paired s
   \caption{Gen-20 summary across all 18 core conditions ($n=5$, median [IQR]).}
   \label{tab:full18}
   \scriptsize
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{l r r r r r r}
     \toprule
     Condition & $V_{20}$ (med [IQR]) & Geno Vendi & CLIP Vendi & Color Dist & Wild Share & Dom Share \\
@@ -327,7 +330,7 @@ Table~\ref{tab:full18} reports Gen-20 medians and IQRs across all $n=5$ paired s
     \texttt{K05\_token\_crossover} & 349.64 [109.53] & 1.87 [0.50] & 1.76 [0.02] & 0.0279 & 0.00 & 0.38 \\
     \texttt{K06\_extrapolation} & 35.17 [129.46] & 1.15 [0.23] & 1.44 [0.22] & 0.0290 & 0.00 & 0.88 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
 \end{table}
 
 \end{document}
