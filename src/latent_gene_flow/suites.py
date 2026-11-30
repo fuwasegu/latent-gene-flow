@@ -141,6 +141,21 @@ CONDITIONS: dict[str, dict] = {
         "selection": "random",
         "interpolation": "extrapolation",
     },
+    # --- Diploid meiosis controls (Issue #37, follow-up study) ---
+    "K07_meiosis": {
+        "introgression_weight": 0.0,
+        "pairing": "random",
+        "selection": "random",
+        "interpolation": "meiosis",
+        "meiosis_recomb_lambda": 1.0,
+    },
+    "K07_meiosis_norecomb": {
+        "introgression_weight": 0.0,
+        "pairing": "random",
+        "selection": "random",
+        "interpolation": "meiosis",
+        "meiosis_recomb_lambda": 0.0,
+    },
     # --- Alternative founder set (founder dependence check) ---
     "F01_alt_baseline": {
         "founder_set": "alt",
@@ -194,6 +209,7 @@ SUITES: dict[str, list[str]] = {
         "F02_alt_flow25_novelty_arch",
     ],
     "c4_controls": ["K05_token_crossover", "K06_extrapolation"],
+    "k07_meiosis": ["K07_meiosis", "K07_meiosis_norecomb"],
     "all": list(CONDITIONS.keys()),
 }
 

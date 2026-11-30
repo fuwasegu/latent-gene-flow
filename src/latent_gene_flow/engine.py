@@ -13,7 +13,15 @@ import torch
 
 from .chart import render_family_chart
 from .config import ExperimentConfig
-from .genetics import blend, mutate, pooled, pooled_raw
+from .genetics import (
+    blend,
+    diploid_heterozygosity,
+    express_diploid,
+    meiosis_gamete,
+    mutate,
+    pooled,
+    pooled_raw,
+)
 from .model import GenerativeBackend
 
 
@@ -35,6 +43,7 @@ class BreedingEngine:
         self.state_path = self.out_dir / "state.pt"
         self.pedigree_path = self.out_dir / "pedigree.json"
         self.features_path = self.out_dir / "pooled_features.npz"
+        self.diploid_features_path = self.out_dir / "diploid_features.npz"
 
         self.rng = random.Random(config.seed)
         self.seed_counter = config.seed * 10000
@@ -55,7 +64,7 @@ class BreedingEngine:
     def _save_state(self, current: list[str]) -> None:
         cpu_inds = {}
         for cid, ind in self.individuals.items():
-            cpu_inds[cid] = {
+            rec = {
                 "feats": ind["feats"].detach().cpu(),
                 "mask": ind["mask"].detach().cpu(),
                 "gen": ind["gen"],
@@ -68,6 +77,15 @@ class BreedingEngine:
                 "prompt": ind.get("prompt"),
                 "gen_seed": ind.get("gen_seed"),
             }
+            if "hap_a" in ind:
+                rec["hap_a"] = ind["hap_a"].detach().cpu()
+                rec["mask_a"] = ind["mask_a"].detach().cpu()
+                rec["orig_a"] = list(ind["orig_a"])
+                rec["hap_b"] = ind["hap_b"].detach().cpu()
+                rec["mask_b"] = ind["mask_b"].detach().cpu()
+                rec["orig_b"] = list(ind["orig_b"])
+                rec["meiosis"] = ind.get("meiosis")
+            cpu_inds[cid] = rec
         state = {
             "config": self.cfg.to_dict(),
             "individuals": cpu_inds,
@@ -105,6 +123,59 @@ class BreedingEngine:
                 vectors=vecs.astype(np.float32),
                 raw_vectors=raw_vecs.astype(np.float32),
             )
+            if self.cfg.interpolation == "meiosis":
+                hap_a_raw = np.stack(
+                    [
+                        pooled_raw(self.individuals[cid]["hap_a"], self.individuals[cid]["mask_a"])
+                        .detach()
+                        .cpu()
+                        .numpy()
+                        for cid in ids
+                    ]
+                )
+                hap_b_raw = np.stack(
+                    [
+                        pooled_raw(self.individuals[cid]["hap_b"], self.individuals[cid]["mask_b"])
+                        .detach()
+                        .cpu()
+                        .numpy()
+                        for cid in ids
+                    ]
+                )
+                het_dist = np.array(
+                    [
+                        diploid_heterozygosity(
+                            self.individuals[cid]["hap_a"],
+                            self.individuals[cid]["mask_a"],
+                            self.individuals[cid]["hap_b"],
+                            self.individuals[cid]["mask_b"],
+                        )
+                        for cid in ids
+                    ],
+                    dtype=np.float32,
+                )
+                hap_a_orig = np.array([self.individuals[cid]["orig_a"] for cid in ids], dtype=np.int16)
+                hap_b_orig = np.array([self.individuals[cid]["orig_b"] for cid in ids], dtype=np.int16)
+                hap_a_masks = np.stack(
+                    [self.individuals[cid]["mask_a"].detach().cpu().numpy() for cid in ids]
+                ).astype(bool)
+                hap_b_masks = np.stack(
+                    [self.individuals[cid]["mask_b"].detach().cpu().numpy() for cid in ids]
+                ).astype(bool)
+                founder_ids = np.array([fid for fid, _ in self.cfg.resolved_founders()])
+                np.savez_compressed(
+                    self.diploid_features_path,
+                    ids=np.array(ids),
+                    gens=np.array([rec["gen"] for rec in self.pedigree], dtype=np.int32),
+                    hap_a_raw=hap_a_raw.astype(np.float32),
+                    hap_b_raw=hap_b_raw.astype(np.float32),
+                    het_token_dist=het_dist,
+                    hap_a_origins=hap_a_orig,
+                    hap_b_origins=hap_b_orig,
+                    hap_a_masks=hap_a_masks,
+                    hap_b_masks=hap_b_masks,
+                    founder_ids=founder_ids,
+                )
 
     def _load_state(self) -> list[str]:
         st = torch.load(self.state_path, map_location="cpu", weights_only=False)
@@ -112,6 +183,11 @@ class BreedingEngine:
         for cid, ind in st["individuals"].items():
             ind["feats"] = ind["feats"].to(self.device)
             ind["mask"] = ind["mask"].to(self.device)
+            if "hap_a" in ind:
+                ind["hap_a"] = ind["hap_a"].to(self.device)
+                ind["mask_a"] = ind["mask_a"].to(self.device)
+                ind["hap_b"] = ind["hap_b"].to(self.device)
+                ind["mask_b"] = ind["mask_b"].to(self.device)
             self.individuals[cid] = ind
         self.pedigree = list(st["pedigree"])
         self.seed_counter = int(st["seed_counter"])
@@ -191,6 +267,82 @@ class BreedingEngine:
                 else:
                     B = self.individuals[pb]
                 for ci, alpha in enumerate(self.cfg.blend_alphas):
+                    if self.cfg.interpolation == "meiosis":
+                        ga_seed = self._next_seed()
+                        ga_f, ga_m, ga_orig, ga_meta = meiosis_gamete(
+                            A["hap_a"],
+                            A["mask_a"],
+                            A["orig_a"],
+                            A["hap_b"],
+                            A["mask_b"],
+                            A["orig_b"],
+                            self.cfg.meiosis_recomb_lambda,
+                            seed=ga_seed,
+                        )
+                        ga_mut = False
+                        ga_mseed = None
+                        if self.cfg.mutation_sigma > 0.0 and self.rng.random() < self.cfg.mutation_rate:
+                            ga_mseed = self._next_seed()
+                            ga_f = mutate(ga_f, ga_m, self.cfg.mutation_sigma, ga_mseed)
+                            ga_mut = True
+
+                        gb_seed = self._next_seed()
+                        gb_f, gb_m, gb_orig, gb_meta = meiosis_gamete(
+                            B["hap_a"],
+                            B["mask_a"],
+                            B["orig_a"],
+                            B["hap_b"],
+                            B["mask_b"],
+                            B["orig_b"],
+                            self.cfg.meiosis_recomb_lambda,
+                            seed=gb_seed,
+                        )
+                        gb_mut = False
+                        gb_mseed = None
+                        if self.cfg.mutation_sigma > 0.0 and self.rng.random() < self.cfg.mutation_rate:
+                            gb_mseed = self._next_seed()
+                            gb_f = mutate(gb_f, gb_m, self.cfg.mutation_sigma, gb_mseed)
+                            gb_mut = True
+
+                        f, m = express_diploid(ga_f, ga_m, gb_f, gb_m)
+                        meiosis_log = {
+                            "gamete_a": {
+                                "parent": pa,
+                                "seed": ga_seed,
+                                **ga_meta,
+                                "mutated": ga_mut,
+                                "mutation_seed": ga_mseed,
+                            },
+                            "gamete_b": {
+                                "parent": pb,
+                                "seed": gb_seed,
+                                **gb_meta,
+                                "mutated": gb_mut,
+                                "mutation_seed": gb_mseed,
+                            },
+                        }
+                        cand.append(
+                            {
+                                "feats": f,
+                                "mask": m,
+                                "hap_a": ga_f,
+                                "mask_a": ga_m,
+                                "orig_a": ga_orig,
+                                "hap_b": gb_f,
+                                "mask_b": gb_m,
+                                "orig_b": gb_orig,
+                                "meiosis": meiosis_log,
+                                "parents": (pa, pb),
+                                "alpha": 0.5,
+                                "crossover_seed": None,
+                                "mutated": bool(ga_mut or gb_mut),
+                                "mutation_seed": ga_mseed if ga_mseed is not None else gb_mseed,
+                                "wild": None,
+                                "wild_weight": None,
+                            }
+                        )
+                        continue
+
                     xseed = None
                     eff_alpha = float(alpha)
                     if self.cfg.interpolation == "extrapolation":
@@ -229,8 +381,8 @@ class BreedingEngine:
                         }
                     )
 
-        # Apply mutation
-        if self.cfg.mutation_sigma > 0.0 and cand:
+        # Apply mutation (for meiosis, background mutation is applied per gamete above)
+        if self.cfg.mutation_sigma > 0.0 and cand and self.cfg.interpolation != "meiosis":
             if self.cfg.mutation_mode == "fixed_one":
                 mi = self.rng.randrange(len(cand))
                 mseed = self._next_seed()
@@ -344,24 +496,60 @@ class BreedingEngine:
         else:
             start_gen = 1
             feats_list, mask_list, seeds = [], [], []
-            for fid, prompt in founders:
+            for f_idx, (fid, prompt) in enumerate(founders):
                 f, m = self.backend.encode_one(prompt + self.cfg.suffix)
                 gseed = self._next_seed()
-                self.individuals[fid] = {
-                    "feats": f,
-                    "mask": m,
-                    "gen": 0,
-                    "parents": None,
-                    "alpha": None,
-                    "mutated": False,
-                    "mutation_seed": None,
-                    "wild": None,
-                    "wild_weight": None,
-                    "prompt": prompt,
-                    "gen_seed": gseed,
-                }
-                feats_list.append(f)
-                mask_list.append(m)
+                if self.cfg.interpolation == "meiosis":
+                    hap_a, mask_a = f, m
+                    hb_seed = self._next_seed()
+                    hap_b = mutate(f, m, self.cfg.mutation_sigma, hb_seed)
+                    mask_b = m.clone()
+                    L = int(f.shape[0])
+                    orig_a = [f_idx] * L
+                    orig_b = [f_idx] * L
+                    expr_f, expr_m = express_diploid(hap_a, mask_a, hap_b, mask_b)
+                    self.individuals[fid] = {
+                        "feats": expr_f,
+                        "mask": expr_m,
+                        "hap_a": hap_a,
+                        "mask_a": mask_a,
+                        "orig_a": orig_a,
+                        "hap_b": hap_b,
+                        "mask_b": mask_b,
+                        "orig_b": orig_b,
+                        "meiosis": {
+                            "hap_a_init": "original",
+                            "hap_b_init": "mutated",
+                            "hap_b_mutation_seed": hb_seed,
+                        },
+                        "gen": 0,
+                        "parents": None,
+                        "alpha": None,
+                        "mutated": False,
+                        "mutation_seed": None,
+                        "wild": None,
+                        "wild_weight": None,
+                        "prompt": prompt,
+                        "gen_seed": gseed,
+                    }
+                    feats_list.append(expr_f)
+                    mask_list.append(expr_m)
+                else:
+                    self.individuals[fid] = {
+                        "feats": f,
+                        "mask": m,
+                        "gen": 0,
+                        "parents": None,
+                        "alpha": None,
+                        "mutated": False,
+                        "mutation_seed": None,
+                        "wild": None,
+                        "wild_weight": None,
+                        "prompt": prompt,
+                        "gen_seed": gseed,
+                    }
+                    feats_list.append(f)
+                    mask_list.append(m)
                 seeds.append(gseed)
 
             if self.cfg.save_sprites:
@@ -372,20 +560,21 @@ class BreedingEngine:
                     im.save(self.sprites_dir / f"{fid}.png")
 
             for fid, prompt in founders:
-                self.pedigree.append(
-                    {
-                        "id": fid,
-                        "gen": 0,
-                        "parents": None,
-                        "alpha": None,
-                        "mutated": False,
-                        "mutation_seed": None,
-                        "wild": None,
-                        "wild_weight": None,
-                        "prompt": prompt,
-                        "gen_seed": self.individuals[fid]["gen_seed"],
-                    }
-                )
+                ped_rec: dict[str, Any] = {
+                    "id": fid,
+                    "gen": 0,
+                    "parents": None,
+                    "alpha": None,
+                    "mutated": False,
+                    "mutation_seed": None,
+                    "wild": None,
+                    "wild_weight": None,
+                    "prompt": prompt,
+                    "gen_seed": self.individuals[fid]["gen_seed"],
+                }
+                if "meiosis" in self.individuals[fid]:
+                    ped_rec["meiosis"] = self.individuals[fid]["meiosis"]
+                self.pedigree.append(ped_rec)
             current = [fid for fid, _ in founders]
             self._save_state(current)
             if verbose:
@@ -410,7 +599,7 @@ class BreedingEngine:
                 ch = cand[idx]
                 cid = f"G{g}-{k + 1:02d}"
                 gseed = self._next_seed()
-                self.individuals[cid] = {
+                ind_rec: dict[str, Any] = {
                     "feats": ch["feats"],
                     "mask": ch["mask"],
                     "gen": g,
@@ -424,6 +613,15 @@ class BreedingEngine:
                     "prompt": None,
                     "gen_seed": gseed,
                 }
+                if "hap_a" in ch:
+                    ind_rec["hap_a"] = ch["hap_a"]
+                    ind_rec["mask_a"] = ch["mask_a"]
+                    ind_rec["orig_a"] = ch["orig_a"]
+                    ind_rec["hap_b"] = ch["hap_b"]
+                    ind_rec["mask_b"] = ch["mask_b"]
+                    ind_rec["orig_b"] = ch["orig_b"]
+                    ind_rec["meiosis"] = ch["meiosis"]
+                self.individuals[cid] = ind_rec
                 feats_list.append(ch["feats"])
                 mask_list.append(ch["mask"])
                 seeds.append(gseed)
@@ -438,21 +636,22 @@ class BreedingEngine:
 
             for cid in meta:
                 ind = self.individuals[cid]
-                self.pedigree.append(
-                    {
-                        "id": cid,
-                        "gen": g,
-                        "parents": list(ind["parents"]),
-                        "alpha": ind["alpha"],
-                        "crossover_seed": ind.get("crossover_seed"),
-                        "mutated": ind["mutated"],
-                        "mutation_seed": ind["mutation_seed"],
-                        "wild": ind["wild"],
-                        "wild_weight": ind["wild_weight"],
-                        "prompt": None,
-                        "gen_seed": ind["gen_seed"],
-                    }
-                )
+                ped_rec = {
+                    "id": cid,
+                    "gen": g,
+                    "parents": list(ind["parents"]),
+                    "alpha": ind["alpha"],
+                    "crossover_seed": ind.get("crossover_seed"),
+                    "mutated": ind["mutated"],
+                    "mutation_seed": ind["mutation_seed"],
+                    "wild": ind["wild"],
+                    "wild_weight": ind["wild_weight"],
+                    "prompt": None,
+                    "gen_seed": ind["gen_seed"],
+                }
+                if "meiosis" in ind:
+                    ped_rec["meiosis"] = ind["meiosis"]
+                self.pedigree.append(ped_rec)
 
             current = meta
             self._save_state(current)
