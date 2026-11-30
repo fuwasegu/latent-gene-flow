@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from typing import Any, Sequence
+
+import numpy as np
 import torch
 import torch.nn.functional as F
 
@@ -133,3 +136,101 @@ def mutate(
     scale = f.std()
     mask_f = m.to(dtype=f.dtype).unsqueeze(-1)
     return f + (sigma * scale) * noise * mask_f
+
+
+def meiosis_gamete(
+    hap_a: torch.Tensor,
+    mask_a: torch.Tensor,
+    orig_a: Sequence[int],
+    hap_b: torch.Tensor,
+    mask_b: torch.Tensor,
+    orig_b: Sequence[int],
+    recomb_lambda: float,
+    seed: int,
+) -> tuple[torch.Tensor, torch.Tensor, list[int], dict[str, Any]]:
+    """Form one haploid gamete from a diploid parent via meiosis (Issue #37, K07).
+
+    1. Choose starting template haplotype (H_a or H_b) uniformly at random.
+    2. Place k ~ Poisson(recomb_lambda) crossover breakpoints uniformly on the
+       L - 1 internal token boundaries (1 .. L - 1). Each breakpoint switches
+       the active template haplotype (crossing-over).
+    3. Return the resulting haplotype tensor, mask, per-token founder origins,
+       and recombination metadata.
+    """
+    L = int(hap_a.shape[0])
+    rng = np.random.default_rng(int(seed))
+    init_hap = int(rng.integers(0, 2))
+    k = int(rng.poisson(recomb_lambda)) if recomb_lambda > 0.0 and L > 1 else 0
+    breakpoints = sorted(int(x) for x in rng.integers(1, L, size=k)) if k > 0 else []
+
+    # Build per-token template selector (False -> H_a, True -> H_b)
+    use_b: list[bool] = []
+    cur = init_hap
+    bp_idx = 0
+    n_bp = len(breakpoints)
+    for t in range(L):
+        while bp_idx < n_bp and breakpoints[bp_idx] == t:
+            cur = 1 - cur
+            bp_idx += 1
+        use_b.append(cur == 1)
+
+    choose_b = torch.tensor(use_b, dtype=torch.bool, device=hap_a.device)
+    g_f = torch.where(choose_b.unsqueeze(-1), hap_b, hap_a)
+    g_m = torch.where(choose_b, mask_b, mask_a)
+    g_orig = [int(orig_b[t]) if use_b[t] else int(orig_a[t]) for t in range(L)]
+
+    if not g_m.any():
+        if init_hap == 0:
+            g_f, g_m, g_orig = hap_a.clone(), mask_a.clone(), [int(x) for x in orig_a]
+        else:
+            g_f, g_m, g_orig = hap_b.clone(), mask_b.clone(), [int(x) for x in orig_b]
+
+    meta = {
+        "init_hap": init_hap,
+        "n_crossovers": len(breakpoints),
+        "breakpoints": breakpoints,
+    }
+    return g_f, g_m, g_orig, meta
+
+
+def express_diploid(
+    hap_a: torch.Tensor,
+    mask_a: torch.Tensor,
+    hap_b: torch.Tensor,
+    mask_b: torch.Tensor,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Additive diploid expression G_expr = (H_a + H_b) / 2 on union mask."""
+    return blend_lerp(hap_a, mask_a, hap_b, mask_b, 0.5)
+
+
+def diploid_heterozygosity(
+    hap_a: torch.Tensor,
+    mask_a: torch.Tensor,
+    hap_b: torch.Tensor,
+    mask_b: torch.Tensor,
+) -> float:
+    """Mean per-token L2 distance between a diploid individual's two haplotypes."""
+    union = mask_a | mask_b
+    if not union.any():
+        return 0.0
+    diff = hap_a[union].float() - hap_b[union].float()
+    return float(diff.norm(dim=-1).mean().item())
+
+
+def ancestry_block_lengths(origins: Sequence[int]) -> list[int]:
+    """Run-length encoding of contiguous same-founder blocks along a chromosome."""
+    if not origins:
+        return []
+    lengths: list[int] = []
+    cur = int(origins[0])
+    run = 1
+    for x in origins[1:]:
+        xi = int(x)
+        if xi == cur:
+            run += 1
+        else:
+            lengths.append(run)
+            cur = xi
+            run = 1
+    lengths.append(run)
+    return lengths

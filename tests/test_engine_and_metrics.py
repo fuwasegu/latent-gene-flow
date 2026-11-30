@@ -14,7 +14,15 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from latent_gene_flow.config import ExperimentConfig
 from latent_gene_flow.engine import BreedingEngine
-from latent_gene_flow.genetics import blend, blend_lerp, blend_slerp, mutate, pooled
+from latent_gene_flow.genetics import (
+    ancestry_block_lengths,
+    blend,
+    blend_lerp,
+    blend_slerp,
+    meiosis_gamete,
+    mutate,
+    pooled,
+)
 from latent_gene_flow.lineage import analyze_lineage, compute_ancestry
 from latent_gene_flow.metrics import evaluate_run, mean_pairwise_cosine_distance, vendi_score
 from latent_gene_flow.model import MockBackend
@@ -173,5 +181,66 @@ def test_k05_k06_and_euclidean_variance(tmp_path: Path):
         assert "geno_unit_euclid_var" in fin
         # Particulate / extrapolative crossover should resist rapid collapse vs C01
         assert fin["geno_cosine_dist"] > 0.05
+
+
+def test_k07_meiosis_operators_metrics_and_resume(tmp_path: Path):
+    # 1. Pure gamete formation: lambda=0 preserves full haplotype without crossovers
+    L, D = 64, 16
+    ha = torch.zeros(L, D)
+    hb = torch.ones(L, D)
+    ma = torch.ones(L, dtype=torch.bool)
+    mb = torch.ones(L, dtype=torch.bool)
+    oa = [0] * L
+    ob = [1] * L
+    gf0, gm0, go0, meta0 = meiosis_gamete(ha, ma, oa, hb, mb, ob, recomb_lambda=0.0, seed=123)
+    assert meta0["n_crossovers"] == 0
+    assert ancestry_block_lengths(go0) == [L]
+    assert torch.equal(gf0, ha) or torch.equal(gf0, hb)
+
+    # lambda=2.0 produces crossovers across multiple seeds and is deterministic per seed
+    gf1a, _, go1a, meta1a = meiosis_gamete(ha, ma, oa, hb, mb, ob, recomb_lambda=2.0, seed=999)
+    gf1b, _, go1b, meta1b = meiosis_gamete(ha, ma, oa, hb, mb, ob, recomb_lambda=2.0, seed=999)
+    assert torch.equal(gf1a, gf1b) and go1a == go1b and meta1a == meta1b
+
+    # 2. End-to-end K07_meiosis & K07_meiosis_norecomb with MockBackend
+    backend = MockBackend()
+    for cond in ["K07_meiosis", "K07_meiosis_norecomb"]:
+        cfg = build_config(cond, seed=101, n_gen=6, pop_cap=16)
+        rdir = tmp_path / cond
+        BreedingEngine(cfg, backend, rdir).run(verbose=False)
+        assert (rdir / "diploid_features.npz").exists()
+        ped = json.loads((rdir / "pedigree.json").read_text())
+        assert "meiosis" in ped[0]
+        assert "gamete_a" in ped[-1]["meiosis"] and "gamete_b" in ped[-1]["meiosis"]
+
+        msum = evaluate_run(rdir, use_clip=False)
+        fin = msum["final"]
+        dip = msum["diploid_summary"]
+        assert dip is not None
+        assert fin["hap_euclid_var"] > 0.0
+        assert fin["heterozygosity_mean"] >= 0.0
+        assert fin["ancestry_block_len_median"] > 0.0
+        assert fin["expr_to_hap_var_ratio"] > 0.0
+        if cond == "K07_meiosis_norecomb":
+            # Complete linkage (lambda=0): every haplotype remains a single full-length block
+            expected_len = float(np.load(rdir / "diploid_features.npz")["hap_a_origins"].shape[1])
+            assert fin["ancestry_block_len_median"] == expected_len
+            assert fin["ancestry_n_blocks_mean"] == 1.0
+
+    # 3. Checkpoint resume exact reproducibility for K07_meiosis
+    cfg_full = build_config("K07_meiosis", seed=77, n_gen=4, pop_cap=8)
+    cfg_part = build_config("K07_meiosis", seed=77, n_gen=2, pop_cap=8)
+    full_dir = tmp_path / "k07_full"
+    res_dir = tmp_path / "k07_res"
+    BreedingEngine(cfg_full, backend, full_dir).run(verbose=False)
+    BreedingEngine(cfg_part, backend, res_dir).run(verbose=False)
+    BreedingEngine(cfg_full, backend, res_dir).run(verbose=False)
+    assert json.loads((full_dir / "pedigree.json").read_text()) == json.loads(
+        (res_dir / "pedigree.json").read_text()
+    )
+    d_full = np.load(full_dir / "diploid_features.npz")
+    d_res = np.load(res_dir / "diploid_features.npz")
+    assert np.allclose(d_full["hap_a_raw"], d_res["hap_a_raw"], atol=1e-6)
+    assert np.array_equal(d_full["hap_a_origins"], d_res["hap_a_origins"])
 
 

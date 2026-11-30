@@ -77,8 +77,9 @@ class ExperimentConfig:
 
     # Controls
     reproduction: Literal["sexual", "asexual"] = "sexual"
-    interpolation: Literal["lerp", "slerp", "token_crossover", "extrapolation"] = "lerp"
+    interpolation: Literal["lerp", "slerp", "token_crossover", "extrapolation", "meiosis"] = "lerp"
     extrapolation_range: list[float] = field(default_factory=lambda: [-0.3660254, 1.3660254])
+    meiosis_recomb_lambda: float = 1.0  # Poisson mean crossover count per meiosis (K07)
 
     # Mutation
     mutation_mode: Literal["probabilistic", "fixed_one"] = "probabilistic"
@@ -124,8 +125,10 @@ class ExperimentConfig:
             raise ValueError(f"Invalid selection: {self.selection}")
         if self.reproduction not in ("sexual", "asexual"):
             raise ValueError(f"Invalid reproduction: {self.reproduction}")
-        if self.interpolation not in ("lerp", "slerp", "token_crossover", "extrapolation"):
+        if self.interpolation not in ("lerp", "slerp", "token_crossover", "extrapolation", "meiosis"):
             raise ValueError(f"Invalid interpolation: {self.interpolation}")
+        if self.meiosis_recomb_lambda < 0.0:
+            raise ValueError("meiosis_recomb_lambda must be >= 0.0")
         if self.mutation_mode not in ("probabilistic", "fixed_one"):
             raise ValueError(f"Invalid mutation_mode: {self.mutation_mode}")
         if self.novelty_k < 1:

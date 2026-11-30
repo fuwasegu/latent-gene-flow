@@ -10,6 +10,7 @@ from typing import Any
 import numpy as np
 from PIL import Image
 
+from .genetics import ancestry_block_lengths
 from .lineage import analyze_lineage
 
 
@@ -180,6 +181,68 @@ def evaluate_run(
                 rows_by_gen[g]["geno_euclid_var"] = vt_raw
                 rows_by_gen[g]["geno_centroid_norm"] = r_raw
 
+    # 2b. Diploid / meiosis metrics (Issue #37, K07): haplotype pool variance,
+    # heterozygosity, and ancestry block-length distribution.
+    diploid_path = run_dir / "diploid_features.npz"
+    diploid_summary: dict[str, Any] | None = None
+    if diploid_path.exists():
+        ddata = np.load(diploid_path)
+        d_gens = ddata["gens"]
+        hap_a_raw = ddata["hap_a_raw"]
+        hap_b_raw = ddata["hap_b_raw"]
+        het_dist = ddata["het_token_dist"]
+        hap_a_orig = ddata["hap_a_origins"]
+        hap_b_orig = ddata["hap_b_origins"]
+        ratio_by_gen_diploid: dict[int, float] = {}
+        for g in sorted(rows_by_gen):
+            mg = d_gens == g
+            if not np.any(mg):
+                continue
+            H_raw = np.concatenate([hap_a_raw[mg], hap_b_raw[mg]], axis=0)
+            hap_v, hap_r = euclidean_variance_and_centroid_norm(H_raw)
+            rows_by_gen[g]["hap_euclid_var"] = hap_v
+            rows_by_gen[g]["hap_centroid_norm"] = hap_r
+            expr_v = rows_by_gen[g].get("geno_euclid_var")
+            if expr_v is not None and np.isfinite(hap_v) and hap_v > 0.0:
+                ratio = float(expr_v / hap_v)
+            else:
+                ratio = float("nan")
+            rows_by_gen[g]["expr_to_hap_var_ratio"] = ratio
+            ratio_by_gen_diploid[int(g)] = ratio
+
+            het_g = het_dist[mg]
+            rows_by_gen[g]["heterozygosity_mean"] = float(np.mean(het_g))
+            rows_by_gen[g]["heterozygosity_median"] = float(np.median(het_g))
+
+            all_block_lens: list[int] = []
+            n_blocks_list: list[int] = []
+            for row_orig in np.concatenate([hap_a_orig[mg], hap_b_orig[mg]], axis=0):
+                bl = ancestry_block_lengths(row_orig.tolist())
+                all_block_lens.extend(bl)
+                n_blocks_list.append(len(bl))
+            if all_block_lens:
+                arr_bl = np.asarray(all_block_lens, dtype=np.float64)
+                rows_by_gen[g]["ancestry_block_len_median"] = float(np.median(arr_bl))
+                rows_by_gen[g]["ancestry_block_len_mean"] = float(np.mean(arr_bl))
+                rows_by_gen[g]["ancestry_block_len_iqr"] = float(
+                    np.percentile(arr_bl, 75) - np.percentile(arr_bl, 25)
+                )
+                rows_by_gen[g]["ancestry_n_blocks_mean"] = float(np.mean(n_blocks_list))
+
+        final_g_dip = max(rows_by_gen)
+        fin_row = rows_by_gen[final_g_dip]
+        diploid_summary = {
+            "final_hap_euclid_var": fin_row.get("hap_euclid_var"),
+            "final_expr_to_hap_var_ratio": fin_row.get("expr_to_hap_var_ratio"),
+            "final_heterozygosity_mean": fin_row.get("heterozygosity_mean"),
+            "final_heterozygosity_median": fin_row.get("heterozygosity_median"),
+            "final_ancestry_block_len_median": fin_row.get("ancestry_block_len_median"),
+            "final_ancestry_block_len_mean": fin_row.get("ancestry_block_len_mean"),
+            "final_ancestry_block_len_iqr": fin_row.get("ancestry_block_len_iqr"),
+            "final_ancestry_n_blocks_mean": fin_row.get("ancestry_n_blocks_mean"),
+            "expr_to_hap_var_ratio_by_gen": ratio_by_gen_diploid,
+        }
+
     # 3. Phenotype color histogram diversity
     gens_paths: dict[int, list[Path]] = {}
     for rec in pedigree:
@@ -302,6 +365,7 @@ def evaluate_run(
         "established_wild_species": lineage_res["established_wild_species"],
         "final_clip_zero_shot": final_zero_shot,
         "clip_zero_shot_by_gen": clip_zero_shot_by_gen,
+        "diploid_summary": diploid_summary,
     }
     (run_dir / "summary_metrics.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
