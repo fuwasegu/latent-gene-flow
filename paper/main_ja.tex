@@ -92,13 +92,13 @@
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig0_concept_mechanism.pdf}
-  \caption{\textbf{凍結した条件付け空間における交配系の全体構成。}凍結した \texttt{voyage-4-nano} から得た両親のテキスト条件付けテンソル（$G_1, G_2 \in \mathbb{R}^{64 \times 2048}$）を、二項 Lerp（$w=0$、C1）、12種の外部野生プールとの三元移入（$w>0$、C2）、または非融合対照（\texttt{K05} トークン交叉／\texttt{K06} 外挿、C4）によって再結合し、重みを一切更新しない凍結フロー・マッチング生成器（\texttt{LiliPixel-V1-190M}）でレンダリングして $t=1\dots 20$ 世代にわたり反復する。}
+  \caption{\textbf{凍結した条件付け空間における交配系の全体構成。}凍結した \texttt{voyage-4-nano} から得た両親のテキスト条件付けテンソル（$G_1, G_2 \in \mathbb{R}^{96 \times 2048}$）を、二項 Lerp（$w=0$、C1）、12種の外部野生プールとの三元移入（$w>0$、C2）、または非融合対照（\texttt{K05} トークン交叉／\texttt{K06} 外挿、C4）によって再結合し、重みを一切更新しない凍結フロー・マッチング生成器（\texttt{LiliPixel-V1-190M}）でレンダリングして $t=1\dots 20$ 世代にわたり反復する。}
   \label{fig:concept}
 \end{figure}
 
 \subsection{凍結した条件付け空間における交配系}
 
-図~\ref{fig:concept} に交配パイプラインの全体像を示す。凍結したフロー・マッチング方式のスプライト生成器 \texttt{Pinkstack/LiliPixel-V1-190M}（191M パラメータ、$32\times 32$ RGBA 出力、推論30ステップ、ガイダンス $3.0$、固定コミット \texttt{cd635bfd}）と、凍結したテキストエンコーダ \texttt{MongoDB/voyage-4-nano}（固定コミット \texttt{587d8d6d}）を用いる。エンコーダは各プロンプトを条件付けテンソル $G \in \mathbb{R}^{L \times D}$（$L=64$ トークン、$D=2048$）と二値アテンションマスク $M \in \{0,1\}^L$ へ写像する。
+図~\ref{fig:concept} に交配パイプラインの全体像を示す。凍結したフロー・マッチング方式のスプライト生成器 \texttt{Pinkstack/LiliPixel-V1-190M}（191M パラメータ、$32\times 32$ RGBA 出力、推論30ステップ、ガイダンス $3.0$、固定コミット \texttt{cd635bfd}）と、凍結したテキストエンコーダ \texttt{MongoDB/voyage-4-nano}（固定コミット \texttt{587d8d6d}）を用いる。エンコーダは各プロンプトを条件付けテンソル $G \in \mathbb{R}^{L \times D}$（固定パディング長 $L=96$ トークン、$D=2048$；始祖プロンプトの活性トークンは 5--7）と二値アテンションマスク $M \in \{0,1\}^L$ へ写像する。
 
 各ランは世代 $t=0$ において6つの始祖種から始まる（始祖セットA：\emph{cute green dragon}、\emph{blue slime monster}、\emph{red fox}、\emph{white owl}、\emph{purple mushroom creature}、\emph{yellow chick bird}。始祖セットBは \emph{brown bear} や \emph{pink turtle} を含む互いに素な6種に置き換えた頑健性確認用）。各世代 $t=1,\dots,20$ では、親を $\lfloor N_t / 2 \rfloor$ 組のペアに組み（$N_t$ が奇数の場合はランダムな1個体を落とす）、各ペアが混合比 $\alpha \in \{0.35, 0.50, 0.65\}$ で3体の子を作り、候補プールを選抜規則により集団上限 $N=16$ まで削る。
 
@@ -117,7 +117,7 @@
 特に指定しない限り、背景ガウス変異を確率 $p_{\mathrm{mut}}=0.10$、スケール $\sigma_{\mathrm{mut}}=0.15$（各ゲノムのテンソル標準偏差に対する相対値）で適用する。主張 C3 と C4 を検証するため、5つの特殊演算子を定義する：
 \begin{itemize}
   \item \textbf{分散一致変異（\texttt{K01\_asexual\_mut}、\texttt{K02\_high\_mut}）：}実物の \texttt{voyage-4-nano} 埋め込みを用い、$w$ 重み付き三元移入の平均二乗変位と単位ガウス変異の平均二乗変位を等しくすることで $\sigma^*$ を実測較正した：$\sigma^* = 0.9101$（$w=0.10$）、$\mathbf{1.4023}$（$w=0.25$）、$2.0199$（$w=0.40$）。\texttt{K01}（無性クローン＋変異）と \texttt{K02}（二項 Lerp ＋変異）はともに $w=0$、$p_{\mathrm{mut}}=1.0$、$\sigma_{\mathrm{mut}}=\sigma^*=1.4023$ とする。
-  \item \textbf{粒子型トークン交叉（\texttt{K05\_token\_crossover}）：}$L=64$ の各トークンスロットで、子は親1または親2のトークンベクトル全体を確率 $0.5$ で独立に継承する（$w=0$、標準の背景変異 $0.10 / \sigma=0.15$）。
+  \item \textbf{粒子型トークン交叉（\texttt{K05\_token\_crossover}）：}$L=96$ の各トークンスロットで、子は親1または親2のトークンベクトル全体を確率 $0.5$ で独立に継承する（$w=0$、標準の背景変異 $0.10 / \sigma=0.15$）。
   \item \textbf{分散保存型外挿（\texttt{K06\_extrapolation}）：}$\mathbb{E}[\alpha^2 + (1-\alpha)^2] = 1$ となるよう $\alpha \sim \mathrm{Uniform}(-0.366, 1.366)$ とする二項線形結合で、融合収縮を相殺する（$w=0$、背景変異 $0.10 / \sigma=0.15$）。
   \item \textbf{球面補間（\texttt{K03\_slerp\_baseline}、\texttt{K04\_slerp\_flow25}）：}重なる活性トークン上でのトークン単位 Slerp で、\citet{kumada2026diffusion} に合わせた。
 \end{itemize}
