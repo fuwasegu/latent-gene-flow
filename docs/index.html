@@ -642,6 +642,7 @@
         <span>Latent Gene Flow</span>
       </a>
       <nav class="nav-links" aria-label="Section navigation">
+        <a href="#easy"><span class="lang-ja">やさしい解説</span><span class="lang-en">Easy Guide</span></a>
         <a href="#findings"><span class="lang-ja">主要結果</span><span class="lang-en">Findings</span></a>
         <a href="#explorer"><span class="lang-ja">理論シミュレーター</span><span class="lang-en">Theory Explorer</span></a>
         <a href="#gallery"><span class="lang-ja">進化ギャラリー</span><span class="lang-en">Visual Gallery</span></a>
@@ -715,6 +716,128 @@
           <span class="lang-en"><strong>Overview:</strong> Iterating binary linear interpolation (Lerp) in a frozen flow-matching sprite generator (<code>LiliPixel-V1-190M</code> / <code>voyage-4-nano</code>) reproduces pure blending inheritance, halving genotype variance every generation (left). Adding continuous ternary introgression with external weight <em>w</em> establishes a monotonic non-trivial equilibrium governed by a quadratic-<em>w</em>² law (right). Click any figure to zoom.</span>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- Easy Guide (plain-language explainer) -->
+  <style>
+    .ez-wrap { max-width: 860px; margin: 0 auto; padding: 56px 20px 8px; }
+    .ez-eyebrow { color: #0f766e; font-weight: 700; letter-spacing: .12em; font-size: 13px; text-transform: uppercase; margin-bottom: 10px; }
+    .ez-title { font-size: clamp(24px, 4.4vw, 36px); line-height: 1.45; font-weight: 800; margin: 0 0 18px; }
+    .ez-lead { font-size: 17px; line-height: 1.9; color: #374151; }
+    .ez-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px; padding: 20px 24px; margin: 28px 0; }
+    .ez-box h3 { margin: 0 0 12px; font-size: 17px; }
+    .ez-box li { line-height: 1.85; margin: 6px 0; }
+    .ez-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 22px 0 8px; }
+    .ez-step { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; line-height: 1.7; font-size: 15px; }
+    .ez-step b { display: block; color: #0f766e; margin-bottom: 4px; }
+    .ez-h { font-size: 21px; font-weight: 800; margin: 38px 0 10px; line-height: 1.5; }
+    .ez-p { line-height: 1.9; color: #374151; font-size: 16px; }
+    .ez-fig { margin: 18px 0; }
+    .ez-fig img { width: 100%; border-radius: 12px; border: 1px solid #e5e7eb; }
+    .ez-cap { font-size: 13.5px; color: #6b7280; line-height: 1.7; margin-top: 8px; }
+    .ez-glossary { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 18px 24px; margin: 30px 0 10px; }
+    .ez-glossary dt { font-weight: 700; margin-top: 8px; }
+    .ez-glossary dd { margin: 2px 0 8px 0; line-height: 1.8; color: #374151; }
+    .ez-toplink { display: inline-block; margin-top: 14px; font-size: 14px; }
+  </style>
+  <section id="easy">
+    <div class="ez-wrap">
+      <div class="ez-eyebrow"><span class="lang-ja">やさしい解説</span><span class="lang-en">Easy Guide</span></div>
+      <h2 class="ez-title">
+        <span class="lang-ja">AIモンスターを“交配”させ続けるとどうなるか、96回の実験で確かめたら「混ぜるだけだと全員そっくりになる」ことが判明</span>
+        <span class="lang-en">We bred AI monsters for 20 generations in 96 experiments — and found that just mixing them makes everyone look the same</span>
+      </h2>
+      <p class="ez-lead">
+        <span class="lang-ja">絵を描くAIには、絵の「設計図」にあたる数値の並びがあります。この研究では、モンスター2匹の設計図を混ぜて子どもを作り、それを20世代くり返したらどうなるかを、条件を変えた96回の実験で確かめました。やったことは生物の「交配」とそっくりで、出てきた結果も生物学の教科書どおりでした。</span>
+        <span class="lang-en">An image-generating AI turns text into a list of numbers — a “blueprint” for the picture. We mixed the blueprints of two monsters to make a child, repeated that for 20 generations, and ran 96 controlled experiments to see what happens. It works exactly like breeding animals — and the results follow the biology textbook.</span>
+      </p>
+
+      <div class="ez-box">
+        <h3><span class="lang-ja">結論：4つのことが分かりました</span><span class="lang-en">The four findings, in plain words</span></h3>
+        <ul>
+          <li><span class="lang-ja"><strong>混ぜるだけだと全員そっくりになる。</strong>バラつきは1世代ごとにほぼ半分ずつ消えていきます。</span><span class="lang-en"><strong>Just mixing makes everyone identical.</strong> Variety halves every generation.</span></li>
+          <li><span class="lang-ja"><strong>外から新しい種を混ぜると、バラつきが保たれる。</strong>混ぜる割合とバラつきの釣り合いには、きれいな法則がありました。</span><span class="lang-en"><strong>Mixing in outside species keeps the variety.</strong> The balance follows a clean mathematical law.</span></li>
+          <li><span class="lang-ja"><strong>突然変異（ランダムなノイズ）では代わりにならない。</strong>量は増えても、新しい形は根づきません。</span><span class="lang-en"><strong>Random mutation is no substitute.</strong> It adds noise, but new forms never take hold.</span></li>
+          <li><span class="lang-ja"><strong>原因は「混ぜ方」そのもの。</strong>混ぜる代わりに「部品ごとに受け継ぐ」方式に変えると、崩壊しません。</span><span class="lang-en"><strong>The mixing method itself is the cause.</strong> Inheriting part-by-part instead of blending avoids the collapse.</span></li>
+        </ul>
+      </div>
+
+      <h3 class="ez-h"><span class="lang-ja">実験の流れ</span><span class="lang-en">How the experiment works</span></h3>
+      <div class="ez-steps">
+        <div class="ez-step"><b>手順1</b><span class="lang-ja">最初の6種（ドラゴン、スライム、キツネ、フクロウ、キノコ、ヒヨコ）の設計図を用意する</span><span class="lang-en">Start with 6 founder species (dragon, slime, fox, owl, mushroom, chick)</span></div>
+        <div class="ez-step"><b>手順2</b><span class="lang-ja">2匹の設計図を混ぜて子どもを3体作る（絵の具を混ぜるイメージ）</span><span class="lang-en">Mix two blueprints to make 3 children — like mixing paints</span></div>
+        <div class="ez-step"><b>手順3</b><span class="lang-ja">子ども同士でさらに交配し、20世代くり返す</span><span class="lang-en">Breed the children among themselves for 20 generations</span></div>
+        <div class="ez-step"><b>手順4</b><span class="lang-ja">各世代で「みんなのバラつき具合」を測る</span><span class="lang-en">Measure how varied the population is at each generation</span></div>
+      </div>
+
+      <h3 class="ez-h"><span class="lang-ja">結果1：混ぜ続けると、全員が「平均の顔」になる</span><span class="lang-en">Result 1: Keep mixing, and everyone becomes “the average face”</span></h3>
+      <p class="ez-p">
+        <span class="lang-ja">赤と青の絵の具を混ぜると紫になり、そこにまた別の色を混ぜ続けると、だんだん濁った色に寄っていきます。設計図でも同じことが起きました。バラつきは1世代ごとにほぼ半分に減り（実測では元の0.4922倍）、その減り方は理論の予測（0.4969倍）とほぼぴったり一致しました。集団を8匹から64匹に増やしても、崩壊の速さは変わりませんでした。</span>
+        <span class="lang-en">Like paints mixing toward mud, the blueprints converge to the average. Variety fell to 0.4922× per generation — almost exactly the theoretical prediction of 0.4969×. Making the population 8× larger did not slow the collapse.</span>
+      </p>
+      <figure class="ez-fig">
+        <img src="figures/fig1_blending_collapse_and_n_scaling.png" alt="Blending collapse curves" loading="lazy" />
+        <div class="ez-cap"><span class="lang-ja">▲ これは何の図？ 世代が進むにつれてバラつき（縦軸）が右肩下がりに消えていく様子。線がほぼ一直線に下がっているのが「毎世代きっちり半分になる」証拠です。</span><span class="lang-en">▲ What am I looking at? Variety (vertical axis) vanishing generation by generation, in an almost straight line — the signature of exact halving.</span></div>
+      </figure>
+      <figure class="ez-fig">
+        <img src="figures/fig5_generation_strip_c01_vs_c05.png" alt="Generation strip C01 vs C05" loading="lazy" />
+        <div class="ez-cap"><span class="lang-ja">▲ これは何の図？ 上の段が「身内だけで交配」（第20世代では似た顔ばかり）、下の段が「外の種を混ぜた場合」（最後までバラバラ）の顔ぶれの変化です。</span><span class="lang-en">▲ Top row: inbreeding only — by generation 20 the faces have converged. Bottom row: with outside species mixed in — still varied at the end.</span></div>
+      </figure>
+
+      <h3 class="ez-h"><span class="lang-ja">結果2：外の血を入れると、バラつきは釣り合って残る</span><span class="lang-en">Result 2: Fresh blood from outside keeps the variety — at a predictable level</span></h3>
+      <p class="ez-p">
+        <span class="lang-ja">各世代で、集団の外にいる野生種の設計図を割合 <em>w</em> だけ混ぜると、バラつきは消えずに一定の量で釣り合いました。釣り合いの量は <em>w</em> の2乗に比例するという法則どおりで、予測との誤差はわずか0.42%。一方、「島に移住者がやってくる」タイプの別のモデルでは誤差が171.1%もあり、こちらは違うとはっきりしました。</span>
+        <span class="lang-en">Mixing in a wild species at rate <em>w</em> each generation stops the collapse at a stable level. That level grows with the square of <em>w</em> — prediction error just 0.42%. A competing “island migration” model was off by 171.1% and is ruled out.</span>
+      </p>
+      <figure class="ez-fig">
+        <img src="figures/fig2_model_discrimination_c2.png" alt="Model discrimination for the equilibrium law" loading="lazy" />
+        <div class="ez-cap"><span class="lang-ja">▲ これは何の図？ 2つの理論モデルのうち、どちらが実測に合うかの対決。勝った方（誤差0.42%）の点はほぼ直線に乗り、負けた方（誤差171.1%）は大きく外れています。</span><span class="lang-en">▲ Two theories compete against the measurements. The winner (0.42% error) sits on the line; the loser (171.1%) misses badly.</span></div>
+      </figure>
+
+      <h3 class="ez-h"><span class="lang-ja">結果3：突然変異では代わりにならない</span><span class="lang-en">Result 3: Mutation alone cannot replace fresh blood</span></h3>
+      <p class="ez-p">
+        <span class="lang-ja">「ランダムなノイズ（突然変異）を足せば多様になるのでは？」も試しました。量をぴったり合わせた強い突然変異（強さ σ*=1.4023）でも、バラつきの「量」は増えるのに、外から来たような新しい形が根づくことはありませんでした（新しい形の定着：突然変異 0件、外の種を混ぜた場合 12件）。ノイズは形を壊すだけで、新しい形は連れてこないのです。</span>
+        <span class="lang-en">We also tried random noise (“mutation”), carefully calibrated (σ*=1.4023) to match the amount of variety. The amount went up, but no genuinely new form ever established itself — 0 establishments for mutation vs 12 for outside mixing. Noise breaks shapes; it does not bring new ones.</span>
+      </p>
+      <figure class="ez-fig">
+        <img src="figures/fig4_qualitative_sprites_grid.png" alt="Sprite gallery across conditions" loading="lazy" />
+        <div class="ez-cap"><span class="lang-ja">▲ これは何の図？ 条件ごとの第20世代の顔ぶれ。突然変異だけの行は崩れた形が目立ち、外の種を混ぜた行は最後までいろんな姿が残っています。</span><span class="lang-en">▲ Faces at generation 20 for each condition. Mutation-only rows show distorted shapes; the outside-mixing row stays diverse.</span></div>
+      </figure>
+
+      <h3 class="ez-h"><span class="lang-ja">結果4：犯人は「混ぜ方」だった</span><span class="lang-en">Result 4: The culprit is the blending itself</span></h3>
+      <p class="ez-p">
+        <span class="lang-ja">最後に、混ぜ方そのものを変えてみました。設計図を平均する代わりに、「部品ごとに、どちらの親から受け継ぐか選ぶ」方式（交叉）にすると、崩壊は起きず、多様性は平均方式の7,707倍も残りました。つまり問題は交配そのものではなく、「平均してしまう」ことにあったわけです。</span>
+        <span class="lang-en">Finally we changed the mixing method itself: instead of averaging the blueprints, inherit each part from one parent or the other (crossover). The collapse disappeared — 7,707× more diversity remained. The problem was never breeding; it was averaging.</span>
+      </p>
+      <figure class="ez-fig">
+        <img src="figures/fig3_factorial_and_c3_c4.png" alt="Factorial results and operator comparison" loading="lazy" />
+        <div class="ez-cap"><span class="lang-ja">▲ これは何の図？ 条件の組み合わせを総当たりで比べた結果と、混ぜ方の比較。交叉に変えた条件だけが突出して多様性を保っています。</span><span class="lang-en">▲ The full factorial comparison plus the operator test. Only the crossover condition stands out as preserving diversity.</span></div>
+      </figure>
+
+      <h3 class="ez-h"><span class="lang-ja">家系図で見ると</span><span class="lang-en">Seen as a family tree</span></h3>
+      <figure class="ez-fig">
+        <img src="figures/fig6_pedigree_tree_c01_vs_c05.png" alt="Pedigree trees C01 vs C05" loading="lazy" />
+        <div class="ez-cap"><span class="lang-ja">▲ これは何の図？ 誰と誰の子どもが誰か、という家系図。左（身内だけ）は世代が進むと色がそろっていき、右（外の種を混ぜた場合）は最後までカラフルなままです。</span><span class="lang-en">▲ The pedigree: who is whose child. On the left (inbreeding) the colors converge; on the right (outside mixing) they stay colorful to the end.</span></div>
+      </figure>
+
+      <p class="ez-p">
+        <span class="lang-ja">この結果は、「AI同士を混ぜて世代を重ねる仕組み」を作るときの設計指針になります。たとえばモンスター育成ゲームで交配をくり返すと、放っておけば全員そっくりになる。そうならないためには、外から新しい種を入れ続けるか、混ぜ方そのものを工夫する必要がある——それが数字で裏づけられました。詳しい数値と検証は、この下の専門版に続きます。</span>
+        <span class="lang-en">These results are a design guide for any system that breeds AI outputs across generations — for example a monster-raising game. Left alone, repeated blending makes everyone identical; to avoid that, keep bringing in outside species, or change how inheritance works. The full technical version continues below.</span>
+      </p>
+      <a class="ez-toplink" href="#findings"><span class="lang-ja">↓ 専門版（主要結果）へ</span><span class="lang-en">↓ To the technical version (Findings)</span></a>
+
+      <div class="ez-glossary">
+        <h3 style="margin:0 0 6px;font-size:16px;"><span class="lang-ja">用語ミニ辞典</span><span class="lang-en">Mini glossary</span></h3>
+        <dl style="margin:0;">
+          <dt><span class="lang-ja">埋め込み（設計図）</span><span class="lang-en">Embedding (“blueprint”)</span></dt>
+          <dd><span class="lang-ja">AIが絵を描くときの元になる数値の並び。交配はこの数値を混ぜることで行います。</span><span class="lang-en">The list of numbers an AI uses to draw a picture. Breeding = mixing these numbers.</span></dd>
+          <dt><span class="lang-ja">遺伝子分散（バラつき）</span><span class="lang-en">Variance (“variety”)</span></dt>
+          <dd><span class="lang-ja">集団のみんながどれだけ互いに違うかの量。</span><span class="lang-en">How different the members of the population are from each other.</span></dd>
+          <dt><span class="lang-ja">移入（外の血）</span><span class="lang-en">Introgression (“fresh blood”)</span></dt>
+          <dd><span class="lang-ja">集団の外にいる種の設計図を、交配のときに混ぜること。</span><span class="lang-en">Mixing in the blueprint of a species from outside the population.</span></dd>
+        </dl>
+      </div>
     </div>
   </section>
 
