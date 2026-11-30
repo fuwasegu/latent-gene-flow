@@ -429,11 +429,11 @@ def make_fig0() -> None:
         # Column 1: Parents + Wild Pool
         add_box(0.10, 3.45, 1.98, 1.12, "", "", fc="#EFF6FF", ec=OI["blue"])
         ax.text(0.82, 4.26, "Parent 1 ($G_1$)", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#0F172A", zorder=3)
-        ax.text(0.82, 3.78, "voyage-4-nano\n$64\\times 2048$ tensor", ha="center", va="center", fontsize=6.2, color="#334155", zorder=3)
+        ax.text(0.82, 3.78, "voyage-4-nano\n$96\\times 2048$ tensor", ha="center", va="center", fontsize=6.2, color="#334155", zorder=3)
 
         add_box(0.10, 2.02, 1.98, 1.12, "", "", fc="#EFF6FF", ec=OI["blue"])
         ax.text(0.82, 2.83, "Parent 2 ($G_2$)", ha="center", va="center", fontsize=7.4, fontweight="bold", color="#0F172A", zorder=3)
-        ax.text(0.82, 2.35, "voyage-4-nano\n$64\\times 2048$ tensor", ha="center", va="center", fontsize=6.2, color="#334155", zorder=3)
+        ax.text(0.82, 2.35, "voyage-4-nano\n$96\\times 2048$ tensor", ha="center", va="center", fontsize=6.2, color="#334155", zorder=3)
 
         add_box(0.10, 0.35, 1.98, 1.25, "External Wild Pool", "12 wild species ($G_{\\mathrm{wild}}$)\ninjected at weight $w$",
                 fc="#ECFDF5", ec=OI["green"], ls="--", title_color="#065F46", title_y=0.74)
