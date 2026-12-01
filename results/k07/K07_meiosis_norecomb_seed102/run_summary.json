@@ -1,0 +1,9 @@
+{
+  "name": "K07_meiosis_norecomb",
+  "seed": 102,
+  "n_individuals": 315,
+  "n_gen": 20,
+  "elapsed_sec": 611.68,
+  "out_dir": "/content/runs/k07/K07_meiosis_norecomb_seed102",
+  "chart_path": "/content/runs/k07/K07_meiosis_norecomb_seed102/chart.png"
+}

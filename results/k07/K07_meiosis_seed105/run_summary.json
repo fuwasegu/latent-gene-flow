@@ -1,0 +1,9 @@
+{
+  "name": "K07_meiosis",
+  "seed": 105,
+  "n_individuals": 315,
+  "n_gen": 20,
+  "elapsed_sec": 608.57,
+  "out_dir": "/content/runs/k07/K07_meiosis_seed105",
+  "chart_path": "/content/runs/k07/K07_meiosis_seed105/chart.png"
+}

@@ -1,0 +1,311 @@
+{
+  "run_dir": "/content/runs/k07/K07_meiosis_seed103",
+  "n_generations": 20,
+  "gen0": {
+    "gen": 0,
+    "n": 6,
+    "founder_alive": 6,
+    "founder_effective_n": 6.0,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.791759469228055,
+    "lineage_effective_n": 6.0,
+    "lineage_hhi": 0.16666666666666666,
+    "dominant_lineage": "F1",
+    "dominant_lineage_share": 0.16666666666666666,
+    "dominant_count_lineage": "F1",
+    "dominant_count_frac": 0.16666666666666666,
+    "geno_cosine_dist": 0.26500480579247576,
+    "geno_vendi": 2.3803951177539653,
+    "geno_unit_euclid_var": 0.220837350044754,
+    "geno_unit_centroid_norm": 0.8827019335886404,
+    "geno_euclid_var": 356.75829932765623,
+    "geno_centroid_norm": 35.26803661189443,
+    "hap_euclid_var": 360.5164414359436,
+    "hap_centroid_norm": 35.26803660646926,
+    "expr_to_hap_var_ratio": 0.9895756706869773,
+    "heterozygosity_mean": 9.253561973571777,
+    "heterozygosity_median": 9.538613319396973,
+    "ancestry_block_len_median": 96.0,
+    "ancestry_block_len_mean": 96.0,
+    "ancestry_block_len_iqr": 0.0,
+    "ancestry_n_blocks_mean": 1.0,
+    "pheno_color_dist": 0.05609001507806921,
+    "pheno_color_vendi": 1.293931712500512,
+    "pheno_clip_dist": 0.14818587910025172,
+    "pheno_clip_vendi": 1.7594001026864934,
+    "pheno_clip_dom_morph": "cute green dragon",
+    "pheno_clip_dom_share": 0.16666666666666666,
+    "pheno_clip_morph_hhi": 0.16666666666666666,
+    "pheno_clip_morph_entropy": 1.791759469228055
+  },
+  "final": {
+    "gen": 20,
+    "n": 16,
+    "founder_alive": 6,
+    "founder_effective_n": 5.7733338131987955,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.7532496975837502,
+    "lineage_effective_n": 5.7733338131987955,
+    "lineage_hhi": 0.17897498227414133,
+    "dominant_lineage": "F5",
+    "dominant_lineage_share": 0.21797627210617065,
+    "dominant_count_lineage": "F5",
+    "dominant_count_frac": 1.0,
+    "geno_cosine_dist": 0.08958924428963277,
+    "geno_vendi": 1.4680589757435119,
+    "geno_unit_euclid_var": 0.08398991576207357,
+    "geno_unit_centroid_norm": 0.9570841591943561,
+    "geno_euclid_var": 153.0836937482966,
+    "geno_centroid_norm": 37.62996686732917,
+    "hap_euclid_var": 326.15331540973256,
+    "hap_centroid_norm": 38.461798665088615,
+    "expr_to_hap_var_ratio": 0.4693611455581375,
+    "heterozygosity_mean": 56.05988311767578,
+    "heterozygosity_median": 44.50677490234375,
+    "ancestry_block_len_median": 5.0,
+    "ancestry_block_len_mean": 6.181086519114688,
+    "ancestry_block_len_iqr": 7.0,
+    "ancestry_n_blocks_mean": 15.53125,
+    "pheno_color_dist": 0.03143391996011291,
+    "pheno_color_vendi": 1.196314527381862,
+    "pheno_clip_dist": 0.12230673231754607,
+    "pheno_clip_vendi": 1.7500008227050599,
+    "pheno_clip_dom_asymmetry": 0.35701687976951185,
+    "pheno_clip_parent_dist_ratio": 1.4483017097464195,
+    "pheno_clip_dom_morph": "white owl",
+    "pheno_clip_dom_share": 0.4375,
+    "pheno_clip_morph_hhi": 0.296875,
+    "pheno_clip_morph_entropy": 1.3686896376228384
+  },
+  "founder_extinction_gen": {
+    "F1": null,
+    "F2": null,
+    "F3": null,
+    "F4": null,
+    "F5": null,
+    "F6": null
+  },
+  "final_shares": {
+    "F3": 0.1742168664932251,
+    "F2": 0.1742168664932251,
+    "F5": 0.21797627210617065,
+    "F1": 0.21797627210617065,
+    "F4": 0.10780686140060425,
+    "F6": 0.10780686140060425
+  },
+  "established_wild_species": [],
+  "final_clip_zero_shot": {
+    "white owl": 7,
+    "blue slime monster": 4,
+    "purple mushroom monster": 3,
+    "one-eyed eyeball monster": 1,
+    "yellow chick bird": 1
+  },
+  "clip_zero_shot_by_gen": {
+    "0": {
+      "cute green dragon": 1,
+      "blue slime monster": 1,
+      "red fox": 1,
+      "white owl": 1,
+      "purple mushroom monster": 1,
+      "yellow chick bird": 1
+    },
+    "1": {
+      "bat creature": 3,
+      "frog monster": 2,
+      "white owl": 2,
+      "cactus monster": 1,
+      "yellow chick bird": 1
+    },
+    "2": {
+      "white owl": 2,
+      "yellow chick bird": 2,
+      "frog monster": 2,
+      "blue slime monster": 2,
+      "red fox": 2,
+      "cute green dragon": 1,
+      "bat creature": 1
+    },
+    "3": {
+      "blue slime monster": 6,
+      "red fox": 4,
+      "cute green dragon": 1,
+      "frog monster": 1,
+      "robot cat": 1,
+      "purple mushroom monster": 1,
+      "white owl": 1,
+      "yellow chick bird": 1
+    },
+    "4": {
+      "blue slime monster": 6,
+      "red fox": 3,
+      "yellow chick bird": 3,
+      "white owl": 2,
+      "purple mushroom monster": 1,
+      "frog monster": 1
+    },
+    "5": {
+      "blue slime monster": 6,
+      "cute green dragon": 3,
+      "robot cat": 3,
+      "purple mushroom monster": 1,
+      "yellow chick bird": 1,
+      "red fox": 1,
+      "white owl": 1
+    },
+    "6": {
+      "blue slime monster": 6,
+      "white owl": 5,
+      "red fox": 2,
+      "frog monster": 2,
+      "bat creature": 1
+    },
+    "7": {
+      "white owl": 5,
+      "blue slime monster": 4,
+      "frog monster": 3,
+      "red fox": 1,
+      "cute green dragon": 1,
+      "yellow chick bird": 1,
+      "octopus monster": 1
+    },
+    "8": {
+      "blue slime monster": 6,
+      "cute green dragon": 4,
+      "robot cat": 2,
+      "white owl": 2,
+      "red fox": 1,
+      "frog monster": 1
+    },
+    "9": {
+      "blue slime monster": 6,
+      "cute green dragon": 4,
+      "white owl": 3,
+      "purple mushroom monster": 1,
+      "robot cat": 1,
+      "cactus monster": 1
+    },
+    "10": {
+      "blue slime monster": 6,
+      "white owl": 3,
+      "frog monster": 2,
+      "cute green dragon": 2,
+      "robot cat": 1,
+      "jellyfish monster": 1,
+      "purple mushroom monster": 1
+    },
+    "11": {
+      "blue slime monster": 6,
+      "white owl": 4,
+      "robot cat": 3,
+      "cactus monster": 1,
+      "frog monster": 1,
+      "jellyfish monster": 1
+    },
+    "12": {
+      "robot cat": 3,
+      "white owl": 3,
+      "blue slime monster": 3,
+      "purple mushroom monster": 2,
+      "yellow chick bird": 1,
+      "cute green dragon": 1,
+      "red fox": 1,
+      "octopus monster": 1,
+      "jellyfish monster": 1
+    },
+    "13": {
+      "white owl": 4,
+      "cute green dragon": 3,
+      "blue slime monster": 2,
+      "robot cat": 2,
+      "frog monster": 1,
+      "yellow chick bird": 1,
+      "red fox": 1,
+      "purple mushroom monster": 1,
+      "jellyfish monster": 1
+    },
+    "14": {
+      "white owl": 6,
+      "blue slime monster": 4,
+      "frog monster": 2,
+      "robot cat": 2,
+      "purple mushroom monster": 1,
+      "yellow chick bird": 1
+    },
+    "15": {
+      "white owl": 7,
+      "blue slime monster": 4,
+      "purple mushroom monster": 2,
+      "frog monster": 1,
+      "robot cat": 1,
+      "yellow chick bird": 1
+    },
+    "16": {
+      "blue slime monster": 5,
+      "frog monster": 4,
+      "white owl": 4,
+      "purple mushroom monster": 2,
+      "red fox": 1
+    },
+    "17": {
+      "white owl": 7,
+      "purple mushroom monster": 4,
+      "blue slime monster": 4,
+      "yellow chick bird": 1
+    },
+    "18": {
+      "white owl": 6,
+      "blue slime monster": 4,
+      "purple mushroom monster": 4,
+      "yellow chick bird": 2
+    },
+    "19": {
+      "white owl": 9,
+      "blue slime monster": 3,
+      "yellow chick bird": 2,
+      "purple mushroom monster": 2
+    },
+    "20": {
+      "white owl": 7,
+      "blue slime monster": 4,
+      "purple mushroom monster": 3,
+      "one-eyed eyeball monster": 1,
+      "yellow chick bird": 1
+    }
+  },
+  "diploid_summary": {
+    "final_hap_euclid_var": 326.15331540973256,
+    "final_expr_to_hap_var_ratio": 0.4693611455581375,
+    "final_heterozygosity_mean": 56.05988311767578,
+    "final_heterozygosity_median": 44.50677490234375,
+    "final_ancestry_block_len_median": 5.0,
+    "final_ancestry_block_len_mean": 6.181086519114688,
+    "final_ancestry_block_len_iqr": 7.0,
+    "final_ancestry_n_blocks_mean": 15.53125,
+    "expr_to_hap_var_ratio_by_gen": {
+      "0": 0.9895756706869773,
+      "1": 0.3938964702049051,
+      "2": 0.4903942588489958,
+      "3": 0.3628550594752425,
+      "4": 0.3645550657986691,
+      "5": 0.49039348853199716,
+      "6": 0.3355877157971989,
+      "7": 0.35007536526580924,
+      "8": 0.45259645901182877,
+      "9": 0.49005380943864124,
+      "10": 0.45936823027459406,
+      "11": 0.3852902421087704,
+      "12": 0.5494132347594819,
+      "13": 0.4467308776277948,
+      "14": 0.44962601278997366,
+      "15": 0.3701604779577663,
+      "16": 0.41108655215840717,
+      "17": 0.3752123636635369,
+      "18": 0.5181951030360976,
+      "19": 0.36221341892660414,
+      "20": 0.4693611455581375
+    }
+  }
+}
