@@ -1,0 +1,299 @@
+{
+  "run_dir": "/content/runs/k07/K07_meiosis_norecomb_seed105",
+  "n_generations": 20,
+  "gen0": {
+    "gen": 0,
+    "n": 6,
+    "founder_alive": 6,
+    "founder_effective_n": 6.0,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.791759469228055,
+    "lineage_effective_n": 6.0,
+    "lineage_hhi": 0.16666666666666666,
+    "dominant_lineage": "F1",
+    "dominant_lineage_share": 0.16666666666666666,
+    "dominant_count_lineage": "F1",
+    "dominant_count_frac": 0.16666666666666666,
+    "geno_cosine_dist": 0.2645004308778144,
+    "geno_vendi": 2.3774987510901573,
+    "geno_unit_euclid_var": 0.22041702556247622,
+    "geno_unit_centroid_norm": 0.8829399603139954,
+    "geno_euclid_var": 356.540935049477,
+    "geno_centroid_norm": 35.29692497993181,
+    "hap_euclid_var": 360.3363142416797,
+    "hap_centroid_norm": 35.296924993906835,
+    "expr_to_hap_var_ratio": 0.9894671199038321,
+    "heterozygosity_mean": 9.247295379638672,
+    "heterozygosity_median": 9.595184326171875,
+    "ancestry_block_len_median": 96.0,
+    "ancestry_block_len_mean": 96.0,
+    "ancestry_block_len_iqr": 0.0,
+    "ancestry_n_blocks_mean": 1.0,
+    "pheno_color_dist": 0.03946462430167297,
+    "pheno_color_vendi": 1.2121672102703243,
+    "pheno_clip_dist": 0.17798278255259947,
+    "pheno_clip_vendi": 1.9061838459174218,
+    "pheno_clip_dom_morph": "cute green dragon",
+    "pheno_clip_dom_share": 0.16666666666666666,
+    "pheno_clip_morph_hhi": 0.16666666666666666,
+    "pheno_clip_morph_entropy": 1.791759469228055
+  },
+  "final": {
+    "gen": 20,
+    "n": 16,
+    "founder_alive": 6,
+    "founder_effective_n": 5.952834458588753,
+    "wild_share_mean": 0,
+    "wild_species_present": 0,
+    "lineage_entropy": 1.783867485719551,
+    "lineage_effective_n": 5.952834458588753,
+    "lineage_hhi": 0.16929171074751537,
+    "dominant_lineage": "F6",
+    "dominant_lineage_share": 0.19258135557174683,
+    "dominant_count_lineage": "F6",
+    "dominant_count_frac": 1.0,
+    "geno_cosine_dist": 0.07717760750714553,
+    "geno_vendi": 1.372604839564174,
+    "geno_unit_euclid_var": 0.07235400771292413,
+    "geno_unit_centroid_norm": 0.9631438085749152,
+    "geno_euclid_var": 103.78959967998745,
+    "geno_centroid_norm": 35.97071368816851,
+    "hap_euclid_var": 196.15782050721455,
+    "hap_centroid_norm": 36.51538806110058,
+    "expr_to_hap_var_ratio": 0.5291127287793765,
+    "heterozygosity_mean": 43.76392364501953,
+    "heterozygosity_median": 18.50511360168457,
+    "ancestry_block_len_median": 96.0,
+    "ancestry_block_len_mean": 96.0,
+    "ancestry_block_len_iqr": 0.0,
+    "ancestry_n_blocks_mean": 1.0,
+    "pheno_color_dist": 0.023554878118473677,
+    "pheno_color_vendi": 1.1521895382890566,
+    "pheno_clip_dist": 0.09607571103107015,
+    "pheno_clip_vendi": 1.6055238512054328,
+    "pheno_clip_dom_asymmetry": 0.30765392183360657,
+    "pheno_clip_parent_dist_ratio": 1.2615979750742272,
+    "pheno_clip_dom_morph": "blue slime monster",
+    "pheno_clip_dom_share": 0.6875,
+    "pheno_clip_morph_hhi": 0.5078125,
+    "pheno_clip_morph_entropy": 0.9507489270509151
+  },
+  "founder_extinction_gen": {
+    "F1": null,
+    "F2": null,
+    "F3": null,
+    "F4": null,
+    "F5": null,
+    "F6": null
+  },
+  "final_shares": {
+    "F6": 0.19258135557174683,
+    "F2": 0.19258135557174683,
+    "F3": 0.14135688543319702,
+    "F5": 0.14135688543319702,
+    "F4": 0.16606175899505615,
+    "F1": 0.16606175899505615
+  },
+  "established_wild_species": [],
+  "final_clip_zero_shot": {
+    "blue slime monster": 11,
+    "frog monster": 2,
+    "yellow chick bird": 2,
+    "cute green dragon": 1
+  },
+  "clip_zero_shot_by_gen": {
+    "0": {
+      "cute green dragon": 1,
+      "blue slime monster": 1,
+      "red fox": 1,
+      "white owl": 1,
+      "purple mushroom monster": 1,
+      "yellow chick bird": 1
+    },
+    "1": {
+      "red fox": 3,
+      "blue slime monster": 2,
+      "robot cat": 2,
+      "yellow chick bird": 1,
+      "white owl": 1
+    },
+    "2": {
+      "yellow chick bird": 4,
+      "blue slime monster": 3,
+      "red fox": 2,
+      "cute green dragon": 1,
+      "bat creature": 1,
+      "white owl": 1
+    },
+    "3": {
+      "blue slime monster": 5,
+      "yellow chick bird": 3,
+      "frog monster": 3,
+      "white owl": 3,
+      "bat creature": 1,
+      "robot cat": 1
+    },
+    "4": {
+      "blue slime monster": 5,
+      "red fox": 3,
+      "frog monster": 2,
+      "yellow chick bird": 2,
+      "jellyfish monster": 1,
+      "purple mushroom monster": 1,
+      "cute green dragon": 1,
+      "white owl": 1
+    },
+    "5": {
+      "red fox": 4,
+      "yellow chick bird": 4,
+      "blue slime monster": 2,
+      "robot cat": 2,
+      "frog monster": 2,
+      "cute green dragon": 1,
+      "jellyfish monster": 1
+    },
+    "6": {
+      "red fox": 4,
+      "white owl": 4,
+      "yellow chick bird": 3,
+      "blue slime monster": 2,
+      "cute green dragon": 2,
+      "frog monster": 1
+    },
+    "7": {
+      "blue slime monster": 3,
+      "robot cat": 3,
+      "white owl": 3,
+      "frog monster": 3,
+      "cute green dragon": 2,
+      "red fox": 1,
+      "yellow chick bird": 1
+    },
+    "8": {
+      "cute green dragon": 3,
+      "blue slime monster": 3,
+      "yellow chick bird": 3,
+      "red fox": 2,
+      "robot cat": 2,
+      "white owl": 2,
+      "frog monster": 1
+    },
+    "9": {
+      "blue slime monster": 5,
+      "cute green dragon": 4,
+      "white owl": 3,
+      "yellow chick bird": 2,
+      "robot cat": 1,
+      "red fox": 1
+    },
+    "10": {
+      "yellow chick bird": 5,
+      "blue slime monster": 4,
+      "frog monster": 3,
+      "white owl": 3,
+      "cute green dragon": 1
+    },
+    "11": {
+      "blue slime monster": 5,
+      "yellow chick bird": 4,
+      "cute green dragon": 3,
+      "frog monster": 1,
+      "jellyfish monster": 1,
+      "robot cat": 1,
+      "white owl": 1
+    },
+    "12": {
+      "blue slime monster": 8,
+      "white owl": 2,
+      "robot cat": 2,
+      "frog monster": 2,
+      "cute green dragon": 1,
+      "yellow chick bird": 1
+    },
+    "13": {
+      "blue slime monster": 6,
+      "frog monster": 4,
+      "yellow chick bird": 3,
+      "cute green dragon": 3
+    },
+    "14": {
+      "cute green dragon": 5,
+      "blue slime monster": 4,
+      "yellow chick bird": 4,
+      "robot cat": 1,
+      "spooky ghost": 1,
+      "frog monster": 1
+    },
+    "15": {
+      "cute green dragon": 5,
+      "blue slime monster": 5,
+      "yellow chick bird": 5,
+      "frog monster": 1
+    },
+    "16": {
+      "cute green dragon": 6,
+      "blue slime monster": 5,
+      "yellow chick bird": 4,
+      "frog monster": 1
+    },
+    "17": {
+      "blue slime monster": 9,
+      "yellow chick bird": 3,
+      "cute green dragon": 2,
+      "frog monster": 2
+    },
+    "18": {
+      "blue slime monster": 6,
+      "yellow chick bird": 5,
+      "cute green dragon": 2,
+      "frog monster": 2,
+      "cactus monster": 1
+    },
+    "19": {
+      "blue slime monster": 10,
+      "cute green dragon": 3,
+      "frog monster": 2,
+      "yellow chick bird": 1
+    },
+    "20": {
+      "blue slime monster": 11,
+      "frog monster": 2,
+      "yellow chick bird": 2,
+      "cute green dragon": 1
+    }
+  },
+  "diploid_summary": {
+    "final_hap_euclid_var": 196.15782050721455,
+    "final_expr_to_hap_var_ratio": 0.5291127287793765,
+    "final_heterozygosity_mean": 43.76392364501953,
+    "final_heterozygosity_median": 18.50511360168457,
+    "final_ancestry_block_len_median": 96.0,
+    "final_ancestry_block_len_mean": 96.0,
+    "final_ancestry_block_len_iqr": 0.0,
+    "final_ancestry_n_blocks_mean": 1.0,
+    "expr_to_hap_var_ratio_by_gen": {
+      "0": 0.9894671199038321,
+      "1": 0.29293153645699516,
+      "2": 0.4091304269184199,
+      "3": 0.39314641664436917,
+      "4": 0.48295880927970064,
+      "5": 0.36277855970903405,
+      "6": 0.44541226869324685,
+      "7": 0.4593166591734997,
+      "8": 0.37598658399457024,
+      "9": 0.43718280324667413,
+      "10": 0.4896381842421879,
+      "11": 0.4051321930211728,
+      "12": 0.3843155075598704,
+      "13": 0.4278407547750971,
+      "14": 0.4880763528542929,
+      "15": 0.4957338775611027,
+      "16": 0.4214814391764507,
+      "17": 0.6328035731647768,
+      "18": 0.41844454305654316,
+      "19": 0.4143649585748896,
+      "20": 0.5291127287793765
+    }
+  }
+}
